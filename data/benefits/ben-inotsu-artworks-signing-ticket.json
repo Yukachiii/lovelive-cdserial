@@ -1,0 +1,43 @@
+{
+  "id": "ben-inotsu-artworks-signing-ticket",
+  "name": "伊能津アートワークス発売記念サイン会 シリアルコード付き応募券",
+  "type": "handover_signing",
+  "acquisitions": [
+    {
+      "items": [
+        {
+          "productId": "prd-inotsu-artworks",
+          "editionId": null
+        },
+        {
+          "productId": "prd-inotsu-artworks-2",
+          "editionId": null
+        }
+      ],
+      "mode": "all",
+      "inclusion": "store_bonus",
+      "stores": [
+        "ゲーマーズ"
+      ],
+      "entriesPerUnit": 1,
+      "note": "対象商品2点を同一店舗で予約（全額内金）または購入で応募券1枚。店舗配布は2027-01-22閉店時まで、オンラインは2027-01-13 23:59までの注文が対象"
+    }
+  ],
+  "entryIds": [
+    "ent-inotsu-artworks-signing"
+  ],
+  "eventIds": [],
+  "usagePeriodStart": null,
+  "usagePeriodEnd": "2027-01-22T23:59:00+09:00",
+  "usageConditions": [],
+  "sourceIds": [
+    "src-gamers-inotsu-signing"
+  ],
+  "recordedAt": "2026-12-23",
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

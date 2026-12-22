@@ -1,0 +1,18 @@
+{
+  "id": "prf-liella-8th-live-tour-tokyo-day1",
+  "eventId": "evt-liella-8th-live-tour",
+  "name": "東京公演 Day.1",
+  "order": 1,
+  "date": "2027-03-06",
+  "openAt": null,
+  "startAt": null,
+  "venue": {
+    "name": "有明アリーナ",
+    "prefecture": "東京都"
+  },
+  "sourceIds": [
+    "src-liella-8th-live-tour"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null
+}

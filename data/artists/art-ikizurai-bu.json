@@ -1,0 +1,14 @@
+{
+  "id": "art-ikizurai-bu",
+  "name": "いきづらい部！",
+  "type": "group",
+  "seriesIds": [
+    "ser-ikizulive"
+  ],
+  "parentArtistIds": [],
+  "officialUrl": null,
+  "sourceIds": [
+    "src-lovelive-series-news"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00"
+}

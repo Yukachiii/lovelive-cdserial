@@ -1,0 +1,42 @@
+{
+  "id": "prd-guilty-kiss-saint-snow-vs-bd",
+  "title": "ラブライブ！サンシャイン!! Guilty Kiss × Saint Snow TWO-MAN LIVE \"VS\" Blu-ray Memorial BOX",
+  "category": "bd_dvd",
+  "seriesIds": [
+    "ser-sunshine"
+  ],
+  "artistIds": [
+    "art-guilty-kiss",
+    "art-saint-snow"
+  ],
+  "releaseDate": "2027-03-17",
+  "releaseDateNote": null,
+  "label": null,
+  "officialUrl": "https://www.lovelive-anime.jp/uranohoshi/cd2.php",
+  "editions": [
+    {
+      "id": "prd-guilty-kiss-saint-snow-vs-bd--regular",
+      "name": "Blu-ray Memorial BOX",
+      "catalogNumber": "LABX-8990~1",
+      "jan": null,
+      "priceTaxIncluded": 19800
+    }
+  ],
+  "serialCheck": {
+    "status": "not_listed",
+    "checkedAt": "2026-12-23T00:10:00+09:00",
+    "sourceIds": [
+      "src-sunshine-guilty-kiss-saint-snow-bd"
+    ],
+    "note": "確認した公式情報にシリアル封入の記載なし"
+  },
+  "sourceIds": [
+    "src-sunshine-guilty-kiss-saint-snow-bd"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

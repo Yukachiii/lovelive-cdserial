@@ -1,0 +1,13 @@
+{
+  "id": "src-lovelive-series-news",
+  "url": "https://www.lovelive-anime.jp/news/",
+  "title": "ラブライブ！シリーズ公式 ニュース",
+  "publisher": "ラブライブ！シリーズ公式",
+  "kind": "official_news",
+  "official": true,
+  "seriesIds": [],
+  "publishedAt": null,
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "summary": "シリーズ全体の公式ニュース一覧。初回監視で各シリーズの新着確認に使用。",
+  "status": "active"
+}

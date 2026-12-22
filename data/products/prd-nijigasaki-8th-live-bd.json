@@ -1,0 +1,41 @@
+{
+  "id": "prd-nijigasaki-8th-live-bd",
+  "title": "ラブライブ！虹ヶ咲学園スクールアイドル同好会 8th Live! TOKIMEKI Express Blu-ray Memorial BOX",
+  "category": "bd_dvd",
+  "seriesIds": [
+    "ser-nijigasaki"
+  ],
+  "artistIds": [
+    "art-nijigasaki"
+  ],
+  "releaseDate": "2026-12-23",
+  "releaseDateNote": null,
+  "label": "Lantis",
+  "officialUrl": "https://lovelive-anime.jp/news/01_6284.html",
+  "editions": [
+    {
+      "id": "prd-nijigasaki-8th-live-bd--regular",
+      "name": "Blu-ray Memorial BOX",
+      "catalogNumber": "LABX-9010",
+      "jan": null,
+      "priceTaxIncluded": 27500
+    }
+  ],
+  "serialCheck": {
+    "status": "not_listed",
+    "checkedAt": "2026-12-23T00:10:00+09:00",
+    "sourceIds": [
+      "src-nijigasaki-8th-live-bd"
+    ],
+    "note": "確認した公式情報にシリアル封入の記載なし"
+  },
+  "sourceIds": [
+    "src-nijigasaki-8th-live-bd"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "ben-liella-songbirds-serial",
+  "name": "Liella! 8thツアー Day.1 チケット最速先行抽選申込券",
+  "type": "live_ticket_lottery",
+  "acquisitions": [
+    {
+      "items": [
+        {
+          "productId": "prd-liella-songbirds",
+          "editionId": null
+        }
+      ],
+      "mode": "any",
+      "inclusion": "first_press",
+      "stores": null,
+      "entriesPerUnit": 1,
+      "note": null
+    }
+  ],
+  "entryIds": [
+    "ent-liella-8th-live-tour-serial-day1"
+  ],
+  "eventIds": [],
+  "usagePeriodStart": "2026-11-18T12:00:00+09:00",
+  "usagePeriodEnd": "2026-12-14T23:59:00+09:00",
+  "usageConditions": [],
+  "sourceIds": [
+    "src-liella-songbirds",
+    "src-liella-8th-live-tour"
+  ],
+  "recordedAt": "2026-12-23",
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "prd-mirakura-park-7th-single",
+  "title": "みらくらぱーく！ 7thシングル「ジューク・イン・ザ・ボックス！」",
+  "category": "cd",
+  "seriesIds": [
+    "ser-hasunosora"
+  ],
+  "artistIds": [
+    "art-mirakura-park"
+  ],
+  "releaseDate": "2026-12-23",
+  "releaseDateNote": null,
+  "label": null,
+  "officialUrl": "https://www.lovelive-anime.jp/hasunosora/music/cd/?p=01_6694",
+  "editions": [
+    {
+      "id": "prd-mirakura-park-7th-single--regular",
+      "name": "通常盤",
+      "catalogNumber": "LACM-24726",
+      "jan": null,
+      "priceTaxIncluded": 1650
+    }
+  ],
+  "serialCheck": {
+    "status": "not_listed",
+    "checkedAt": "2026-12-23T00:10:00+09:00",
+    "sourceIds": [
+      "src-hasunosora-music-list"
+    ],
+    "note": "確認した公式情報にシリアル封入の記載なし"
+  },
+  "sourceIds": [
+    "src-hasunosora-music-list"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

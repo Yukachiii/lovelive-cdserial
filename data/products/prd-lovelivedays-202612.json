@@ -1,0 +1,41 @@
+{
+  "id": "prd-lovelivedays-202612",
+  "title": "LoveLive!Days 2026年12月号",
+  "category": "book",
+  "seriesIds": [
+    "ser-sunshine"
+  ],
+  "artistIds": [
+    "art-aqours"
+  ],
+  "releaseDate": "2026-10-30",
+  "releaseDateNote": null,
+  "label": "KADOKAWA",
+  "officialUrl": "https://www.kadokawa.co.jp/topics/18443/",
+  "editions": [
+    {
+      "id": "prd-lovelivedays-202612--regular",
+      "name": "通常版",
+      "catalogNumber": null,
+      "jan": null,
+      "priceTaxIncluded": null
+    }
+  ],
+  "serialCheck": {
+    "status": "confirmed_present",
+    "checkedAt": "2026-12-23T00:10:00+09:00",
+    "sourceIds": [
+      "src-kadokawa-aqours-online-kuji"
+    ],
+    "note": "誌面掲載シリアルコードでオンラインくじ限定10連セットを購入可能"
+  },
+  "sourceIds": [
+    "src-kadokawa-aqours-online-kuji"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

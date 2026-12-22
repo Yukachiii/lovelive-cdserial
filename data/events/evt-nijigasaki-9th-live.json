@@ -1,0 +1,23 @@
+{
+  "id": "evt-nijigasaki-9th-live",
+  "name": "ラブライブ！虹ヶ咲学園スクールアイドル同好会 9th Live! School Idol GPX ～虹の約束～",
+  "type": "live",
+  "seriesIds": [
+    "ser-nijigasaki"
+  ],
+  "artistIds": [
+    "art-nijigasaki"
+  ],
+  "startDate": "2027-06-19",
+  "endDate": "2027-06-20",
+  "officialUrl": "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=9thlive",
+  "sourceIds": [
+    "src-nijigasaki-9th-live"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": "開場・開演時刻、チケット・シリアル情報は確認時点で公式特設ページに記載なし。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

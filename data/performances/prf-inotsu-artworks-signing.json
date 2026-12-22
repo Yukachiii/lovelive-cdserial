@@ -1,0 +1,18 @@
+{
+  "id": "prf-inotsu-artworks-signing",
+  "eventId": "evt-inotsu-artworks-signing",
+  "name": "サイン会",
+  "order": 1,
+  "date": "2027-02-11",
+  "openAt": null,
+  "startAt": null,
+  "venue": {
+    "name": "AKIHABARAゲーマーズ本店 6F イベントスペース",
+    "prefecture": "東京都"
+  },
+  "sourceIds": [
+    "src-gamers-inotsu-signing"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null
+}

@@ -1,0 +1,21 @@
+{
+  "id": "evt-inotsu-artworks-signing",
+  "name": "ラブライブ！シリーズ 伊能津アートワークス発売記念サイン会",
+  "type": "handover_signing",
+  "seriesIds": [
+    "ser-joint"
+  ],
+  "artistIds": [],
+  "startDate": "2027-02-11",
+  "endDate": "2027-02-11",
+  "officialUrl": "https://gamers.jpgoodbuy.com/contents/event_fair/detail.php?id=8179",
+  "sourceIds": [
+    "src-gamers-inotsu-signing"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": "出演：伊能津先生。集合・開演時間は当選時に案内。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

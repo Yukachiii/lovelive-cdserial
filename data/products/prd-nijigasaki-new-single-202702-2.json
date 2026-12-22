@@ -1,0 +1,41 @@
+{
+  "id": "prd-nijigasaki-new-single-202702-2",
+  "title": "虹ヶ咲学園スクールアイドル同好会 ニューシングル②（タイトル未発表）",
+  "category": "cd",
+  "seriesIds": [
+    "ser-nijigasaki"
+  ],
+  "artistIds": [
+    "art-nijigasaki"
+  ],
+  "releaseDate": "2027-02-17",
+  "releaseDateNote": null,
+  "label": "Lantis",
+  "officialUrl": "https://www.lovelive-anime.jp/news/01_6804.html",
+  "editions": [
+    {
+      "id": "prd-nijigasaki-new-single-202702-2--regular",
+      "name": "通常盤",
+      "catalogNumber": "LACM-24891",
+      "jan": null,
+      "priceTaxIncluded": 1650
+    }
+  ],
+  "serialCheck": {
+    "status": "not_listed",
+    "checkedAt": "2026-12-23T00:10:00+09:00",
+    "sourceIds": [
+      "src-nijigasaki-new-singles-20270217"
+    ],
+    "note": "確認した公式情報にシリアル封入の記載なし"
+  },
+  "sourceIds": [
+    "src-nijigasaki-new-singles-20270217"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

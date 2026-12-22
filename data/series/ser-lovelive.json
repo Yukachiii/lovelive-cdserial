@@ -1,0 +1,15 @@
+{
+  "id": "ser-lovelive",
+  "name": "ラブライブ！",
+  "shortName": "ラブライブ！",
+  "kind": "main",
+  "color": "#e4007f",
+  "officialUrl": "https://www.lovelive-anime.jp/",
+  "parentSeriesId": null,
+  "order": 1,
+  "active": true,
+  "sourceIds": [
+    "src-lovelive-series-news"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00"
+}

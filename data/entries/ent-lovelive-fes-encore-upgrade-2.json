@@ -1,0 +1,31 @@
+{
+  "id": "ent-lovelive-fes-encore-upgrade-2",
+  "eventId": "evt-lovelive-fes-encore",
+  "name": "アップグレードチケット抽選【2次】",
+  "method": "other",
+  "performanceScope": "all",
+  "performanceIds": [],
+  "applicationStart": "2026-12-26T12:00:00+09:00",
+  "applicationEnd": "2027-01-03T23:59:00+09:00",
+  "resultAt": "2027-01-09T13:00:00+09:00",
+  "paymentStart": null,
+  "paymentEnd": null,
+  "applicationUrl": null,
+  "conditions": [
+    "最速先行抽選で全席指定15,000円に当選・入金済みの申込者本人のみ",
+    "支払いはクレジットカードのみ",
+    "受付URLは対象者へイープラスからメール案内"
+  ],
+  "maxPerformances": null,
+  "ticketLimit": null,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-lovelive-fes-encore"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": "入金期間は公式ページで確認できず。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "prd-ikizurai-bu-atsumare-unit-song-vol1",
+  "title": "いきづらい部！ あつまれユニットソング！ vol.1",
+  "category": "cd",
+  "seriesIds": [
+    "ser-ikizulive"
+  ],
+  "artistIds": [
+    "art-ikizurai-bu"
+  ],
+  "releaseDate": "2026-11-25",
+  "releaseDateNote": null,
+  "label": null,
+  "officialUrl": "https://www.lovelive-anime.jp/lovehigh/music/detail.php?p=01_6523",
+  "editions": [
+    {
+      "id": "prd-ikizurai-bu-atsumare-unit-song-vol1--limited",
+      "name": "初回生産限定盤［CD+2BD］",
+      "catalogNumber": "LACA-35315",
+      "jan": null,
+      "priceTaxIncluded": 14300
+    },
+    {
+      "id": "prd-ikizurai-bu-atsumare-unit-song-vol1--regular",
+      "name": "通常盤［CDのみ］",
+      "catalogNumber": "LACA-25315",
+      "jan": null,
+      "priceTaxIncluded": 3850
+    }
+  ],
+  "serialCheck": {
+    "status": "confirmed_present",
+    "checkedAt": "2026-12-23T00:10:00+09:00",
+    "sourceIds": [
+      "src-ikizulive-extra-live"
+    ],
+    "note": "初回生産限定盤・通常盤に申込券を封入。初回生産分限定かどうかは公式ページで確認できず"
+  },
+  "sourceIds": [
+    "src-ikizulive-atsumare-unit-song-vol1",
+    "src-ikizulive-extra-live"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

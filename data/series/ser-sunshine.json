@@ -1,0 +1,15 @@
+{
+  "id": "ser-sunshine",
+  "name": "ラブライブ！サンシャイン!!",
+  "shortName": "サンシャイン!!",
+  "kind": "main",
+  "color": "#00a0e9",
+  "officialUrl": "https://www.lovelive-anime.jp/uranohoshi/",
+  "parentSeriesId": null,
+  "order": 2,
+  "active": true,
+  "sourceIds": [
+    "src-lovelive-series-news"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00"
+}

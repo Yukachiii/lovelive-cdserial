@@ -1,0 +1,29 @@
+{
+  "id": "ent-liella-8th-live-tour-upgrade",
+  "eventId": "evt-liella-8th-live-tour",
+  "name": "アップグレードチケット抽選（期間後日案内）",
+  "method": "other",
+  "performanceScope": "unknown",
+  "performanceIds": [],
+  "applicationStart": null,
+  "applicationEnd": null,
+  "resultAt": null,
+  "paymentStart": null,
+  "paymentEnd": null,
+  "applicationUrl": null,
+  "conditions": [
+    "最速先行抽選でチケットを当選・購入した方が対象"
+  ],
+  "maxPerformances": null,
+  "ticketLimit": null,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-liella-8th-live-tour"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": "抽選受付期間などは公式に「後日ご案内」と記載。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

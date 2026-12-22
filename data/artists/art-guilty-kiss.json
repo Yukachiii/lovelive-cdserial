@@ -1,0 +1,16 @@
+{
+  "id": "art-guilty-kiss",
+  "name": "Guilty Kiss",
+  "type": "unit",
+  "seriesIds": [
+    "ser-sunshine"
+  ],
+  "parentArtistIds": [
+    "art-aqours"
+  ],
+  "officialUrl": null,
+  "sourceIds": [
+    "src-lovelive-series-news"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00"
+}

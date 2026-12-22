@@ -1,0 +1,23 @@
+{
+  "id": "evt-ikizurai-bu-non-numbering-live",
+  "name": "いきづらい部！ナンバリングじゃないライブ！～やっちゃえ！スクールアイドル～",
+  "type": "live",
+  "seriesIds": [
+    "ser-ikizulive"
+  ],
+  "artistIds": [
+    "art-ikizurai-bu"
+  ],
+  "startDate": "2027-07-17",
+  "endDate": "2027-07-18",
+  "officialUrl": "https://www.lovelive-anime.jp/lovehigh/live/live_detail.php?_id=extra",
+  "sourceIds": [
+    "src-ikizulive-extra-live"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": "全席指定13,000円（税込）、U-20割引6,500円（税込）。アップグレードチケット実施予定なし。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

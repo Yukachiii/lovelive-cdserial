@@ -1,0 +1,38 @@
+{
+  "id": "ben-superstar-fandisc-2-serial",
+  "name": "Liella! 8thツアー Day.2 チケット最速先行抽選申込券",
+  "type": "live_ticket_lottery",
+  "acquisitions": [
+    {
+      "items": [
+        {
+          "productId": "prd-superstar-fandisc-2",
+          "editionId": null
+        }
+      ],
+      "mode": "any",
+      "inclusion": "unknown",
+      "stores": null,
+      "entriesPerUnit": 1,
+      "note": "初回生産分限定かどうかは公式ページで確認できず"
+    }
+  ],
+  "entryIds": [
+    "ent-liella-8th-live-tour-serial-day2"
+  ],
+  "eventIds": [],
+  "usagePeriodStart": "2026-11-27T12:00:00+09:00",
+  "usagePeriodEnd": "2026-12-14T23:59:00+09:00",
+  "usageConditions": [],
+  "sourceIds": [
+    "src-superstar-fandisc-2",
+    "src-liella-8th-live-tour"
+  ],
+  "recordedAt": "2026-12-23",
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

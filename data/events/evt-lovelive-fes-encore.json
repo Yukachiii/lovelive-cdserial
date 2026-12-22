@@ -1,0 +1,27 @@
+{
+  "id": "evt-lovelive-fes-encore",
+  "name": "LoveLive! Series 15th Anniversary ラブライブ！フェス Encore in TOKYO DOME",
+  "type": "live",
+  "seriesIds": [
+    "ser-joint",
+    "ser-lovelive",
+    "ser-sunshine",
+    "ser-nijigasaki",
+    "ser-superstar",
+    "ser-hasunosora",
+    "ser-ikizulive"
+  ],
+  "artistIds": [],
+  "startDate": "2027-02-13",
+  "endDate": "2027-02-14",
+  "officialUrl": "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovelivefest_encore",
+  "sourceIds": [
+    "src-lovelive-fes-encore"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": "全席指定15,000円（税込）、U-20割引7,500円（税込）。出演者の詳細は確認時点で公式ページ本文から確認できず。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

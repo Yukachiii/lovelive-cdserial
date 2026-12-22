@@ -1,0 +1,15 @@
+{
+  "id": "ser-nijigasaki",
+  "name": "ラブライブ！虹ヶ咲学園スクールアイドル同好会",
+  "shortName": "虹ヶ咲",
+  "kind": "main",
+  "color": "#f39800",
+  "officialUrl": "https://www.lovelive-anime.jp/nijigasaki/",
+  "parentSeriesId": null,
+  "order": 3,
+  "active": true,
+  "sourceIds": [
+    "src-lovelive-series-news"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00"
+}

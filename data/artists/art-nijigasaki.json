@@ -1,0 +1,14 @@
+{
+  "id": "art-nijigasaki",
+  "name": "虹ヶ咲学園スクールアイドル同好会",
+  "type": "group",
+  "seriesIds": [
+    "ser-nijigasaki"
+  ],
+  "parentArtistIds": [],
+  "officialUrl": null,
+  "sourceIds": [
+    "src-lovelive-series-news"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00"
+}

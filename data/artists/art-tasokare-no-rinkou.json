@@ -1,0 +1,16 @@
+{
+  "id": "art-tasokare-no-rinkou",
+  "name": "誰ソ彼ノ燐光",
+  "type": "unit",
+  "seriesIds": [
+    "ser-hasunosora"
+  ],
+  "parentArtistIds": [
+    "art-hasunosora"
+  ],
+  "officialUrl": null,
+  "sourceIds": [
+    "src-lovelive-series-news"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00"
+}

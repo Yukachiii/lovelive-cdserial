@@ -1,0 +1,15 @@
+{
+  "id": "src-nijigasaki-9th-live",
+  "url": "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=9thlive",
+  "title": "虹ヶ咲 9th Live! School Idol GPX ～虹の約束～",
+  "publisher": "虹ヶ咲学園スクールアイドル同好会公式",
+  "kind": "official_site",
+  "official": true,
+  "seriesIds": [
+    "ser-nijigasaki"
+  ],
+  "publishedAt": null,
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "summary": "2027-06-19・20にベルーナドームで開催。確認時点で開場・開演時刻とチケット・シリアル情報は公式特設ページに記載なし。",
+  "status": "active"
+}

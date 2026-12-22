@@ -1,0 +1,18 @@
+{
+  "id": "prf-lovelive-fes-encore-day1",
+  "eventId": "evt-lovelive-fes-encore",
+  "name": "Day.1",
+  "order": 1,
+  "date": "2027-02-13",
+  "openAt": "2027-02-13T15:00:00+09:00",
+  "startAt": "2027-02-13T17:00:00+09:00",
+  "venue": {
+    "name": "東京ドーム",
+    "prefecture": "東京都"
+  },
+  "sourceIds": [
+    "src-lovelive-fes-encore"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null
+}

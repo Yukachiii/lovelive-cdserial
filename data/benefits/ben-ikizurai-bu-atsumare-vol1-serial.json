@@ -1,0 +1,37 @@
+{
+  "id": "ben-ikizurai-bu-atsumare-vol1-serial",
+  "name": "ナンバリングじゃないライブ！ チケット最速先行抽選申込券",
+  "type": "live_ticket_lottery",
+  "acquisitions": [
+    {
+      "items": [
+        {
+          "productId": "prd-ikizurai-bu-atsumare-unit-song-vol1",
+          "editionId": null
+        }
+      ],
+      "mode": "any",
+      "inclusion": "unknown",
+      "stores": null,
+      "entriesPerUnit": 1,
+      "note": "初回生産限定盤・通常盤が対象。初回生産分限定かどうかは公式ページで確認できず"
+    }
+  ],
+  "entryIds": [
+    "ent-ikizurai-bu-non-numbering-live-serial"
+  ],
+  "eventIds": [],
+  "usagePeriodStart": "2026-11-25T12:00:00+09:00",
+  "usagePeriodEnd": "2027-01-18T23:59:00+09:00",
+  "usageConditions": [],
+  "sourceIds": [
+    "src-ikizulive-extra-live"
+  ],
+  "recordedAt": "2026-12-23",
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "prd-hasunosora-106-debut-single",
+  "title": "蓮ノ空女学院スクールアイドルクラブ 106期デビューシングル「タイトル未定」",
+  "category": "cd",
+  "seriesIds": [
+    "ser-hasunosora"
+  ],
+  "artistIds": [
+    "art-cerise-bouquet",
+    "art-dollchestra",
+    "art-mirakura-park",
+    "art-tasokare-no-rinkou"
+  ],
+  "releaseDate": "2026-12-30",
+  "releaseDateNote": null,
+  "label": null,
+  "officialUrl": "https://www.lovelive-anime.jp/hasunosora/music/cd/?p=01_6707",
+  "editions": [
+    {
+      "id": "prd-hasunosora-106-debut-single--regular",
+      "name": "通常盤",
+      "catalogNumber": "LACM-24838",
+      "jan": null,
+      "priceTaxIncluded": 2200
+    }
+  ],
+  "serialCheck": {
+    "status": "confirmed_present",
+    "checkedAt": "2026-12-23T00:10:00+09:00",
+    "sourceIds": [
+      "src-hasunosora-106-debut-single"
+    ],
+    "note": "初回生産特典として申込券を封入"
+  },
+  "sourceIds": [
+    "src-hasunosora-106-debut-single",
+    "src-hasunosora-106-opening-live"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": "正式タイトルは確認時点で公式商品ページに「タイトル未定」と記載。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

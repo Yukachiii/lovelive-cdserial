@@ -1,0 +1,15 @@
+{
+  "id": "ser-joint",
+  "name": "ラブライブ！シリーズ合同",
+  "shortName": "シリーズ合同",
+  "kind": "joint",
+  "color": "#7d7d7d",
+  "officialUrl": "https://www.lovelive-anime.jp/",
+  "parentSeriesId": null,
+  "order": 7,
+  "active": true,
+  "sourceIds": [
+    "src-lovelive-series-news"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00"
+}

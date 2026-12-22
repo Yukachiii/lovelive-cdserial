@@ -1,0 +1,18 @@
+{
+  "id": "prf-nijigasaki-9th-live-day1",
+  "eventId": "evt-nijigasaki-9th-live",
+  "name": "Day.1",
+  "order": 1,
+  "date": "2027-06-19",
+  "openAt": null,
+  "startAt": null,
+  "venue": {
+    "name": "ベルーナドーム",
+    "prefecture": "埼玉県"
+  },
+  "sourceIds": [
+    "src-nijigasaki-9th-live"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null
+}

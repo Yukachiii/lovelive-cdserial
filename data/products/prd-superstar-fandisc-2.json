@@ -1,0 +1,42 @@
+{
+  "id": "prd-superstar-fandisc-2",
+  "title": "ラブライブ！スーパースター!! ファンディスク第2弾 わくわく地域活動 ～Liella!と結ぶプロジェクト特別編～",
+  "category": "bd_dvd",
+  "seriesIds": [
+    "ser-superstar"
+  ],
+  "artistIds": [
+    "art-liella"
+  ],
+  "releaseDate": "2026-11-27",
+  "releaseDateNote": null,
+  "label": null,
+  "officialUrl": "https://www.lovelive-anime.jp/yuigaoka/topics/detail.php?p=01_6589",
+  "editions": [
+    {
+      "id": "prd-superstar-fandisc-2--bluray",
+      "name": "Blu-ray",
+      "catalogNumber": "BCXA-2089",
+      "jan": null,
+      "priceTaxIncluded": 7700
+    }
+  ],
+  "serialCheck": {
+    "status": "confirmed_present",
+    "checkedAt": "2026-12-23T00:10:00+09:00",
+    "sourceIds": [
+      "src-superstar-fandisc-2"
+    ],
+    "note": "申込券を封入。初回生産分限定かどうかは公式ページで確認できず"
+  },
+  "sourceIds": [
+    "src-superstar-fandisc-2",
+    "src-liella-8th-live-tour"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "ser-hasunosora",
+  "name": "蓮ノ空女学院スクールアイドルクラブ",
+  "shortName": "蓮ノ空",
+  "kind": "main",
+  "color": "#68be8d",
+  "officialUrl": "https://www.lovelive-anime.jp/hasunosora/",
+  "parentSeriesId": null,
+  "order": 5,
+  "active": true,
+  "sourceIds": [
+    "src-lovelive-series-news"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "prf-hasunosora-106-opening-live-night",
+  "eventId": "evt-hasunosora-106-opening-live",
+  "name": "夜公演",
+  "order": 2,
+  "date": "2027-04-03",
+  "openAt": "2027-04-03T17:00:00+09:00",
+  "startAt": "2027-04-03T18:00:00+09:00",
+  "venue": {
+    "name": "横浜BUNTAI",
+    "prefecture": "神奈川県"
+  },
+  "sourceIds": [
+    "src-hasunosora-106-opening-live"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null
+}

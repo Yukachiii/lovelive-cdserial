@@ -1,0 +1,40 @@
+{
+  "id": "prd-inotsu-artworks",
+  "title": "ラブライブ！シリーズ 伊能津アートワークス",
+  "category": "book",
+  "seriesIds": [
+    "ser-joint"
+  ],
+  "artistIds": [],
+  "releaseDate": "2026-11-11",
+  "releaseDateNote": null,
+  "label": "KADOKAWA",
+  "officialUrl": "https://www.kadokawa.co.jp/product/322607001312/",
+  "editions": [
+    {
+      "id": "prd-inotsu-artworks--regular",
+      "name": "通常版",
+      "catalogNumber": null,
+      "jan": null,
+      "priceTaxIncluded": 4400
+    }
+  ],
+  "serialCheck": {
+    "status": "confirmed_present",
+    "checkedAt": "2026-12-23T00:10:00+09:00",
+    "sourceIds": [
+      "src-gamers-inotsu-signing"
+    ],
+    "note": "ゲーマーズで対象商品2点連動購入時にシリアルコード付き応募券を配布（ゲーマーズ限定版も対象）"
+  },
+  "sourceIds": [
+    "src-kadokawa-inotsu-artworks",
+    "src-gamers-inotsu-signing"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

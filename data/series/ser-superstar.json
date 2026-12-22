@@ -1,0 +1,15 @@
+{
+  "id": "ser-superstar",
+  "name": "ラブライブ！スーパースター!!",
+  "shortName": "スーパースター!!",
+  "kind": "main",
+  "color": "#a6126a",
+  "officialUrl": "https://www.lovelive-anime.jp/yuigaoka/",
+  "parentSeriesId": null,
+  "order": 4,
+  "active": true,
+  "sourceIds": [
+    "src-lovelive-series-news"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00"
+}

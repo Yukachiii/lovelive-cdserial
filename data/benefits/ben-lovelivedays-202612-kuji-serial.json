@@ -1,0 +1,39 @@
+{
+  "id": "ben-lovelivedays-202612-kuji-serial",
+  "name": "LoveLive!Days限定10連セット購入用シリアルコード",
+  "type": "campaign",
+  "acquisitions": [
+    {
+      "items": [
+        {
+          "productId": "prd-lovelivedays-202612",
+          "editionId": null
+        }
+      ],
+      "mode": "any",
+      "inclusion": "campaign",
+      "stores": null,
+      "entriesPerUnit": null,
+      "note": "誌面掲載シリアルコード入力で限定10連セットを購入でき、全員集合A6ミニ色紙がもらえる"
+    }
+  ],
+  "entryIds": [],
+  "eventIds": [
+    "evt-aqours-online-kuji-marine-style"
+  ],
+  "usagePeriodStart": "2026-11-26T17:00:00+09:00",
+  "usagePeriodEnd": "2026-12-24T16:59:00+09:00",
+  "usageConditions": [
+    "各特典対象期間につき各1回までの購入限定"
+  ],
+  "sourceIds": [
+    "src-kadokawa-aqours-online-kuji"
+  ],
+  "recordedAt": "2026-12-23",
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

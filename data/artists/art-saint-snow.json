@@ -1,0 +1,14 @@
+{
+  "id": "art-saint-snow",
+  "name": "Saint Snow",
+  "type": "unit",
+  "seriesIds": [
+    "ser-sunshine"
+  ],
+  "parentArtistIds": [],
+  "officialUrl": null,
+  "sourceIds": [
+    "src-lovelive-series-news"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ent-lovelive-fes-encore-mitsui",
+  "eventId": "evt-lovelive-fes-encore",
+  "name": "三井ショッピングパークチケット先行抽選",
+  "method": "other",
+  "performanceScope": "all",
+  "performanceIds": [],
+  "applicationStart": "2026-12-05T12:00:00+09:00",
+  "applicationEnd": "2026-12-20T23:59:00+09:00",
+  "resultAt": "2026-12-26T13:00:00+09:00",
+  "paymentStart": "2026-12-26T13:00:00+09:00",
+  "paymentEnd": "2026-12-29T21:00:00+09:00",
+  "applicationUrl": null,
+  "conditions": [],
+  "maxPerformances": 2,
+  "ticketLimit": 4,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-lovelive-fes-encore"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

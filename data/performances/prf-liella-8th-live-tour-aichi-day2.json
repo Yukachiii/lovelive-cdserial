@@ -1,0 +1,18 @@
+{
+  "id": "prf-liella-8th-live-tour-aichi-day2",
+  "eventId": "evt-liella-8th-live-tour",
+  "name": "愛知公演 Day.2",
+  "order": 6,
+  "date": "2027-05-09",
+  "openAt": "2027-05-09T15:00:00+09:00",
+  "startAt": "2027-05-09T16:30:00+09:00",
+  "venue": {
+    "name": "ポートメッセなごや 第1展示館",
+    "prefecture": "愛知県"
+  },
+  "sourceIds": [
+    "src-liella-8th-live-tour"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null
+}

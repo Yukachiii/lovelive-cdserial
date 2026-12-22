@@ -1,0 +1,14 @@
+{
+  "id": "art-liella",
+  "name": "Liella!",
+  "type": "group",
+  "seriesIds": [
+    "ser-superstar"
+  ],
+  "parentArtistIds": [],
+  "officialUrl": null,
+  "sourceIds": [
+    "src-lovelive-series-news"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00"
+}

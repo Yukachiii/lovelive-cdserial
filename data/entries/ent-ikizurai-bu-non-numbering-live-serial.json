@@ -1,0 +1,31 @@
+{
+  "id": "ent-ikizurai-bu-non-numbering-live-serial",
+  "eventId": "evt-ikizurai-bu-non-numbering-live",
+  "name": "最速先行抽選（あつまれユニットソング！ vol.1封入申込券）",
+  "method": "product_serial",
+  "performanceScope": "all",
+  "performanceIds": [],
+  "applicationStart": "2026-11-25T12:00:00+09:00",
+  "applicationEnd": "2027-01-18T23:59:00+09:00",
+  "resultAt": "2027-01-23T13:00:00+09:00",
+  "paymentStart": "2027-01-23T13:00:00+09:00",
+  "paymentEnd": "2027-01-26T21:00:00+09:00",
+  "applicationUrl": null,
+  "conditions": [
+    "イープラス会員登録（無料）が必要",
+    "顔写真登録が必要",
+    "3歳以上有料"
+  ],
+  "maxPerformances": 2,
+  "ticketLimit": 4,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-ikizulive-extra-live"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

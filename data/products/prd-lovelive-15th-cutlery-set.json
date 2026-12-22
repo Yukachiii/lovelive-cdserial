@@ -1,0 +1,40 @@
+{
+  "id": "prd-lovelive-15th-cutlery-set",
+  "title": "ラブライブ！シリーズ 15周年記念 カトラリーセット",
+  "category": "goods",
+  "seriesIds": [
+    "ser-joint"
+  ],
+  "artistIds": [],
+  "releaseDate": null,
+  "releaseDateNote": "受注生産（2027年2月／3月お届け）",
+  "label": null,
+  "officialUrl": "https://lovelive-series-schoolstore.bnfw.jp/lovelive15thserial/index.html",
+  "editions": [
+    {
+      "id": "prd-lovelive-15th-cutlery-set--regular",
+      "name": "通常",
+      "catalogNumber": null,
+      "jan": null,
+      "priceTaxIncluded": 2750
+    }
+  ],
+  "serialCheck": {
+    "status": "confirmed_present",
+    "checkedAt": "2026-12-23T00:10:00+09:00",
+    "sourceIds": [
+      "src-lovelive-15th-schoolstore-goods"
+    ],
+    "note": "対象商品1点につきシリアルコード1つを付与"
+  },
+  "sourceIds": [
+    "src-lovelive-15th-schoolstore-goods",
+    "src-lovelive-fes-encore"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": "受注期間2026-11-16 12:00〜11-27 23:59。お届けは2027年2月上旬頃〜または3月下旬頃〜（商品・選択による）。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

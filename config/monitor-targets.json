@@ -1,0 +1,268 @@
+{
+  "description": "ラブライブ！シリーズ シリアル情報監視対象（公式ページ）。priorityとcheckFrequencyを目安に巡回する。",
+  "targets": [
+    {
+      "id": "lovelive-series-news",
+      "url": "https://www.lovelive-anime.jp/news/",
+      "name": "ラブライブ！シリーズ公式 ニュース",
+      "seriesIds": [],
+      "kind": "news",
+      "priority": "high",
+      "checkFrequency": "daily",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "lovelive-fes-encore",
+      "url": "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovelivefest_encore",
+      "name": "ラブライブ！フェス Encore 特設",
+      "seriesIds": [],
+      "kind": "event",
+      "priority": "high",
+      "checkFrequency": "daily",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "sunshine-news",
+      "url": "https://www.lovelive-anime.jp/uranohoshi/",
+      "name": "ラブライブ！サンシャイン!!公式",
+      "seriesIds": [
+        "ser-sunshine"
+      ],
+      "kind": "news",
+      "priority": "normal",
+      "checkFrequency": "daily",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "sunshine-music",
+      "url": "https://www.lovelive-anime.jp/uranohoshi/cd2.php",
+      "name": "サンシャイン!! 音楽商品",
+      "seriesIds": [
+        "ser-sunshine"
+      ],
+      "kind": "discography",
+      "priority": "normal",
+      "checkFrequency": "weekly",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "sunshine-live",
+      "url": "https://www.lovelive-anime.jp/uranohoshi/live.php",
+      "name": "サンシャイン!! ライブ",
+      "seriesIds": [
+        "ser-sunshine"
+      ],
+      "kind": "event",
+      "priority": "normal",
+      "checkFrequency": "weekly",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "nijigasaki-news",
+      "url": "https://www.lovelive-anime.jp/nijigasaki/topics.php",
+      "name": "虹ヶ咲 ニュース",
+      "seriesIds": [
+        "ser-nijigasaki"
+      ],
+      "kind": "news",
+      "priority": "high",
+      "checkFrequency": "daily",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "nijigasaki-catalog",
+      "url": "https://catalog.bandainamcomusiclive.co.jp/artist/75271/release/",
+      "name": "バンダイナムコミュージックライブ カタログ（虹ヶ咲）",
+      "seriesIds": [
+        "ser-nijigasaki"
+      ],
+      "kind": "discography",
+      "priority": "normal",
+      "checkFrequency": "weekly",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "nijigasaki-9th-live",
+      "url": "https://www.lovelive-anime.jp/nijigasaki/live/live_detail.php?p=9thlive",
+      "name": "虹ヶ咲 9th Live 特設",
+      "seriesIds": [
+        "ser-nijigasaki"
+      ],
+      "kind": "event",
+      "priority": "high",
+      "checkFrequency": "daily",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "superstar-news",
+      "url": "https://www.lovelive-anime.jp/yuigaoka/topics/",
+      "name": "スーパースター!! ニュース",
+      "seriesIds": [
+        "ser-superstar"
+      ],
+      "kind": "news",
+      "priority": "high",
+      "checkFrequency": "daily",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "superstar-music",
+      "url": "https://www.lovelive-anime.jp/yuigaoka/music/",
+      "name": "スーパースター!! CD一覧",
+      "seriesIds": [
+        "ser-superstar"
+      ],
+      "kind": "discography",
+      "priority": "normal",
+      "checkFrequency": "weekly",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "superstar-bd",
+      "url": "https://www.lovelive-anime.jp/yuigaoka/music/bd.php",
+      "name": "スーパースター!! Blu-ray一覧",
+      "seriesIds": [
+        "ser-superstar"
+      ],
+      "kind": "discography",
+      "priority": "normal",
+      "checkFrequency": "weekly",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "superstar-live",
+      "url": "https://www.lovelive-anime.jp/yuigaoka/live/",
+      "name": "スーパースター!! ライブ一覧",
+      "seriesIds": [
+        "ser-superstar"
+      ],
+      "kind": "event",
+      "priority": "high",
+      "checkFrequency": "daily",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "hasunosora-news",
+      "url": "https://www.lovelive-anime.jp/hasunosora/news/",
+      "name": "蓮ノ空 ニュース",
+      "seriesIds": [
+        "ser-hasunosora"
+      ],
+      "kind": "news",
+      "priority": "high",
+      "checkFrequency": "daily",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "hasunosora-music",
+      "url": "https://www.lovelive-anime.jp/hasunosora/music/",
+      "name": "蓮ノ空 MUSIC",
+      "seriesIds": [
+        "ser-hasunosora"
+      ],
+      "kind": "discography",
+      "priority": "high",
+      "checkFrequency": "daily",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "hasunosora-live-event",
+      "url": "https://www.lovelive-anime.jp/hasunosora/live-event/",
+      "name": "蓮ノ空 LIVE＆EVENT",
+      "seriesIds": [
+        "ser-hasunosora"
+      ],
+      "kind": "event",
+      "priority": "high",
+      "checkFrequency": "daily",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "ikizulive-news",
+      "url": "https://www.lovelive-anime.jp/lovehigh/news/",
+      "name": "イキヅライブ！ ニュース",
+      "seriesIds": [
+        "ser-ikizulive"
+      ],
+      "kind": "news",
+      "priority": "high",
+      "checkFrequency": "daily",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "ikizulive-music",
+      "url": "https://www.lovelive-anime.jp/lovehigh/music/",
+      "name": "イキヅライブ！ MUSIC",
+      "seriesIds": [
+        "ser-ikizulive"
+      ],
+      "kind": "discography",
+      "priority": "normal",
+      "checkFrequency": "weekly",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "ikizulive-live",
+      "url": "https://www.lovelive-anime.jp/lovehigh/live/",
+      "name": "イキヅライブ！ ライブ",
+      "seriesIds": [
+        "ser-ikizulive"
+      ],
+      "kind": "event",
+      "priority": "high",
+      "checkFrequency": "daily",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "lantis-news",
+      "url": "https://lantis.jp/",
+      "name": "ランティス公式",
+      "seriesIds": [],
+      "kind": "label",
+      "priority": "normal",
+      "checkFrequency": "weekly",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "kadokawa-lovelive",
+      "url": "https://www.kadokawa.co.jp/",
+      "name": "KADOKAWA公式（書籍・くじ等）",
+      "seriesIds": [],
+      "kind": "other",
+      "priority": "normal",
+      "checkFrequency": "weekly",
+      "enabled": true,
+      "notes": null
+    },
+    {
+      "id": "gamers-event-fair",
+      "url": "https://gamers.jpgoodbuy.com/contents/event_fair/",
+      "name": "ゲーマーズ イベント・フェア",
+      "seriesIds": [],
+      "kind": "other",
+      "priority": "low",
+      "checkFrequency": "weekly",
+      "enabled": true,
+      "notes": null
+    }
+  ]
+}

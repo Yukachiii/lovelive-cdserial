@@ -1,0 +1,15 @@
+{
+  "id": "ser-ikizulive",
+  "name": "イキヅライブ！ LOVELIVE! BLUEBIRD",
+  "shortName": "イキヅライブ！",
+  "kind": "main",
+  "color": "#009fe8",
+  "officialUrl": "https://www.lovelive-anime.jp/lovehigh/",
+  "parentSeriesId": null,
+  "order": 6,
+  "active": true,
+  "sourceIds": [
+    "src-lovelive-series-news"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00"
+}

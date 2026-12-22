@@ -1,0 +1,23 @@
+{
+  "id": "evt-liella-8th-live-tour",
+  "name": "ラブライブ！スーパースター!! Liella! 8th LoveLive! Tour ～Our Song, Our Dreams～",
+  "type": "live",
+  "seriesIds": [
+    "ser-superstar"
+  ],
+  "artistIds": [
+    "art-liella"
+  ],
+  "startDate": "2027-03-06",
+  "endDate": "2027-05-09",
+  "officialUrl": "https://www.lovelive-anime.jp/yuigaoka/live/live_detail.php?p=8thlivetour",
+  "sourceIds": [
+    "src-liella-8th-live-tour"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": "全席指定13,500円（税込）、U-20割引6,750円（税込）、アップグレード（グッズ付き）+12,500円（税込）。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "ent-lovelive-fes-encore-serial-schoolstore",
+  "eventId": "evt-lovelive-fes-encore",
+  "name": "最速先行抽選（シリーズ購買部グッズ）",
+  "method": "product_serial",
+  "performanceScope": "all",
+  "performanceIds": [],
+  "applicationStart": "2026-11-16T12:00:00+09:00",
+  "applicationEnd": "2026-11-29T23:59:00+09:00",
+  "resultAt": "2026-12-05T13:00:00+09:00",
+  "paymentStart": "2026-12-05T13:00:00+09:00",
+  "paymentEnd": "2026-12-08T21:00:00+09:00",
+  "applicationUrl": "https://eplus.jp/ll15th-schoolstore/",
+  "conditions": [
+    "イープラス会員登録（無料）が必要",
+    "顔写真登録が必要",
+    "3歳以上有料"
+  ],
+  "maxPerformances": 2,
+  "ticketLimit": 4,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-lovelive-fes-encore",
+    "src-lovelive-15th-schoolstore-goods"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

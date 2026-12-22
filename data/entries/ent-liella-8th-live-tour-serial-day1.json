@@ -1,0 +1,35 @@
+{
+  "id": "ent-liella-8th-live-tour-serial-day1",
+  "eventId": "evt-liella-8th-live-tour",
+  "name": "最速先行抽選（各会場Day.1／Songbirds封入申込券）",
+  "method": "product_serial",
+  "performanceScope": "listed",
+  "performanceIds": [
+    "prf-liella-8th-live-tour-tokyo-day1",
+    "prf-liella-8th-live-tour-fukuoka-day1",
+    "prf-liella-8th-live-tour-aichi-day1"
+  ],
+  "applicationStart": "2026-11-18T12:00:00+09:00",
+  "applicationEnd": "2026-12-14T23:59:00+09:00",
+  "resultAt": "2026-12-19T13:00:00+09:00",
+  "paymentStart": "2026-12-19T13:00:00+09:00",
+  "paymentEnd": "2026-12-22T21:00:00+09:00",
+  "applicationUrl": null,
+  "conditions": [
+    "イープラス会員登録（無料）が必要",
+    "顔写真登録が必要",
+    "3歳以上有料"
+  ],
+  "maxPerformances": 3,
+  "ticketLimit": 4,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-liella-8th-live-tour"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

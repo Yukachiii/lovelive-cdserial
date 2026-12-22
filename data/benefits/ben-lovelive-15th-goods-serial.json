@@ -1,0 +1,50 @@
+{
+  "id": "ben-lovelive-15th-goods-serial",
+  "name": "ラブライブ！フェス Encore 最速先行抽選シリアルコード（シリーズ購買部グッズ）",
+  "type": "live_ticket_lottery",
+  "acquisitions": [
+    {
+      "items": [
+        {
+          "productId": "prd-lovelive-15th-cake-plate",
+          "editionId": null
+        },
+        {
+          "productId": "prd-lovelive-15th-cutlery-set",
+          "editionId": null
+        },
+        {
+          "productId": "prd-lovelive-15th-luncheon-mat",
+          "editionId": null
+        },
+        {
+          "productId": "prd-lovelive-15th-b2-tapestry",
+          "editionId": null
+        }
+      ],
+      "mode": "any",
+      "inclusion": "purchase_bonus",
+      "stores": null,
+      "entriesPerUnit": 1,
+      "note": "対象商品1点につきシリアルコード1つを付与"
+    }
+  ],
+  "entryIds": [
+    "ent-lovelive-fes-encore-serial-schoolstore"
+  ],
+  "eventIds": [],
+  "usagePeriodStart": "2026-11-16T12:00:00+09:00",
+  "usagePeriodEnd": "2026-11-29T23:59:00+09:00",
+  "usageConditions": [],
+  "sourceIds": [
+    "src-lovelive-15th-schoolstore-goods",
+    "src-lovelive-fes-encore"
+  ],
+  "recordedAt": "2026-12-23",
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "prd-hasunosora-new-single-2027-4",
+  "title": "蓮ノ空女学院スクールアイドルクラブ ニューシングル④（タイトル未定）",
+  "category": "cd",
+  "seriesIds": [
+    "ser-hasunosora"
+  ],
+  "artistIds": [
+    "art-hasunosora"
+  ],
+  "releaseDate": "2027-02-10",
+  "releaseDateNote": null,
+  "label": null,
+  "officialUrl": "https://www.lovelive-anime.jp/hasunosora/music/",
+  "editions": [
+    {
+      "id": "prd-hasunosora-new-single-2027-4--regular",
+      "name": "通常盤",
+      "catalogNumber": "LACM-24884",
+      "jan": null,
+      "priceTaxIncluded": 1650
+    }
+  ],
+  "serialCheck": {
+    "status": "not_listed",
+    "checkedAt": "2026-12-23T00:10:00+09:00",
+    "sourceIds": [
+      "src-hasunosora-music-list"
+    ],
+    "note": "確認した公式情報にシリアル封入の記載なし"
+  },
+  "sourceIds": [
+    "src-hasunosora-music-list"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": "アーティスト詳細・正式タイトルは確認時点で未発表のため、シリーズのグループ名義で仮登録。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

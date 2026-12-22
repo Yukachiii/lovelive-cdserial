@@ -1,0 +1,23 @@
+{
+  "id": "evt-aqours-online-kuji-marine-style",
+  "name": "『ラブライブ！サンシャイン!!』オンラインくじ Ver.LoveLive!Days ～Marine Style～",
+  "type": "online",
+  "seriesIds": [
+    "ser-sunshine"
+  ],
+  "artistIds": [
+    "art-aqours"
+  ],
+  "startDate": "2026-11-26",
+  "endDate": "2026-12-24",
+  "officialUrl": "https://kujibikido.com/lp/lovelive_aqours_marinestyle/",
+  "sourceIds": [
+    "src-kadokawa-aqours-online-kuji"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": "販売期間2026-11-26 17:00〜12-24 16:59、1回770円（税込、別途発送手数料）。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

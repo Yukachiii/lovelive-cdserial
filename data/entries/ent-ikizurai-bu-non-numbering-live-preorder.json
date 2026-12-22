@@ -1,0 +1,30 @@
+{
+  "id": "ent-ikizurai-bu-non-numbering-live-preorder",
+  "eventId": "evt-ikizurai-bu-non-numbering-live",
+  "name": "プレオーダー先行（抽選）",
+  "method": "open",
+  "performanceScope": "all",
+  "performanceIds": [],
+  "applicationStart": "2027-01-30T12:00:00+09:00",
+  "applicationEnd": "2027-03-14T23:59:00+09:00",
+  "resultAt": "2027-03-20T13:00:00+09:00",
+  "paymentStart": "2027-03-20T13:00:00+09:00",
+  "paymentEnd": "2027-03-23T21:00:00+09:00",
+  "applicationUrl": "https://eplus.jp/ikizulive_extra/",
+  "conditions": [
+    "イープラス会員登録（無料）が必要",
+    "顔写真登録が必要"
+  ],
+  "maxPerformances": 2,
+  "ticketLimit": 4,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-ikizulive-extra-live"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

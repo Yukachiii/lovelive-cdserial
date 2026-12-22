@@ -1,0 +1,41 @@
+{
+  "id": "prd-nijigasaki-movie-final-mubichike-card-1",
+  "title": "映画『ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 最終章』第1弾ムビチケ前売券（ムビチケカード）",
+  "category": "other",
+  "seriesIds": [
+    "ser-nijigasaki"
+  ],
+  "artistIds": [
+    "art-nijigasaki"
+  ],
+  "releaseDate": "2026-05-15",
+  "releaseDateNote": null,
+  "label": null,
+  "officialUrl": "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovelivefest_encore",
+  "editions": [
+    {
+      "id": "prd-nijigasaki-movie-final-mubichike-card-1--regular",
+      "name": "通常",
+      "catalogNumber": null,
+      "jan": null,
+      "priceTaxIncluded": 1800
+    }
+  ],
+  "serialCheck": {
+    "status": "confirmed_present",
+    "checkedAt": "2026-12-23T00:10:00+09:00",
+    "sourceIds": [
+      "src-lovelive-fes-encore"
+    ],
+    "note": "Encore公演最速先行抽選の対象商品"
+  },
+  "sourceIds": [
+    "src-lovelive-fes-encore"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": "第1弾カードとオンライン券は、2026年5〜6月のバンテリンドーム公演・虹ヶ咲先行抽選で未使用のもののみEncore最速先行の対象。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

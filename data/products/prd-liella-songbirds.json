@@ -1,0 +1,42 @@
+{
+  "id": "prd-liella-songbirds",
+  "title": "ラブライブ！スーパースター!! Liella! 8th LoveLive! Tour ～Our Song, Our Dreams～ テーマソングミニアルバム「Songbirds」",
+  "category": "cd",
+  "seriesIds": [
+    "ser-superstar"
+  ],
+  "artistIds": [
+    "art-liella"
+  ],
+  "releaseDate": "2026-11-18",
+  "releaseDateNote": null,
+  "label": "Lantis",
+  "officialUrl": "https://www.lovelive-anime.jp/yuigaoka/music/detail.php?p=01_6569",
+  "editions": [
+    {
+      "id": "prd-liella-songbirds--regular",
+      "name": "通常盤",
+      "catalogNumber": "LACA-25320",
+      "jan": null,
+      "priceTaxIncluded": 2530
+    }
+  ],
+  "serialCheck": {
+    "status": "confirmed_present",
+    "checkedAt": "2026-12-23T00:10:00+09:00",
+    "sourceIds": [
+      "src-liella-songbirds"
+    ],
+    "note": "初回生産特典として申込券を封入"
+  },
+  "sourceIds": [
+    "src-liella-songbirds",
+    "src-liella-8th-live-tour"
+  ],
+  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}
