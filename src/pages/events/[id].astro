@@ -3,6 +3,8 @@ import Layout from '../../layouts/Layout.astro';
 import SeriesBadges from '../../components/SeriesBadges.astro';
 import SerialBadge from '../../components/SerialBadge.astro';
 import EntryStatus from '../../components/EntryStatus.astro';
+import Glyph from '../../components/Glyph.astro';
+import { EVENT_GLYPH, ENTRY_METHOD_GLYPH } from '../../lib/glyphs.ts';
 import InfoMeta from '../../components/InfoMeta.astro';
 import { getData, url, productUrl, entryUrl } from '../../lib/site.ts';
 import type { Event } from '../../lib/types.ts';
@@ -33,7 +35,7 @@ const timeOnly = (v: string | null) => (v ? formatJst(v).split(' ')[1] ?? '' : '
   <div class="badges">
     <SeriesBadges seriesIds={event.seriesIds} />
     {event.seriesIds.length > 1 && <span class="badge badge-info">複数シリーズ合同</span>}
-    <span class="badge">{EVENT_TYPE_LABELS[event.type]}</span>
+    <span class="badge kind"><Glyph name={EVENT_GLYPH[event.type]} />{EVENT_TYPE_LABELS[event.type]}</span>
   </div>
   <h1>{event.name}</h1>
   {event.verification.status === 'unverified' && (
@@ -69,7 +71,7 @@ const timeOnly = (v: string | null) => (v ? formatJst(v).split(' ')[1] ?? '' : '
   {entries.length === 0 ? <p class="empty">抽選受付の情報は登録されていません。</p> : (
     entries.map((en) => (
       <article class="card">
-        <div class="badges"><EntryStatus entry={en} /><span class="badge">{ENTRY_METHOD_LABELS[en.method]}</span>{en.verification.status === 'unverified' && <span class="badge badge-warn">未確認情報</span>}</div>
+        <div class="badges"><EntryStatus entry={en} /><span class="badge kind"><Glyph name={ENTRY_METHOD_GLYPH[en.method]} />{ENTRY_METHOD_LABELS[en.method]}</span>{en.verification.status === 'unverified' && <span class="badge badge-warn">未確認情報</span>}</div>
         <h3><a href={entryUrl(en.id)}>{en.name}</a></h3>
         <dl class="facts small">
           <dt>受付期間</dt><dd>{formatJst(en.applicationStart)} 〜 {formatJst(en.applicationEnd)}</dd>

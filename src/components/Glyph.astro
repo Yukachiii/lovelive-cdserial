@@ -1,0 +1,131 @@
+---
+// 墨一色の線画アイコン（外部画像・外部フォントは使わない）。
+// 装飾目的なので既定で aria-hidden。意味は必ず隣のテキストで伝えること。
+export type GlyphName =
+  | 'cd' | 'bd' | 'book' | 'goods' | 'game' | 'tag'
+  | 'ticket' | 'mic' | 'speech' | 'pen' | 'phone' | 'shop' | 'envelope' | 'stack'
+  | 'penlight' | 'film' | 'monitor' | 'frame' | 'card';
+
+interface Props {
+  /** GlyphName（src/lib/glyphs.ts の対応表から渡す） */
+  name: GlyphName | string;
+  size?: number | string;
+  class?: string;
+}
+const { name, size = '1.15em', class: cls } = Astro.props;
+---
+<svg
+  class:list={['glyph', cls]}
+  width={size}
+  height={size}
+  viewBox="0 0 32 32"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {name === 'cd' && (<>
+    <circle cx="16" cy="16" r="12" />
+    <circle cx="16" cy="16" r="3.2" />
+    <path d="M8.6 12.2a8.4 8.4 0 0 1 4.6-4.4" />
+  </>)}
+  {name === 'bd' && (<>
+    <rect x="6" y="4" width="20" height="24" rx="1" />
+    <path d="M9.5 4v24" />
+    <circle cx="18" cy="14.5" r="5" />
+    <circle cx="18" cy="14.5" r="1.2" />
+    <path d="M13 23.5h10" />
+  </>)}
+  {name === 'book' && (<>
+    <path d="M16 9c-3.6-2.6-7.6-3-12-2v18c4.4-1 8.4-.6 12 2c3.6-2.6 7.6-3 12-2V7c-4.4-1-8.4-.6-12 2z" />
+    <path d="M16 9v18" />
+    <path d="M7.5 12c2-.3 3.8-.1 5.5.6M7.5 16c2-.3 3.8-.1 5.5.6" />
+  </>)}
+  {name === 'goods' && (<>
+    <rect x="10" y="3.5" width="12" height="19" rx="1" />
+    <path d="M16 11.2c-1-1.8-3.8-1.2-3.6.9c.2 1.8 3.6 3.9 3.6 3.9s3.4-2.1 3.6-3.9c.2-2.1-2.6-2.7-3.6-.9z" />
+    <path d="M16 22.5v2.5" />
+    <ellipse cx="16" cy="26.5" rx="9" ry="2.2" />
+  </>)}
+  {name === 'game' && (<>
+    <path d="M9 10h14c3.3 0 5.2 3 5.6 7.4c.4 4-1.4 6.6-3.6 6.6c-2 0-3-2.6-5-2.6h-8c-2 0-3 2.6-5 2.6c-2.2 0-4-2.6-3.6-6.6C3.8 13 5.7 10 9 10z" />
+    <path d="M10 14.5v5M7.5 17h5" />
+    <circle cx="21" cy="15.5" r="1" />
+    <circle cx="23.8" cy="18.5" r="1" />
+  </>)}
+  {name === 'tag' && (<>
+    <path d="M4.5 5.5v9.2L17.3 27.5l10.2-10.2L14.7 4.5H5.5a1 1 0 0 0-1 1z" />
+    <circle cx="10.5" cy="10.5" r="2" />
+  </>)}
+  {name === 'ticket' && (<>
+    <path d="M3.5 9h25v4.2a2.8 2.8 0 0 0 0 5.6V23h-25v-4.2a2.8 2.8 0 0 0 0-5.6z" />
+    <path d="M21 9.5v13" stroke-dasharray="1.6 2.2" />
+    <path d="M7.5 13.5h9M7.5 17.5h6" />
+  </>)}
+  {name === 'mic' && (<>
+    <rect x="12" y="3.5" width="8" height="13" rx="4" />
+    <path d="M7.5 14a8.5 8.5 0 0 0 17 0" />
+    <path d="M16 22.5v5M11 27.5h10" />
+  </>)}
+  {name === 'speech' && (<>
+    <path d="M5 6.5h22a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H14l-6 5v-5H5a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1z" />
+    <path d="M9.5 12h13M9.5 16h9" />
+  </>)}
+  {name === 'pen' && (<>
+    <path d="M6 26l1.6-5.8L21.4 6.4a2.3 2.3 0 0 1 3.2 3.2L10.8 23.4z" />
+    <path d="M19.3 8.5l4.2 4.2" />
+    <path d="M14.5 27.5c2.5-1.6 4 .8 6 -.4c1.4-.8 2.6-1.8 5-.6" />
+  </>)}
+  {name === 'phone' && (<>
+    <rect x="9" y="3" width="14" height="26" rx="2" />
+    <path d="M14 25.5h4" />
+    <path d="M13 11l3 3l4-5" />
+  </>)}
+  {name === 'shop' && (<>
+    <path d="M4.5 12h23l-2-6.5h-19z" />
+    <path d="M4.5 12c0 1.8 1.6 3 3.3 3s3.3-1.2 3.3-3c0 1.8 1.6 3 3.3 3s3.3-1.2 3.3-3c0 1.8 1.6 3 3.3 3s3.3-1.2 3.3-3c0 1.8 1.6 3 3.3 3" />
+    <path d="M6.5 15.5v12h19v-12" />
+    <path d="M13 27.5v-7h6v7" />
+  </>)}
+  {name === 'envelope' && (<>
+    <rect x="4" y="8" width="24" height="16.5" rx="1" />
+    <path d="M4.5 8.5L16 18l11.5-9.5" />
+  </>)}
+  {name === 'stack' && (<>
+    <path d="M20 6.3a10 10 0 0 1 7.6 12.2" />
+    <circle cx="13.5" cy="17.5" r="10" />
+    <circle cx="13.5" cy="17.5" r="2.8" />
+    <path d="M24.5 4.5v6M21.5 7.5h6" />
+  </>)}
+  {name === 'penlight' && (<>
+    <rect x="13" y="3.5" width="6" height="15" rx="3" />
+    <path d="M13.5 18.5h5v2h-5z" />
+    <path d="M14 20.5h4v8h-4z" />
+    <path d="M8 6l2.4 1.6M24 6l-2.4 1.6M6.5 12.5h3M25.5 12.5h-3" />
+  </>)}
+  {name === 'film' && (<>
+    <rect x="4" y="7" width="24" height="18" rx="1" />
+    <path d="M9 7v18M23 7v18" />
+    <path d="M4 11.5h5M4 16h5M4 20.5h5M23 11.5h5M23 16h5M23 20.5h5" />
+    <path d="M14 12.5v7l5-3.5z" />
+  </>)}
+  {name === 'monitor' && (<>
+    <rect x="4" y="5.5" width="24" height="16.5" rx="1" />
+    <path d="M16 22v5M11 27.5h10" />
+    <path d="M14 10.5v7l5-3.5z" />
+  </>)}
+  {name === 'frame' && (<>
+    <rect x="4.5" y="4.5" width="23" height="23" rx="1" />
+    <rect x="8.5" y="8.5" width="15" height="15" />
+    <path d="M9 21l4.5-5l3.5 3.5l2.5-2.5l4 4" />
+  </>)}
+  {name === 'card' && (<>
+    <rect x="3.5" y="7" width="25" height="18" rx="1.5" />
+    <circle cx="10.5" cy="14" r="2.6" />
+    <path d="M6.5 20.5c.8-2 2.3-3 4-3s3.2 1 4 3" />
+    <path d="M18 12.5h7M18 16.5h7M18 20.5h4" />
+  </>)}
+</svg>

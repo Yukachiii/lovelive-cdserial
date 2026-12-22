@@ -6,6 +6,8 @@ import { formatJst } from '../lib/datetime.ts';
 import { buildHaystack } from '../lib/normalize.ts';
 import SeriesBadges from './SeriesBadges.astro';
 import EntryStatus from './EntryStatus.astro';
+import Glyph from './Glyph.astro';
+import { ENTRY_METHOD_GLYPH, BENEFIT_GLYPH } from '../lib/glyphs.ts';
 
 interface Props {
   entry: Entry;
@@ -22,6 +24,8 @@ const dateParts = (v: string | null) => {
   return m ? { main: `${m[2]}/${m[3]}`, sub: m[4] ? `${m[1]} ${m[4]}` : m[1] } : null;
 };
 const deadline = dateParts(entry.applicationEnd);
+const firstBenefit = (ds.benefitsByEntry.get(entry.id) ?? [])[0];
+const glyph = firstBenefit ? BENEFIT_GLYPH[firstBenefit.type] : ENTRY_METHOD_GLYPH[entry.method];
 const haystack = buildHaystack([entry.name, event?.name, ...products.map((p) => p.title)]);
 ---
 <li
@@ -50,7 +54,7 @@ const haystack = buildHaystack([entry.name, event?.name, ...products.map((p) => 
   </p>
   <div class="item-meta">
     <span>受付: {formatJst(entry.applicationStart)} 〜 {formatJst(entry.applicationEnd)}</span>
-    <span>{ENTRY_METHOD_LABELS[entry.method]}</span>
+    <span class="kind"><Glyph name={glyph} />{ENTRY_METHOD_LABELS[entry.method]}</span>
     {products.length > 0 && <span>対象商品 {products.length}件</span>}
     {event && <a href={eventUrl(event.id)}>イベント詳細</a>}
   </div>

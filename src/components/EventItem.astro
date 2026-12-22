@@ -5,6 +5,8 @@ import { EVENT_TYPE_LABELS } from '../lib/labels.ts';
 import { buildHaystack } from '../lib/normalize.ts';
 import { formatJst } from '../lib/datetime.ts';
 import SeriesBadges from './SeriesBadges.astro';
+import Glyph from './Glyph.astro';
+import { EVENT_GLYPH } from '../lib/glyphs.ts';
 
 interface Props {
   event: Event;
@@ -69,7 +71,7 @@ for (const a of artists) {
   <div class="badges">
     <SeriesBadges seriesIds={event.seriesIds} link={false} />
     {event.seriesIds.length > 1 && <span class="badge badge-info">合同</span>}
-    <span class="badge">{EVENT_TYPE_LABELS[event.type]}</span>
+    <span class="badge kind"><Glyph name={EVENT_GLYPH[event.type]} />{EVENT_TYPE_LABELS[event.type]}</span>
     <span class="entry-status" data-event-status data-entries={JSON.stringify(timing)}></span>
     {event.verification.status === 'unverified' && <span class="badge badge-warn">未確認情報</span>}
   </div>

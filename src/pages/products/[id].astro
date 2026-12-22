@@ -2,6 +2,9 @@
 import Layout from '../../layouts/Layout.astro';
 import SeriesBadges from '../../components/SeriesBadges.astro';
 import SerialBadge from '../../components/SerialBadge.astro';
+import ProductFuda from '../../components/ProductFuda.astro';
+import Glyph from '../../components/Glyph.astro';
+import { CATEGORY_GLYPH, BENEFIT_GLYPH } from '../../lib/glyphs.ts';
 import EntryStatus from '../../components/EntryStatus.astro';
 import InfoMeta from '../../components/InfoMeta.astro';
 import { getData, url, eventUrl, entryUrl } from '../../lib/site.ts';
@@ -27,12 +30,17 @@ const typeChecks = Object.entries(product.serialCheck.byBenefitType ?? {});
 ---
 <Layout title={product.title} nav="products" description={`${product.title} のシリアル・応募特典情報`}>
   <p class="breadcrumbs"><a href={url('/')}>ホーム</a> › <a href={url('/products/')}>商品検索</a></p>
-  <div class="badges">
-    <SeriesBadges seriesIds={product.seriesIds} />
-    <span class="badge">{CATEGORY_LABELS[product.category]}</span>
-    <SerialBadge status={summary} />
+  <div class="product-head">
+    <ProductFuda product={product} />
+    <div class="product-head-text">
+      <div class="badges">
+        <SeriesBadges seriesIds={product.seriesIds} />
+        <span class="badge kind"><Glyph name={CATEGORY_GLYPH[product.category]} />{CATEGORY_LABELS[product.category]}</span>
+        <SerialBadge status={summary} />
+      </div>
+      <h1>{product.title}</h1>
+    </div>
   </div>
-  <h1>{product.title}</h1>
   {product.verification.status === 'unverified' && (
     <p class="notice notice-warn" role="note"><strong>未確認情報を含みます。</strong>{product.verification.note ?? '公式情報での確認が取れていない内容があります。'}</p>
   )}
@@ -84,7 +92,7 @@ const typeChecks = Object.entries(product.serialCheck.byBenefitType ?? {});
       const acqs = b.acquisitions.filter((a) => a.items.some((i) => i.productId === product.id));
       return (
         <article class="card">
-          <div class="badges"><span class="badge badge-info">{BENEFIT_TYPE_LABELS[b.type]}</span>{b.verification.status === 'unverified' && <span class="badge badge-warn">未確認情報</span>}</div>
+          <div class="badges"><span class="badge badge-info kind"><Glyph name={BENEFIT_GLYPH[b.type]} />{BENEFIT_TYPE_LABELS[b.type]}</span>{b.verification.status === 'unverified' && <span class="badge badge-warn">未確認情報</span>}</div>
           <h3>{b.name}</h3>
           <ul class="small">
             {acqs.map((a) => (

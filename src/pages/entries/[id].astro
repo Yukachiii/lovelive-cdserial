@@ -2,6 +2,8 @@
 import Layout from '../../layouts/Layout.astro';
 import SeriesBadges from '../../components/SeriesBadges.astro';
 import EntryStatus from '../../components/EntryStatus.astro';
+import Glyph from '../../components/Glyph.astro';
+import { ENTRY_METHOD_GLYPH } from '../../lib/glyphs.ts';
 import InfoMeta from '../../components/InfoMeta.astro';
 import { getData, url, productUrl, eventUrl } from '../../lib/site.ts';
 import type { Entry } from '../../lib/types.ts';
@@ -26,7 +28,7 @@ const title = `${event ? `${event.name} ` : ''}${entry.name}`;
   <p class="breadcrumbs"><a href={url('/')}>ホーム</a> › <a href={url('/entries/')}>抽選受付</a>{event && <> › <a href={eventUrl(event.id)}>{event.name}</a></>}</p>
   <div class="badges">
     {event && <SeriesBadges seriesIds={event.seriesIds} />}
-    <span class="badge">{ENTRY_METHOD_LABELS[entry.method]}</span>
+    <span class="badge kind"><Glyph name={ENTRY_METHOD_GLYPH[entry.method]} />{ENTRY_METHOD_LABELS[entry.method]}</span>
   </div>
   <h1>{event && <span class="muted" style="font-size:0.8em;display:block">{event.name}</span>}{entry.name}</h1>
   {entry.verification.status === 'unverified' && (

@@ -3,6 +3,9 @@ import Layout from '../layouts/Layout.astro';
 import EntryItem from '../components/EntryItem.astro';
 import ProductItem from '../components/ProductItem.astro';
 import SeriesBadges from '../components/SeriesBadges.astro';
+import Glyph from '../components/Glyph.astro';
+import TicketIllust from '../components/TicketIllust.astro';
+import { BENEFIT_GLYPH } from '../lib/glyphs.ts';
 import { getData, url, seriesUrl, productUrl, entryUrl, config } from '../lib/site.ts';
 import { computeEntryStatus } from '../lib/status.ts';
 import { productReleaseDate } from '../lib/dataset.ts';
@@ -33,6 +36,7 @@ const seriesList = [...ds.series].sort((a, b) => a.order - b.order);
   <div class="home-intro">
     <div>
       <h1 class="home-title">ラブライブ！シリーズ<br />シリアル情報データベース</h1>
+      <TicketIllust />
     </div>
     <div>
       <p class="lead">
@@ -58,20 +62,20 @@ const seriesList = [...ds.series].sort((a, b) => a.order - b.order);
       <section data-home-section="closing" data-limit="10" aria-labelledby="h-closing">
         <div class="section-head"><h2 id="h-closing"><span class="sec-no">01</span>締切間近（{config.closingSoonDays}日以内）<span data-count></span></h2></div>
         <ul class="item-list">{entryCandidates.map((e) => <EntryItem entry={e} />)}</ul>
-        <p class="empty" data-empty hidden>締切間近の抽選はありません。</p>
+        <p class="empty empty-illust" data-empty hidden><Glyph name="ticket" size="2.2em" /><span>締切間近の抽選はありません。</span></p>
       </section>
 
       <section data-home-section="open" data-limit="10" aria-labelledby="h-open">
         <div class="section-head"><h2 id="h-open"><span class="sec-no">02</span>現在受付中<span data-count></span></h2><a href={url('/entries/?status=open')}>すべて見る</a></div>
         <ul class="item-list">{entryCandidates.map((e) => <EntryItem entry={e} />)}</ul>
-        <p class="empty" data-empty hidden>現在受付中の抽選はありません。</p>
+        <p class="empty empty-illust" data-empty hidden><Glyph name="ticket" size="2.2em" /><span>現在受付中の抽選はありません。</span></p>
         <p data-more hidden class="small"><a href={url('/entries/?status=open')}>受付中の抽選をすべて見る</a></p>
       </section>
 
       <section data-home-section="upcoming" data-limit="8" aria-labelledby="h-upcoming">
         <div class="section-head"><h2 id="h-upcoming"><span class="sec-no">03</span>受付予定・期間未発表<span data-count></span></h2><a href={url('/entries/?status=upcoming')}>すべて見る</a></div>
         <ul class="item-list">{entryCandidates.map((e) => <EntryItem entry={e} />)}</ul>
-        <p class="empty" data-empty hidden>受付予定の抽選は登録されていません。</p>
+        <p class="empty empty-illust" data-empty hidden><Glyph name="ticket" size="2.2em" /><span>受付予定の抽選は登録されていません。</span></p>
       </section>
 
       <section data-home-section="recent" data-limit="8" data-days={config.recentReleaseDays} aria-labelledby="h-recent">
@@ -118,7 +122,7 @@ const seriesList = [...ds.series].sort((a, b) => a.order - b.order);
                     {rec ? <><span class="d-main">{rec[2]}/{rec[3]}</span><span class="d-sub">{rec[1]}</span></> : <span class="d-main">—</span>}
                   </div>
                   <div class="item-body">
-                    <div class="badges"><SeriesBadges seriesIds={seriesIds} link={false} /><span class="badge badge-info">{BENEFIT_TYPE_LABELS[b.type]}</span></div>
+                    <div class="badges"><SeriesBadges seriesIds={seriesIds} link={false} /><span class="badge badge-info kind"><Glyph name={BENEFIT_GLYPH[b.type]} />{BENEFIT_TYPE_LABELS[b.type]}</span></div>
                     <p class="item-title">{b.name}</p>
                     <div class="item-meta">
                       {products.slice(0, 3).map((p) => <a href={productUrl(p.id)}>{p.title}</a>)}

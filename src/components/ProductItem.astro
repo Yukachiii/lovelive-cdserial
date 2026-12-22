@@ -7,6 +7,8 @@ import { buildHaystack } from '../lib/normalize.ts';
 import { formatJst } from '../lib/datetime.ts';
 import SeriesBadges from './SeriesBadges.astro';
 import SerialBadge from './SerialBadge.astro';
+import Glyph from './Glyph.astro';
+import { CATEGORY_GLYPH } from '../lib/glyphs.ts';
 
 interface Props {
   product: Product;
@@ -68,7 +70,7 @@ const catalogNumbers = product.editions.map((e) => e.catalogNumber).filter(Boole
   <div class="item-body">
   <div class="badges">
     <SeriesBadges seriesIds={product.seriesIds} link={false} />
-    <span class="badge">{CATEGORY_LABELS[product.category]}</span>
+    <span class="badge kind"><Glyph name={CATEGORY_GLYPH[product.category]} />{CATEGORY_LABELS[product.category]}</span>
     <SerialBadge status={serial} short />
     {product.verification.status === 'unverified' && <span class="badge badge-warn">未確認情報</span>}
   </div>

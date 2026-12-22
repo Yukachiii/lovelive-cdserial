@@ -1,0 +1,34 @@
+---
+// トップページの挿絵: 墨で描いた「申込券の半券」。
+// シリアル欄は伏せ字（実在のコードを模した文字列は使わない）。装飾のため aria-hidden。
+---
+<svg class="ticket-illust" viewBox="0 0 320 128" role="presentation" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+    <!-- 券の外形（左右に切り欠き） -->
+    <path
+      class="ticket-paper"
+      d="M10 8h300v40a10 10 0 0 0 0 20v52H10V68a10 10 0 0 0 0-20z"
+    />
+    <!-- ミシン目 -->
+    <path d="M236 12v104" stroke-dasharray="3 4" />
+    <!-- 本券の罫線 -->
+    <path d="M26 30h120" />
+    <path d="M26 92h188" stroke-width="1" />
+    <path d="M26 104h150" stroke-width="1" />
+  </g>
+  <g fill="currentColor" font-family="var(--serif)">
+    <text x="26" y="26" font-size="13" font-weight="700" letter-spacing="2">先行抽選申込券</text>
+    <text x="26" y="50" font-size="9" letter-spacing="1.5" opacity=".75">SERIAL</text>
+    <text x="26" y="72" font-size="17" font-family="var(--mono)" letter-spacing="3">＊＊＊＊-＊＊＊＊</text>
+    <text x="26" y="88" font-size="8.5" opacity=".75">応募締切は公式サイトでご確認ください</text>
+    <text x="248" y="30" font-size="9" letter-spacing="2" opacity=".75">控</text>
+    <text x="248" y="112" font-size="8" font-family="var(--mono)" opacity=".75">No.</text>
+  </g>
+  <!-- 朱の判子 -->
+  <g class="ticket-stamp" transform="rotate(-12 274 70)">
+    <circle cx="274" cy="70" r="22" fill="none" stroke="var(--accent)" stroke-width="2" />
+    <circle cx="274" cy="70" r="18" fill="none" stroke="var(--accent)" stroke-width="0.8" />
+    <text x="274" y="66" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)" font-family="var(--serif)">締切</text>
+    <text x="274" y="80" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent)" font-family="var(--serif)">確認</text>
+  </g>
+</svg>
