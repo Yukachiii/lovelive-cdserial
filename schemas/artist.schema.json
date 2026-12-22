@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lovelive-cdserial.local/schemas/artist.schema.json",
+  "title": "Artist（グループ・ユニット・出演者）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "type", "seriesIds", "parentArtistIds", "officialUrl", "sourceIds", "lastCheckedAt"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "common.schema.json#/$defs/artistId" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "nameKana": { "type": "string", "maxLength": 200 },
+    "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "description": "検索用の別表記" },
+    "type": { "enum": ["group", "unit", "solo", "cast", "band", "other"] },
+    "seriesIds": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/seriesId" }, "uniqueItems": true },
+    "parentArtistIds": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/artistId" }, "uniqueItems": true, "description": "所属グループ等（ユニット→グループ）" },
+    "order": { "type": "integer", "minimum": 0 },
+    "officialUrl": { "$ref": "common.schema.json#/$defs/nullableUrl" },
+    "sourceIds": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/sourceId" }, "uniqueItems": true },
+    "lastCheckedAt": { "$ref": "common.schema.json#/$defs/dateTime" }
+  }
+}

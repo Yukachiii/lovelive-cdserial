@@ -1,0 +1,140 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SeriesBadges from '../../components/SeriesBadges.astro';
+import SerialBadge from '../../components/SerialBadge.astro';
+import EntryStatus from '../../components/EntryStatus.astro';
+import InfoMeta from '../../components/InfoMeta.astro';
+import { getData, url, eventUrl, entryUrl } from '../../lib/site.ts';
+import type { Product } from '../../lib/types.ts';
+import { CATEGORY_LABELS, BENEFIT_TYPE_LABELS, INCLUSION_LABELS, SERIAL_STATUS_LABELS, SERIAL_STATUS_DESCRIPTIONS } from '../../lib/labels.ts';
+import { effectiveSerialCheck, formatPrice, productReleaseDate, summarizeSerialStatus } from '../../lib/dataset.ts';
+import { formatJst } from '../../lib/datetime.ts';
+
+export function getStaticPaths() {
+  return getData().products.map((p) => ({ params: { id: p.id }, props: { product: p } }));
+}
+
+const { product } = Astro.props as { product: Product };
+const ds = getData();
+const artists = product.artistIds.map((id) => ds.artistsById.get(id)).filter((a) => !!a);
+const benefits = ds.benefitsByProduct.get(product.id) ?? [];
+const events = ds.eventsByProduct.get(product.id) ?? [];
+const release = productReleaseDate(product);
+const summary = summarizeSerialStatus(product);
+const editionName = (id: string | null) => (id ? (ds.editionsById.get(id)?.edition.name ?? id) : '全形態');
+const hasEditionChecks = product.editions.some((e) => e.serialCheck);
+const typeChecks = Object.entries(product.serialCheck.byBenefitType ?? {});
+---
+<Layout title={product.title} nav="products" description={`${product.title} のシリアル・応募特典情報`}>
+  <p class="breadcrumbs"><a href={url('/')}>ホーム</a> › <a href={url('/products/')}>商品検索</a></p>
+  <div class="badges">
+    <SeriesBadges seriesIds={product.seriesIds} />
+    <span class="badge">{CATEGORY_LABELS[product.category]}</span>
+    <SerialBadge status={summary} />
+  </div>
+  <h1>{product.title}</h1>
+  {product.verification.status === 'unverified' && (
+    <p class="notice notice-warn" role="note"><strong>未確認情報を含みます。</strong>{product.verification.note ?? '公式情報での確認が取れていない内容があります。'}</p>
+  )}
+
+  <dl class="facts card">
+    <dt>発売日</dt><dd>{release ? formatJst(release) : '未発表'}{product.releaseDateNote && <span class="muted">（{product.releaseDateNote}）</span>}</dd>
+    <dt>アーティスト</dt><dd>{artists.length ? artists.map((a) => a.name).join('、') : '—'}</dd>
+    <dt>レーベル・発売元</dt><dd>{product.label ?? '—'}</dd>
+    <dt>公式ページ</dt><dd>{product.officialUrl ? <a href={product.officialUrl} rel="noopener noreferrer" target="_blank">公式商品ページを開く</a> : '登録なし'}</dd>
+    {product.notes && <><dt>備考</dt><dd>{product.notes}</dd></>}
+  </dl>
+
+  <h2>商品形態・価格</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">形態</th><th scope="col">品番</th><th scope="col">JAN</th><th scope="col">税込価格</th>{hasEditionChecks && <th scope="col">シリアル</th>}</tr></thead>
+      <tbody>
+        {product.editions.map((e) => (
+          <tr id={e.id}>
+            <td>{e.name}{e.limited && <span class="badge badge-warn">限定</span>}{e.releaseDate && <div class="small muted">{formatJst(e.releaseDate)}発売</div>}{e.notes && <div class="small muted">{e.notes}</div>}</td>
+            <td>{e.catalogNumber ?? '未発表'}</td>
+            <td>{e.jan ?? '—'}</td>
+            <td class="num">{formatPrice(e.priceTaxIncluded)}</td>
+            {hasEditionChecks && <td><SerialBadge status={effectiveSerialCheck(product, e).status} short /></td>}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>シリアル確認状態</h2>
+  <div class="card">
+    <p><SerialBadge status={product.serialCheck.status} /></p>
+    <p class="small muted">{SERIAL_STATUS_DESCRIPTIONS[product.serialCheck.status]}</p>
+    {product.serialCheck.note && <p class="small">{product.serialCheck.note}</p>}
+    {typeChecks.length > 0 && (
+      <ul class="small">
+        {typeChecks.map(([t, s]) => <li>{BENEFIT_TYPE_LABELS[t as keyof typeof BENEFIT_TYPE_LABELS]}: {SERIAL_STATUS_LABELS[s]}</li>)}
+      </ul>
+    )}
+    <p class="small muted">確認日時: {product.serialCheck.checkedAt ? formatJst(product.serialCheck.checkedAt) : '未確認'}</p>
+  </div>
+
+  <h2>付属するシリアル・応募特典</h2>
+  {benefits.length === 0 ? (
+    <p class="empty">この商品を対象とする特典は登録されていません。{summary === 'not_listed' && '（公式情報に記載がないだけで、付属しないとは限りません）'}</p>
+  ) : (
+    benefits.map((b) => {
+      const acqs = b.acquisitions.filter((a) => a.items.some((i) => i.productId === product.id));
+      return (
+        <article class="card">
+          <div class="badges"><span class="badge badge-info">{BENEFIT_TYPE_LABELS[b.type]}</span>{b.verification.status === 'unverified' && <span class="badge badge-warn">未確認情報</span>}</div>
+          <h3>{b.name}</h3>
+          <ul class="small">
+            {acqs.map((a) => (
+              <li>
+                {a.mode === 'all' ? (
+                  <>複数商品の同時購入が必要: {a.items.map((i) => `${ds.productsById.get(i.productId)?.title ?? i.productId}（${editionName(i.editionId)}${(i.quantity ?? 1) > 1 ? ` ×${i.quantity}` : ''}）`).join(' ＋ ')}</>
+                ) : (
+                  <>対象形態: {a.items.filter((i) => i.productId === product.id).map((i) => editionName(i.editionId)).join('、')}</>
+                )}
+                ／ {INCLUSION_LABELS[a.inclusion]}
+                {a.stores && <> ／ 対象店舗: {a.stores.join('、')}</>}
+                ／ {a.entriesPerUnit === null ? '応募口数: 記載なし' : `1${a.mode === 'all' ? 'セット' : '点'}につき${a.entriesPerUnit}口`}
+                {a.note && <div class="muted">{a.note}</div>}
+              </li>
+            ))}
+          </ul>
+          {(b.usagePeriodStart || b.usagePeriodEnd) && <p class="small">利用期間: {formatJst(b.usagePeriodStart)} 〜 {formatJst(b.usagePeriodEnd)}</p>}
+          {b.usageConditions.length > 0 && <ul class="small">{b.usageConditions.map((c) => <li>{c}</li>)}</ul>}
+          {b.notes && <p class="small muted">{b.notes}</p>}
+          {b.entryIds.length > 0 && (
+            <>
+              <p class="small" style="margin-bottom:4px"><strong>この特典で応募できる抽選受付</strong></p>
+              <ul class="plain">
+                {b.entryIds.map((id) => {
+                  const en = ds.entriesById.get(id);
+                  const ev = en ? ds.eventsById.get(en.eventId) : undefined;
+                  return en ? (
+                    <li style="margin:6px 0">
+                      <EntryStatus entry={en} />{' '}
+                      <a href={entryUrl(en.id)}>{ev ? `${ev.name}　` : ''}{en.name}</a>
+                      <div class="small muted">受付: {formatJst(en.applicationStart)} 〜 {formatJst(en.applicationEnd)}</div>
+                    </li>
+                  ) : null;
+                })}
+              </ul>
+            </>
+          )}
+        </article>
+      );
+    })
+  )}
+
+  {events.length > 0 && (
+    <>
+      <h2>関連イベント</h2>
+      <ul>
+        {events.map((ev) => <li><a href={eventUrl(ev.id)}>{ev.name}</a>{ev.startDate && <span class="small muted">（{formatJst(ev.startDate)}〜）</span>}</li>)}
+      </ul>
+    </>
+  )}
+
+  <InfoMeta sourceIds={[...product.sourceIds, ...product.serialCheck.sourceIds, ...benefits.flatMap((b) => b.sourceIds)]} lastCheckedAt={product.lastCheckedAt} target={{ type: 'product', id: product.id, name: product.title }} />
+</Layout>

@@ -1,0 +1,15 @@
+{
+  "id": "src-sample-live",
+  "url": "https://example.com/sample/live",
+  "title": "【架空】サンプル1stライブ特設ページ",
+  "publisher": "サンプル運営（架空）",
+  "kind": "official_site",
+  "official": true,
+  "seriesIds": [
+    "ser-sample",
+    "ser-sample-two"
+  ],
+  "publishedAt": null,
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00",
+  "summary": "架空のテストデータ。2日間公演、シリアル先行は2回実施。"
+}

@@ -1,0 +1,18 @@
+---
+import type { SerialStatus } from '../lib/types.ts';
+import { SERIAL_STATUS_LABELS, SERIAL_STATUS_SHORT, SERIAL_STATUS_DESCRIPTIONS } from '../lib/labels.ts';
+interface Props {
+  status: SerialStatus;
+  short?: boolean;
+}
+const { status, short = false } = Astro.props;
+const cls = {
+  confirmed_present: 'badge-ok',
+  confirmed_absent: 'badge-danger',
+  not_listed: 'badge-warn',
+  unchecked: '',
+}[status];
+---
+<span class={`badge ${cls}`} title={SERIAL_STATUS_DESCRIPTIONS[status]}>
+  シリアル: {short ? SERIAL_STATUS_SHORT[status] : SERIAL_STATUS_LABELS[status]}
+</span>

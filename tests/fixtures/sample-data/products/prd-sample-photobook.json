@@ -1,0 +1,39 @@
+{
+  "id": "prd-sample-photobook",
+  "title": "【架空】テスト女学院 フォトブック",
+  "category": "book",
+  "seriesIds": [
+    "ser-sample-two"
+  ],
+  "artistIds": [
+    "art-test-group"
+  ],
+  "releaseDate": null,
+  "releaseDateNote": "2027年春発売予定",
+  "label": null,
+  "officialUrl": null,
+  "editions": [
+    {
+      "id": "prd-sample-photobook--regular",
+      "name": "通常版",
+      "catalogNumber": null,
+      "jan": null,
+      "priceTaxIncluded": null
+    }
+  ],
+  "serialCheck": {
+    "status": "unchecked",
+    "checkedAt": null,
+    "sourceIds": [],
+    "note": null
+  },
+  "sourceIds": [
+    "src-sample-news"
+  ],
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "unverified",
+    "note": "架空データ: 未確認情報の表示確認用"
+  }
+}

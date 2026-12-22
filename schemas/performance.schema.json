@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lovelive-cdserial.local/schemas/performance.schema.json",
+  "title": "Performance（個別公演）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "eventId", "name", "date", "openAt", "startAt", "venue", "sourceIds", "lastCheckedAt", "notes"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "common.schema.json#/$defs/performanceId" },
+    "eventId": { "$ref": "common.schema.json#/$defs/eventId" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 200, "description": "公演名（例: 東京公演 Day.1）" },
+    "order": { "type": "integer", "minimum": 0 },
+    "date": { "$ref": "common.schema.json#/$defs/nullableDate" },
+    "openAt": { "$ref": "common.schema.json#/$defs/nullableDateTime" },
+    "startAt": { "$ref": "common.schema.json#/$defs/nullableDateTime" },
+    "venue": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "prefecture"],
+          "properties": {
+            "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "prefecture": { "$ref": "common.schema.json#/$defs/nullableText" },
+            "online": { "type": "boolean" }
+          }
+        },
+        { "type": "null" }
+      ]
+    },
+    "artistIds": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/artistId" }, "uniqueItems": true, "description": "公演ごとに出演者が異なる場合のみ" },
+    "sourceIds": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/sourceId" }, "uniqueItems": true },
+    "lastCheckedAt": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "notes": { "$ref": "common.schema.json#/$defs/nullableText" }
+  }
+}

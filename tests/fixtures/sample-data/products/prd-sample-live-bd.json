@@ -1,0 +1,41 @@
+{
+  "id": "prd-sample-live-bd",
+  "title": "【架空】サンプルスターズ 0th LIVE Blu-ray",
+  "category": "bd_dvd",
+  "seriesIds": [
+    "ser-sample"
+  ],
+  "artistIds": [
+    "art-sample-group"
+  ],
+  "releaseDate": "2027-02-24",
+  "releaseDateNote": null,
+  "label": "架空レコード",
+  "officialUrl": null,
+  "editions": [
+    {
+      "id": "prd-sample-live-bd--bd",
+      "name": "Blu-ray",
+      "catalogNumber": "SMPL-0004",
+      "jan": null,
+      "priceTaxIncluded": 9900
+    }
+  ],
+  "serialCheck": {
+    "status": "not_listed",
+    "checkedAt": "2026-12-22T12:00:00+09:00",
+    "sourceIds": [
+      "src-sample-news"
+    ],
+    "note": null
+  },
+  "sourceIds": [
+    "src-sample-news"
+  ],
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

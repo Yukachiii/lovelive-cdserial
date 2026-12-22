@@ -1,0 +1,27 @@
+{
+  "id": "ent-sample-1st-live-old",
+  "eventId": "evt-sample-1st-live",
+  "name": "最速先行抽選（終了済み）",
+  "method": "application_ticket",
+  "performanceScope": "unknown",
+  "performanceIds": [],
+  "applicationStart": "2026-10-01T12:00:00+09:00",
+  "applicationEnd": "2026-10-15T23:59:00+09:00",
+  "resultAt": "2026-10-20",
+  "paymentStart": null,
+  "paymentEnd": null,
+  "applicationUrl": null,
+  "conditions": [],
+  "maxPerformances": null,
+  "ticketLimit": null,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-sample-live"
+  ],
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

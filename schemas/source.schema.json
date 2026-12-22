@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lovelive-cdserial.local/schemas/source.schema.json",
+  "title": "Source（情報ソース）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "url", "title", "publisher", "kind", "official", "seriesIds", "publishedAt", "lastCheckedAt", "summary"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "common.schema.json#/$defs/sourceId" },
+    "url": { "$ref": "common.schema.json#/$defs/url" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "publisher": { "type": "string", "minLength": 1, "maxLength": 200, "description": "運営元" },
+    "kind": { "enum": ["official_site", "official_news", "official_sns", "label", "ticket_site", "store", "game", "press", "other"] },
+    "official": { "type": "boolean", "description": "公式（権利元・レーベル・公式販売窓口）による情報か" },
+    "seriesIds": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/seriesId" }, "uniqueItems": true },
+    "publishedAt": { "$ref": "common.schema.json#/$defs/nullableDateOrDateTime" },
+    "lastCheckedAt": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 400, "description": "根拠となる事実の簡潔な要約（公式文章の転載禁止）" },
+    "status": { "enum": ["active", "gone"], "description": "gone=リンク切れ・削除済み" }
+  }
+}

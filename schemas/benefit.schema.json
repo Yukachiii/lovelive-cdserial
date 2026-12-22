@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lovelive-cdserial.local/schemas/benefit.schema.json",
+  "title": "Benefit（シリアル・応募特典）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "type", "acquisitions", "entryIds", "eventIds", "usagePeriodStart", "usagePeriodEnd", "usageConditions", "sourceIds", "recordedAt", "lastCheckedAt", "notes", "verification"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "common.schema.json#/$defs/benefitId" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "type": { "$ref": "common.schema.json#/$defs/benefitType" },
+    "acquisitions": {
+      "type": "array",
+      "minItems": 1,
+      "description": "入手方法（対象商品・形態と封入条件）。条件が異なるものは別要素に分ける",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["items", "mode", "inclusion", "stores", "entriesPerUnit", "note"],
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["productId", "editionId"],
+              "properties": {
+                "productId": { "$ref": "common.schema.json#/$defs/productId" },
+                "editionId": { "oneOf": [{ "$ref": "common.schema.json#/$defs/editionId" }, { "type": "null" }], "description": "null=その商品の全形態が対象" },
+                "quantity": { "type": "integer", "minimum": 1, "description": "必要数（省略時 1）" }
+              }
+            }
+          },
+          "mode": { "enum": ["any", "all"], "description": "any=いずれか1点の購入で入手 / all=全点まとめて購入で入手（複数商品連動）" },
+          "inclusion": {
+            "enum": ["all_copies", "first_press", "limited_edition", "store_bonus", "purchase_bonus", "campaign", "unknown"],
+            "description": "all_copies=全数封入 / first_press=初回生産分のみ / limited_edition=限定盤のみ / store_bonus=特定店舗特典 / purchase_bonus=購入者特典(全店) / campaign=キャンペーン / unknown=不明"
+          },
+          "stores": {
+            "oneOf": [{ "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 }, "uniqueItems": true }, { "type": "null" }],
+            "description": "対象店舗。店舗限定でなければ null"
+          },
+          "entriesPerUnit": { "$ref": "common.schema.json#/$defs/nullablePositiveInt", "description": "1点（mode=all の場合1セット）あたりの応募口数。不明は null" },
+          "note": { "$ref": "common.schema.json#/$defs/nullableText" }
+        }
+      }
+    },
+    "entryIds": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/entryId" }, "uniqueItems": true, "description": "この特典で応募できる抽選受付" },
+    "eventIds": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/eventId" }, "uniqueItems": true, "description": "抽選受付を経由しない関連イベント（entryIds から辿れるイベントは記載不要）" },
+    "usagePeriodStart": { "$ref": "common.schema.json#/$defs/nullableDateOrDateTime" },
+    "usagePeriodEnd": { "$ref": "common.schema.json#/$defs/nullableDateOrDateTime" },
+    "usageConditions": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 500 } },
+    "sourceIds": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/sourceId" }, "uniqueItems": true },
+    "recordedAt": { "$ref": "common.schema.json#/$defs/date", "description": "このデータベースに初めて登録した日（新着表示用。以後変更しない）" },
+    "lastCheckedAt": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "notes": { "$ref": "common.schema.json#/$defs/nullableText" },
+    "verification": { "$ref": "common.schema.json#/$defs/verification" }
+  }
+}

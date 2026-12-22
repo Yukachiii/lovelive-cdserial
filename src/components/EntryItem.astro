@@ -1,0 +1,46 @@
+---
+import type { Entry } from '../lib/types.ts';
+import { getData, entryUrl, eventUrl } from '../lib/site.ts';
+import { ENTRY_METHOD_LABELS } from '../lib/labels.ts';
+import { formatJst } from '../lib/datetime.ts';
+import { buildHaystack } from '../lib/normalize.ts';
+import SeriesBadges from './SeriesBadges.astro';
+import EntryStatus from './EntryStatus.astro';
+
+interface Props {
+  entry: Entry;
+}
+const { entry } = Astro.props;
+const ds = getData();
+const event = ds.eventsById.get(entry.eventId);
+const seriesIds = event?.seriesIds ?? [];
+const color = seriesIds.length === 1 ? ds.seriesById.get(seriesIds[0]!)?.color : undefined;
+const products = ds.productsByEntry.get(entry.id) ?? [];
+const haystack = buildHaystack([entry.name, event?.name, ...products.map((p) => p.title)]);
+---
+<li
+  class="item"
+  style={color ? `--series-color:${color}` : undefined}
+  data-item
+  data-entry-item
+  data-text={haystack}
+  data-series={seriesIds.join(' ')}
+  data-start={entry.applicationStart ?? ''}
+  data-end={entry.applicationEnd ?? ''}
+  data-override={entry.statusOverride ?? ''}
+  data-event-start={event?.startDate ?? ''}
+>
+  <div class="badges">
+    <SeriesBadges seriesIds={seriesIds} link={false} />
+    <EntryStatus entry={entry} />
+  </div>
+  <p class="item-title">
+    <a href={entryUrl(entry.id)}>{event ? `${event.name}　` : ''}{entry.name}</a>
+  </p>
+  <div class="item-meta">
+    <span>受付: {formatJst(entry.applicationStart)} 〜 {formatJst(entry.applicationEnd)}</span>
+    <span>{ENTRY_METHOD_LABELS[entry.method]}</span>
+    {products.length > 0 && <span>対象商品 {products.length}件</span>}
+    {event && <a href={eventUrl(event.id)}>イベント詳細</a>}
+  </div>
+</li>

@@ -1,0 +1,25 @@
+{
+  "id": "evt-sample-1st-live",
+  "name": "【架空】サンプル×テスト 合同1stライブ",
+  "type": "live",
+  "seriesIds": [
+    "ser-sample",
+    "ser-sample-two"
+  ],
+  "artistIds": [
+    "art-sample-group",
+    "art-test-group"
+  ],
+  "startDate": "2027-03-06",
+  "endDate": "2027-03-07",
+  "officialUrl": "https://example.com/sample/live",
+  "sourceIds": [
+    "src-sample-live"
+  ],
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

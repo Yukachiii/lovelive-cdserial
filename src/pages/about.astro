@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { config, issueUrl, repoUrl, getData, url } from '../lib/site.ts';
+import { SERIAL_STATUS_LABELS, SERIAL_STATUS_DESCRIPTIONS } from '../lib/labels.ts';
+import { STATUS_LABELS } from '../lib/status.ts';
+import type { SerialStatus } from '../lib/types.ts';
+import { formatJst } from '../lib/datetime.ts';
+
+const correction = issueUrl('correction');
+const submission = issueUrl('submission');
+const repo = repoUrl();
+const ds = getData();
+const latest = [...ds.products, ...ds.events, ...ds.entries, ...ds.benefits].map((x) => x.lastCheckedAt).sort().pop();
+---
+<Layout title="このサイトについて" nav="about">
+  <h1>このサイトについて</h1>
+  <p class="notice notice-info"><strong>{config.siteName}は、ファンが運営する非公式サイトです。</strong>ラブライブ！シリーズの権利者・公式・レーベル・販売店とは一切関係ありません。公式ロゴや画像は使用していません。</p>
+
+  <h2>掲載している情報</h2>
+  <ul>
+    <li>ラブライブ！シリーズの商品（CD・Blu-ray・書籍・グッズなど）に付属するシリアルコード・抽選申込券・購入特典の有無と条件</li>
+    <li>それらで応募できるライブ・イベントの抽選受付期間、当落発表日、応募条件</li>
+    <li>同じ抽選受付に応募できる商品の税込定価の比較（同じ応募条件のものに限る）</li>
+  </ul>
+  <p><strong>実際のシリアルコードの文字列は掲載・収集していません。</strong></p>
+
+  <h2>情報の扱い</h2>
+  <ul>
+    <li>公式サイト・公式ニュース・レーベル・公式チケット販売窓口の情報を優先し、その事実のみを要約して掲載しています。各ページに情報ソースへのリンクと最終確認日時を表示しています。</li>
+    <li>公式情報で確認できていない内容には「未確認情報」と表示しています。</li>
+    <li>未発表の項目は「未発表」と表示し、推測で補うことはしません。時刻が発表されていない日時は日付のみを表示します。</li>
+    <li>日時はすべて日本時間（JST）です。受付状況（受付中・締切まで残り時間など）は閲覧した時点の時刻で自動計算しています。</li>
+    <li>受付が終了した情報も<a href={url('/archive/')}>アーカイブ</a>として残しています。</li>
+  </ul>
+  {latest && <p class="small muted">データの最終確認: {formatJst(latest)}</p>}
+
+  <h2>シリアル確認状態の意味</h2>
+  <dl class="facts card">
+    {(Object.keys(SERIAL_STATUS_LABELS) as SerialStatus[]).map((k) => <><dt>{SERIAL_STATUS_LABELS[k]}</dt><dd>{SERIAL_STATUS_DESCRIPTIONS[k]}</dd></>)}
+  </dl>
+  <p class="small">「公式情報に記載なし」は「付属しない」という意味ではありません。</p>
+
+  <h2>受付状況の表示</h2>
+  <dl class="facts card">
+    <dt>{STATUS_LABELS.upcoming}</dt><dd>受付開始日時より前です。</dd>
+    <dt>{STATUS_LABELS.open}</dt><dd>受付期間中です。締切時刻が発表されている場合は残り時間を表示します。</dd>
+    <dt>{STATUS_LABELS.uncertain}</dt><dd>開始・締切の時刻が発表されておらず、現在受付中かを断定できない状態です。公式情報をご確認ください。</dd>
+    <dt>{STATUS_LABELS.unannounced}</dt><dd>受付期間が発表されていません。</dd>
+    <dt>{STATUS_LABELS.closed}</dt><dd>締切日時を過ぎたか、公式に受付終了が告知されました。</dd>
+  </dl>
+
+  <h2>価格比較について</h2>
+  <p>同じ抽選受付に応募できる商品を、購入方法（単品／複数商品の同時購入）・封入条件（初回生産分のみ等）・対象店舗・1点あたりの応募口数が同じグループに分けたうえで、グループ内でのみ税込定価を比較しています。条件の異なる商品は比較していません。実売価格・送料・店舗特典の有無は考慮していません。</p>
+
+  <h2>情報提供・訂正</h2>
+  <p>{config.contact.note}</p>
+  <ul>
+    {correction && <li><a href={correction} rel="noopener">情報の訂正を依頼する</a></li>}
+    {submission && <li><a href={submission} rel="noopener">新しい情報を提供する</a></li>}
+    {repo && <li><a href={repo} rel="noopener">GitHub リポジトリ</a></li>}
+    {!correction && <li>窓口のURLは準備中です。</li>}
+  </ul>
+  <p class="small muted">権利者の方で掲載内容に問題がある場合も、上記窓口からご連絡ください。速やかに対応します。</p>
+</Layout>

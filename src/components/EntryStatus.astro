@@ -1,0 +1,16 @@
+---
+// 受付状態。ビルド時点の状態は埋め込まず、閲覧時に src/scripts/entry-status.ts が計算して描画する。
+import type { Entry } from '../lib/types.ts';
+interface Props {
+  entry: Pick<Entry, 'applicationStart' | 'applicationEnd' | 'statusOverride'>;
+}
+const { entry } = Astro.props;
+---
+<span
+  class="entry-status"
+  data-entry-status
+  data-start={entry.applicationStart ?? ''}
+  data-end={entry.applicationEnd ?? ''}
+  data-override={entry.statusOverride ?? ''}
+  aria-live="polite"
+><span class="badge">受付状況は期間をご確認ください</span></span>

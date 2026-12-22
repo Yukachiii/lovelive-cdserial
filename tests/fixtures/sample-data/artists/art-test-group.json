@@ -1,0 +1,12 @@
+{
+  "id": "art-test-group",
+  "name": "テストガールズ",
+  "type": "group",
+  "seriesIds": [
+    "ser-sample-two"
+  ],
+  "parentArtistIds": [],
+  "officialUrl": null,
+  "sourceIds": [],
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00"
+}

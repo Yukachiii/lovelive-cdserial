@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lovelive-cdserial.local/schemas/entry.schema.json",
+  "title": "Entry（抽選受付）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "eventId", "name", "method", "performanceScope", "performanceIds", "applicationStart", "applicationEnd", "resultAt", "paymentStart", "paymentEnd", "applicationUrl", "conditions", "maxPerformances", "ticketLimit", "statusOverride", "sourceIds", "lastCheckedAt", "notes", "verification"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "common.schema.json#/$defs/entryId" },
+    "eventId": { "$ref": "common.schema.json#/$defs/eventId" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "method": {
+      "enum": ["product_serial", "application_ticket", "membership", "open", "other"],
+      "description": "product_serial=商品封入シリアル / application_ticket=応募券・店舗特典 / membership=会員先行 / open=誰でも応募可 / other"
+    },
+    "performanceScope": { "enum": ["all", "listed", "unknown"], "description": "all=全公演 / listed=performanceIds の公演のみ / unknown=未発表" },
+    "performanceIds": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/performanceId" }, "uniqueItems": true },
+    "applicationStart": { "$ref": "common.schema.json#/$defs/nullableDateOrDateTime" },
+    "applicationEnd": { "$ref": "common.schema.json#/$defs/nullableDateOrDateTime" },
+    "resultAt": { "$ref": "common.schema.json#/$defs/nullableDateOrDateTime", "description": "当落発表日時" },
+    "paymentStart": { "$ref": "common.schema.json#/$defs/nullableDateOrDateTime" },
+    "paymentEnd": { "$ref": "common.schema.json#/$defs/nullableDateOrDateTime" },
+    "applicationUrl": { "$ref": "common.schema.json#/$defs/nullableUrl" },
+    "conditions": { "type": "array", "items": { "type": "string", "minLength": 1, "maxLength": 500 }, "description": "応募条件（要約）" },
+    "maxPerformances": { "$ref": "common.schema.json#/$defs/nullablePositiveInt", "description": "1口あたり応募可能な公演数" },
+    "ticketLimit": { "$ref": "common.schema.json#/$defs/nullablePositiveInt", "description": "1申込あたりのチケット枚数上限" },
+    "ticketLimitNote": { "$ref": "common.schema.json#/$defs/nullableText" },
+    "statusOverride": {
+      "oneOf": [{ "enum": ["closed", "suspended"] }, { "type": "null" }],
+      "description": "予定枚数終了・中止などで日時と無関係に終了した場合のみ"
+    },
+    "statusNote": { "$ref": "common.schema.json#/$defs/nullableText" },
+    "sourceIds": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/sourceId" }, "uniqueItems": true },
+    "lastCheckedAt": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "notes": { "$ref": "common.schema.json#/$defs/nullableText" },
+    "verification": { "$ref": "common.schema.json#/$defs/verification" }
+  }
+}

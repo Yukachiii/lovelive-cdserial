@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EntryItem from '../components/EntryItem.astro';
+import ProductItem from '../components/ProductItem.astro';
+import SeriesBadges from '../components/SeriesBadges.astro';
+import { getData, url, seriesUrl, productUrl, entryUrl, config } from '../lib/site.ts';
+import { computeEntryStatus } from '../lib/status.ts';
+import { productReleaseDate } from '../lib/dataset.ts';
+import { BENEFIT_TYPE_LABELS } from '../lib/labels.ts';
+import { formatJst, jstDateString } from '../lib/datetime.ts';
+
+const ds = getData();
+const buildNow = Date.now();
+const DAY = 86400000;
+
+// 候補: ビルド時点で終了していない受付（再ビルドされなくても閲覧時に正しく振り分けられる）
+const entryCandidates = ds.entries.filter((e) => computeEntryStatus(e, buildNow).status !== 'closed');
+
+// 商品候補: 最近〜今後発売（再ビルド間隔を見込んで広めに取る）
+const fromDate = jstDateString(buildNow - (config.recentReleaseDays + 30) * DAY);
+const productCandidates = ds.products.filter((p) => {
+  const r = productReleaseDate(p);
+  return r === null || r >= fromDate;
+});
+
+const newBenefits = [...ds.benefits]
+  .sort((a, b) => b.recordedAt.localeCompare(a.recordedAt) || b.lastCheckedAt.localeCompare(a.lastCheckedAt))
+  .slice(0, 10);
+
+const seriesList = [...ds.series].sort((a, b) => a.order - b.order);
+---
+<Layout nav="home">
+  <h1>ラブライブ！シリーズ シリアル情報データベース</h1>
+  <p class="lead">
+    CD・Blu-ray などに付属するシリアルコード・抽選申込券・購入特典と、それで応募できるイベントの情報をまとめた非公式ファンサイトです。応募前に必ず公式情報をご確認ください。
+  </p>
+
+  <form class="search-form" action={url('/products/')} method="get" role="search">
+    <div class="field">
+      <label for="home-q">商品名・品番・グループ名で検索</label>
+      <input id="home-q" type="search" name="q" placeholder="例: LACM-、スーパースター、Liella!" />
+    </div>
+    <div><button class="button button-primary" type="submit">検索</button> <a class="small" href={url('/events/')}>イベントから探す</a></div>
+  </form>
+
+  <noscript><p class="notice notice-warn">受付状況の判定には JavaScript を使用しています。<a href={url('/entries/')}>抽選受付一覧</a>で受付期間をご確認ください。</p></noscript>
+
+  <div class="home-grid">
+    <section data-home-section="open" data-limit="10" aria-labelledby="h-open">
+      <div class="section-head"><h2 id="h-open">現在受付中<span class="small muted" data-count></span></h2><a href={url('/entries/?status=open')}>すべて見る</a></div>
+      <ul class="item-list">{entryCandidates.map((e) => <EntryItem entry={e} />)}</ul>
+      <p class="empty" data-empty hidden>現在受付中の抽選はありません。</p>
+      <p data-more hidden class="small"><a href={url('/entries/?status=open')}>受付中の抽選をすべて見る</a></p>
+    </section>
+
+    <section data-home-section="closing" data-limit="10" aria-labelledby="h-closing">
+      <div class="section-head"><h2 id="h-closing">締切間近（{config.closingSoonDays}日以内）<span class="small muted" data-count></span></h2></div>
+      <ul class="item-list">{entryCandidates.map((e) => <EntryItem entry={e} />)}</ul>
+      <p class="empty" data-empty hidden>締切間近の抽選はありません。</p>
+    </section>
+
+    <section data-home-section="upcoming" data-limit="8" aria-labelledby="h-upcoming">
+      <div class="section-head"><h2 id="h-upcoming">受付予定・期間未発表<span class="small muted" data-count></span></h2><a href={url('/entries/?status=upcoming')}>すべて見る</a></div>
+      <ul class="item-list">{entryCandidates.map((e) => <EntryItem entry={e} />)}</ul>
+      <p class="empty" data-empty hidden>受付予定の抽選は登録されていません。</p>
+    </section>
+
+    <section aria-labelledby="h-new">
+      <div class="section-head"><h2 id="h-new">新着シリアル情報</h2></div>
+      {newBenefits.length === 0 ? <p class="empty">登録された特典情報はまだありません。</p> : (
+        <ul class="item-list">
+          {newBenefits.map((b) => {
+            const products = [...new Set(b.acquisitions.flatMap((a) => a.items.map((i) => i.productId)))].map((id) => ds.productsById.get(id)).filter((p) => !!p);
+            const seriesIds = [...new Set(products.flatMap((p) => p.seriesIds))];
+            const color = seriesIds.length === 1 ? ds.seriesById.get(seriesIds[0]!)?.color : undefined;
+            return (
+              <li class="item" style={color ? `--series-color:${color}` : undefined}>
+                <div class="badges"><SeriesBadges seriesIds={seriesIds} link={false} /><span class="badge badge-info">{BENEFIT_TYPE_LABELS[b.type]}</span><span class="small muted">{formatJst(b.recordedAt)}登録</span></div>
+                <p class="item-title">{b.name}</p>
+                <div class="item-meta">
+                  {products.slice(0, 3).map((p) => <a href={productUrl(p.id)}>{p.title}</a>)}
+                  {products.length > 3 && <span>ほか{products.length - 3}件</span>}
+                  {b.entryIds.slice(0, 2).map((id) => <a href={entryUrl(id)}>応募先: {ds.entriesById.get(id)?.name}</a>)}
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+
+    <section data-home-section="recent" data-limit="8" data-days={config.recentReleaseDays} aria-labelledby="h-recent">
+      <div class="section-head"><h2 id="h-recent">最近発売された商品<span class="small muted" data-count></span></h2><a href={url('/products/?sort=release_desc')}>すべて見る</a></div>
+      <ul class="item-list">{productCandidates.map((p) => <ProductItem product={p} />)}</ul>
+      <p class="empty" data-empty hidden>直近{config.recentReleaseDays}日以内に発売された商品は登録されていません。</p>
+    </section>
+
+    <section data-home-section="future" data-limit="8" aria-labelledby="h-future">
+      <div class="section-head"><h2 id="h-future">発売予定の商品<span class="small muted" data-count></span></h2><a href={url('/products/?upcoming=1&sort=release_asc')}>すべて見る</a></div>
+      <ul class="item-list">{productCandidates.map((p) => <ProductItem product={p} />)}</ul>
+      <p class="empty" data-empty hidden>発売予定の商品は登録されていません。</p>
+      <p data-more hidden class="small"><a href={url('/products/?upcoming=1&sort=release_asc')}>発売予定の商品をすべて見る</a></p>
+    </section>
+  </div>
+
+  <section aria-labelledby="h-series">
+    <h2 id="h-series">シリーズから探す</h2>
+    <ul class="series-nav">
+      {seriesList.map((s) => <li><a href={seriesUrl(s.id)} style={`--series-color:${s.color}`}>{s.name}</a></li>)}
+    </ul>
+  </section>
+
+  <style>
+    /* 各セクションの候補は JS が表示を決めるまで隠す */
+    [data-home-section]:not([data-ready]) .item-list > :global(.item) { display: none; }
+  </style>
+  <script>
+    import '../scripts/home.ts';
+  </script>
+</Layout>

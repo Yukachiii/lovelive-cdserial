@@ -1,0 +1,29 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getData, seriesUrl } from '../../lib/site.ts';
+import { ARTIST_TYPE_LABELS } from '../../lib/labels.ts';
+
+const ds = getData();
+const seriesList = [...ds.series].sort((a, b) => a.order - b.order);
+const kindLabel = { main: '', spinoff: '派生作品', joint: 'シリーズ横断', other: '' } as const;
+---
+<Layout title="シリーズ一覧" nav="series">
+  <h1>シリーズ一覧</h1>
+  <ul class="item-list">
+    {seriesList.map((s) => {
+      const artists = ds.artists.filter((a) => a.seriesIds.includes(s.id)).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+      const productCount = ds.products.filter((p) => p.seriesIds.includes(s.id)).length;
+      const eventCount = ds.events.filter((e) => e.seriesIds.includes(s.id)).length;
+      return (
+        <li class="item" style={`--series-color:${s.color}`}>
+          <div class="badges">{kindLabel[s.kind] && <span class="badge">{kindLabel[s.kind]}</span>}{!s.active && <span class="badge">活動終了</span>}</div>
+          <p class="item-title"><a href={seriesUrl(s.id)}>{s.name}</a></p>
+          <div class="item-meta">
+            <span>商品 {productCount}件</span><span>イベント {eventCount}件</span>
+            {artists.length > 0 && <span>{artists.slice(0, 6).map((a) => `${a.name}（${ARTIST_TYPE_LABELS[a.type]}）`).join('、')}{artists.length > 6 ? ' ほか' : ''}</span>}
+          </div>
+        </li>
+      );
+    })}
+  </ul>
+</Layout>

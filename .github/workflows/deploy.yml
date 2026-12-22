@@ -1,0 +1,71 @@
+name: 検証・ビルド・デプロイ
+
+# main への push で データ検証 → テスト → ビルド → GitHub Pages へデプロイ。
+# いずれかが失敗した場合はデプロイされず、既存の公開サイトがそのまま維持される。
+# PR を前提としたワークフローはない（Muse は main へ直接 push する運用）。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 同時実行によるデプロイ競合を防ぐ。
+# 実行中のデプロイは中断せず完走させ、待機中のものは最新の1件だけが残る。
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 検証とビルド
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: 依存関係のインストール
+        run: npm ci
+
+      - name: データ検証
+        run: npm run validate
+
+      - name: テスト
+        run: npm test
+
+      - name: 型チェック
+        run: npm run typecheck
+
+      - name: Pages 設定の取得
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: 静的サイトのビルド
+        run: npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    name: GitHub Pages へデプロイ
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,37 @@
+{
+  "id": "ben-sample-game-item",
+  "name": "ゲーム内アイテム交換シリアル",
+  "type": "game_item",
+  "acquisitions": [
+    {
+      "items": [
+        {
+          "productId": "prd-sample-1st-single",
+          "editionId": "prd-sample-1st-single--limited"
+        }
+      ],
+      "mode": "any",
+      "inclusion": "limited_edition",
+      "stores": null,
+      "entriesPerUnit": null,
+      "note": null
+    }
+  ],
+  "entryIds": [],
+  "eventIds": [],
+  "usagePeriodStart": "2026-12-10",
+  "usagePeriodEnd": "2027-12-31",
+  "usageConditions": [
+    "架空ゲームで使用可能"
+  ],
+  "sourceIds": [
+    "src-sample-news"
+  ],
+  "recordedAt": "2026-12-21",
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

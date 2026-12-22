@@ -1,0 +1,36 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EntryItem from '../components/EntryItem.astro';
+import { getData, url } from '../lib/site.ts';
+
+const ds = getData();
+const entries = [...ds.entries].sort((a, b) => (b.applicationEnd ?? '').localeCompare(a.applicationEnd ?? ''));
+const seriesList = [...ds.series].sort((a, b) => a.order - b.order);
+---
+<Layout title="アーカイブ（受付終了）" nav="archive" description="受付が終了した抽選受付のアーカイブです。">
+  <h1>アーカイブ（受付終了した抽選）</h1>
+  <p class="small muted">受付が終了した抽選受付の記録です。終了したイベントは<a href={url('/events/?past=1&status=closed')}>イベント検索</a>からも探せます。</p>
+  <form class="search-form" data-filter-form role="search" aria-label="アーカイブの絞り込み">
+    <div class="row">
+      <div class="field">
+        <label for="q">キーワード</label>
+        <input id="q" type="search" name="q" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="series">シリーズ</label>
+        <select id="series" name="series">
+          <option value="">すべて</option>
+          {seriesList.map((s) => <option value={s.id}>{s.name}</option>)}
+        </select>
+      </div>
+      <input type="hidden" name="status" value="closed" />
+      <input type="hidden" name="sort" value="end_desc" />
+    </div>
+  </form>
+  <div class="result-bar"><span data-filter-count aria-live="polite"></span></div>
+  <ul class="item-list" data-filter-list>{entries.map((e) => <EntryItem entry={e} />)}</ul>
+  <p class="empty" data-filter-empty hidden>受付終了した抽選はまだありません。</p>
+  <script>
+    import '../scripts/list-filter.ts';
+  </script>
+</Layout>

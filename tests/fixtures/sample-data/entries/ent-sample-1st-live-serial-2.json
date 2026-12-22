@@ -1,0 +1,29 @@
+{
+  "id": "ent-sample-1st-live-serial-2",
+  "eventId": "evt-sample-1st-live",
+  "name": "シリアル先行抽選（第2弾・Day.2のみ）",
+  "method": "product_serial",
+  "performanceScope": "listed",
+  "performanceIds": [
+    "prf-sample-1st-live-day2"
+  ],
+  "applicationStart": "2099-02-01",
+  "applicationEnd": null,
+  "resultAt": null,
+  "paymentStart": null,
+  "paymentEnd": null,
+  "applicationUrl": null,
+  "conditions": [],
+  "maxPerformances": null,
+  "ticketLimit": null,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-sample-live"
+  ],
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

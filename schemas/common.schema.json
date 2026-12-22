@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lovelive-cdserial.local/schemas/common.schema.json",
+  "title": "共通定義",
+  "$defs": {
+    "seriesId": { "type": "string", "pattern": "^ser-[a-z0-9]+(-[a-z0-9]+)*$", "description": "シリーズID（ser- で始まる小文字英数字とハイフン）" },
+    "artistId": { "type": "string", "pattern": "^art-[a-z0-9]+(-[a-z0-9]+)*$" },
+    "productId": { "type": "string", "pattern": "^prd-[a-z0-9]+(-[a-z0-9]+)*$" },
+    "editionId": { "type": "string", "pattern": "^prd-[a-z0-9]+(-[a-z0-9]+)*--[a-z0-9]+(-[a-z0-9]+)*$", "description": "商品形態ID。<商品ID>--<形態スラッグ>" },
+    "benefitId": { "type": "string", "pattern": "^ben-[a-z0-9]+(-[a-z0-9]+)*$" },
+    "eventId": { "type": "string", "pattern": "^evt-[a-z0-9]+(-[a-z0-9]+)*$" },
+    "performanceId": { "type": "string", "pattern": "^prf-[a-z0-9]+(-[a-z0-9]+)*$" },
+    "entryId": { "type": "string", "pattern": "^ent-[a-z0-9]+(-[a-z0-9]+)*$" },
+    "sourceId": { "type": "string", "pattern": "^src-[a-z0-9]+(-[a-z0-9]+)*$" },
+
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "日付のみ（YYYY-MM-DD）。日本時間の暦日として扱う"
+    },
+    "dateTime": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2})?[+-]\\d{2}:\\d{2}$",
+      "description": "タイムゾーンオフセット付き日時（例: 2026-12-25T23:59:00+09:00）"
+    },
+    "dateOrDateTime": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}(:\\d{2})?[+-]\\d{2}:\\d{2})?$",
+      "description": "時刻判明時はオフセット付き日時、日付のみ判明時は YYYY-MM-DD。時刻を捏造しないこと"
+    },
+    "nullableDate": { "oneOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }] },
+    "nullableDateTime": { "oneOf": [{ "$ref": "#/$defs/dateTime" }, { "type": "null" }] },
+    "nullableDateOrDateTime": { "oneOf": [{ "$ref": "#/$defs/dateOrDateTime" }, { "type": "null" }] },
+
+    "url": { "type": "string", "format": "uri", "pattern": "^https?://", "maxLength": 2000 },
+    "nullableUrl": { "oneOf": [{ "$ref": "#/$defs/url" }, { "type": "null" }] },
+
+    "price": {
+      "description": "税込価格（円・整数）。不明は null",
+      "oneOf": [{ "type": "integer", "minimum": 0, "maximum": 10000000 }, { "type": "null" }]
+    },
+    "nullableText": { "oneOf": [{ "type": "string", "minLength": 1, "maxLength": 2000 }, { "type": "null" }] },
+    "nullablePositiveInt": { "oneOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }] },
+
+    "serialStatus": {
+      "enum": ["confirmed_present", "confirmed_absent", "not_listed", "unchecked"],
+      "description": "confirmed_present=付属ありと確認済み / confirmed_absent=付属なしと明示的に確認済み / not_listed=確認した公式情報に記載なし / unchecked=未調査"
+    },
+    "benefitType": {
+      "enum": [
+        "live_ticket_lottery",
+        "release_event",
+        "talk_event",
+        "handover_signing",
+        "game_item",
+        "digital_content",
+        "store_limited",
+        "campaign",
+        "multi_purchase",
+        "other"
+      ]
+    },
+    "serialCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "checkedAt", "sourceIds", "note"],
+      "properties": {
+        "status": { "$ref": "#/$defs/serialStatus" },
+        "checkedAt": { "$ref": "#/$defs/nullableDateTime", "description": "確認日時。unchecked の場合のみ null 可" },
+        "sourceIds": { "type": "array", "items": { "$ref": "#/$defs/sourceId" }, "uniqueItems": true },
+        "note": { "$ref": "#/$defs/nullableText" },
+        "byBenefitType": {
+          "type": "object",
+          "description": "特典種別ごとの確認状態（任意）",
+          "propertyNames": { "$ref": "#/$defs/benefitType" },
+          "additionalProperties": { "$ref": "#/$defs/serialStatus" }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "enum": ["official", "unverified"],
+          "description": "official=公式情報で確認済み / unverified=未確認情報（サイト上で明示表示される）"
+        },
+        "note": { "$ref": "#/$defs/nullableText" }
+      }
+    }
+  }
+}

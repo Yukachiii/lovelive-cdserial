@@ -1,0 +1,14 @@
+{
+  "id": "src-sample-news",
+  "url": "https://example.com/sample/news/1",
+  "title": "【架空】サンプル1stシングル発売のお知らせ",
+  "publisher": "サンプル運営（架空）",
+  "kind": "official_news",
+  "official": true,
+  "seriesIds": [
+    "ser-sample"
+  ],
+  "publishedAt": "2026-10-01",
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00",
+  "summary": "架空のテストデータ。1stシングルの初回生産分に1stライブ先行抽選申込シリアルを封入。"
+}

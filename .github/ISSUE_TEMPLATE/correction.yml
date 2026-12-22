@@ -1,0 +1,42 @@
+name: 情報の訂正
+description: 掲載情報の誤り・古い情報を報告する
+title: "[訂正] "
+labels: ["correction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        掲載内容の誤りのご報告ありがとうございます。
+        **シリアルコードそのもの（実際のコード文字列）は絶対に書き込まないでください。**
+  - type: input
+    id: target
+    attributes:
+      label: 対象ページ・データID
+      description: ページURL、またはページ下部に表示されている「データID」
+      placeholder: "例: product: prd-xxxx / https://..."
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: 誤っている内容
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: 正しい内容
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 根拠となる公式情報のURL
+      description: 公式サイト・公式ニュース・レーベル・公式チケットサイトなど
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: 補足

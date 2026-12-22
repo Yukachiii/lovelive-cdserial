@@ -1,0 +1,18 @@
+{
+  "id": "prf-sample-1st-live-day1",
+  "eventId": "evt-sample-1st-live",
+  "name": "Day.1",
+  "order": 1,
+  "date": "2027-03-06",
+  "openAt": "2027-03-06T16:00:00+09:00",
+  "startAt": "2027-03-06T17:00:00+09:00",
+  "venue": {
+    "name": "架空アリーナ",
+    "prefecture": "東京都"
+  },
+  "sourceIds": [
+    "src-sample-live"
+  ],
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00",
+  "notes": null
+}

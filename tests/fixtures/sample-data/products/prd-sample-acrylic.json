@@ -1,0 +1,39 @@
+{
+  "id": "prd-sample-acrylic",
+  "title": "【架空】アクリルスタンド",
+  "category": "goods",
+  "seriesIds": [
+    "ser-sample"
+  ],
+  "artistIds": [],
+  "releaseDate": "2026-11-01",
+  "releaseDateNote": null,
+  "label": null,
+  "officialUrl": null,
+  "editions": [
+    {
+      "id": "prd-sample-acrylic--regular",
+      "name": "単品",
+      "catalogNumber": null,
+      "jan": null,
+      "priceTaxIncluded": 1650
+    }
+  ],
+  "serialCheck": {
+    "status": "confirmed_absent",
+    "checkedAt": "2026-12-22T12:00:00+09:00",
+    "sourceIds": [
+      "src-sample-news"
+    ],
+    "note": "公式商品ページに「シリアルは付属しません」と明記（架空）"
+  },
+  "sourceIds": [
+    "src-sample-news"
+  ],
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

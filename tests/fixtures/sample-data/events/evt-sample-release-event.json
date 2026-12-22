@@ -1,0 +1,23 @@
+{
+  "id": "evt-sample-release-event",
+  "name": "【架空】1stシングル発売記念お渡し会",
+  "type": "handover_signing",
+  "seriesIds": [
+    "ser-sample"
+  ],
+  "artistIds": [
+    "art-sample-group"
+  ],
+  "startDate": null,
+  "endDate": null,
+  "officialUrl": null,
+  "sourceIds": [
+    "src-sample-news"
+  ],
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

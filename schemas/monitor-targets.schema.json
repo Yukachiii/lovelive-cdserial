@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lovelive-cdserial.local/schemas/monitor-targets.schema.json",
+  "title": "監視対象URL設定（Muse用）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["targets"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "description": { "type": "string" },
+    "targets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "url", "name", "seriesIds", "kind", "priority", "checkFrequency", "enabled"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "url": { "$ref": "common.schema.json#/$defs/url" },
+          "name": { "type": "string", "minLength": 1 },
+          "seriesIds": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/seriesId" }, "uniqueItems": true },
+          "kind": { "enum": ["news", "discography", "event", "ticket", "game", "label", "other"] },
+          "priority": { "enum": ["high", "normal", "low"] },
+          "checkFrequency": { "enum": ["daily", "weekly", "monthly"] },
+          "enabled": { "type": "boolean" },
+          "notes": { "$ref": "common.schema.json#/$defs/nullableText" }
+        }
+      }
+    }
+  }
+}

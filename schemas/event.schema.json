@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lovelive-cdserial.local/schemas/event.schema.json",
+  "title": "Event（イベント）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "type", "seriesIds", "artistIds", "startDate", "endDate", "officialUrl", "sourceIds", "lastCheckedAt", "notes", "verification"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "common.schema.json#/$defs/eventId" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "nameKana": { "type": "string", "maxLength": 300 },
+    "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "type": { "enum": ["live", "release_event", "talk_event", "handover_signing", "screening", "online", "exhibition", "other"] },
+    "seriesIds": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/seriesId" }, "uniqueItems": true, "description": "合同イベントは複数指定" },
+    "artistIds": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/artistId" }, "uniqueItems": true, "description": "出演者" },
+    "performersNote": { "$ref": "common.schema.json#/$defs/nullableText", "description": "出演者の補足" },
+    "startDate": { "$ref": "common.schema.json#/$defs/nullableDate" },
+    "endDate": { "$ref": "common.schema.json#/$defs/nullableDate" },
+    "officialUrl": { "$ref": "common.schema.json#/$defs/nullableUrl" },
+    "sourceIds": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/sourceId" }, "uniqueItems": true },
+    "lastCheckedAt": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "notes": { "$ref": "common.schema.json#/$defs/nullableText" },
+    "verification": { "$ref": "common.schema.json#/$defs/verification" }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ent-sample-1st-live-serial-1",
+  "eventId": "evt-sample-1st-live",
+  "name": "シリアル先行抽選（第1弾）",
+  "method": "product_serial",
+  "performanceScope": "all",
+  "performanceIds": [],
+  "applicationStart": "2026-12-10T12:00:00+09:00",
+  "applicationEnd": "2099-12-31T23:59:00+09:00",
+  "resultAt": "2100-01-10T18:00:00+09:00",
+  "paymentStart": "2100-01-10T18:00:00+09:00",
+  "paymentEnd": "2100-01-13T21:00:00+09:00",
+  "applicationUrl": "https://example.com/sample/ticket",
+  "conditions": [
+    "1シリアルにつき1公演・1申込",
+    "1申込につき2枚まで"
+  ],
+  "maxPerformances": 1,
+  "ticketLimit": 2,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-sample-live"
+  ],
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

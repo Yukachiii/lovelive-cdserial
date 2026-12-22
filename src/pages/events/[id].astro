@@ -1,0 +1,107 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SeriesBadges from '../../components/SeriesBadges.astro';
+import SerialBadge from '../../components/SerialBadge.astro';
+import EntryStatus from '../../components/EntryStatus.astro';
+import InfoMeta from '../../components/InfoMeta.astro';
+import { getData, url, productUrl, entryUrl } from '../../lib/site.ts';
+import type { Event } from '../../lib/types.ts';
+import { EVENT_TYPE_LABELS, ENTRY_METHOD_LABELS, BENEFIT_TYPE_LABELS, CATEGORY_LABELS } from '../../lib/labels.ts';
+import { formatJst } from '../../lib/datetime.ts';
+import { summarizeSerialStatus, productReleaseDate } from '../../lib/dataset.ts';
+
+export function getStaticPaths() {
+  return getData().events.map((e) => ({ params: { id: e.id }, props: { event: e } }));
+}
+
+const { event } = Astro.props as { event: Event };
+const ds = getData();
+const artists = event.artistIds.map((id) => ds.artistsById.get(id)).filter((a) => !!a);
+const performances = ds.performancesByEvent.get(event.id) ?? [];
+const entries = ds.entriesByEvent.get(event.id) ?? [];
+const products = ds.productsByEvent.get(event.id) ?? [];
+const benefits = ds.benefitsByEvent.get(event.id) ?? [];
+const perfName = (id: string) => ds.performancesById.get(id)?.name ?? id;
+const period =
+  event.startDate && event.endDate && event.startDate !== event.endDate
+    ? `${formatJst(event.startDate)} 〜 ${formatJst(event.endDate)}`
+    : formatJst(event.startDate);
+const timeOnly = (v: string | null) => (v ? formatJst(v).split(' ')[1] ?? '' : '未発表');
+---
+<Layout title={event.name} nav="events" description={`${event.name} の抽選受付・応募対象商品の情報`}>
+  <p class="breadcrumbs"><a href={url('/')}>ホーム</a> › <a href={url('/events/')}>イベント検索</a></p>
+  <div class="badges">
+    <SeriesBadges seriesIds={event.seriesIds} />
+    {event.seriesIds.length > 1 && <span class="badge badge-info">複数シリーズ合同</span>}
+    <span class="badge">{EVENT_TYPE_LABELS[event.type]}</span>
+  </div>
+  <h1>{event.name}</h1>
+  {event.verification.status === 'unverified' && (
+    <p class="notice notice-warn" role="note"><strong>未確認情報を含みます。</strong>{event.verification.note ?? ''}</p>
+  )}
+  <dl class="facts card">
+    <dt>開催日</dt><dd>{period}</dd>
+    <dt>出演</dt><dd>{artists.length ? artists.map((a) => a.name).join('、') : '未発表'}{event.performersNote && <div class="small muted">{event.performersNote}</div>}</dd>
+    <dt>公式ページ</dt><dd>{event.officialUrl ? <a href={event.officialUrl} rel="noopener noreferrer" target="_blank">公式イベントページを開く</a> : '登録なし'}</dd>
+    {event.notes && <><dt>備考</dt><dd>{event.notes}</dd></>}
+  </dl>
+
+  <h2>公演</h2>
+  {performances.length === 0 ? <p class="empty">個別公演の情報は登録されていません。</p> : (
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">公演</th><th scope="col">日付</th><th scope="col">開場 / 開演</th><th scope="col">会場</th></tr></thead>
+        <tbody>
+          {performances.map((p) => (
+            <tr id={p.id}>
+              <td>{p.name}{p.notes && <div class="small muted">{p.notes}</div>}</td>
+              <td>{formatJst(p.date)}</td>
+              <td>{timeOnly(p.openAt)} / {timeOnly(p.startAt)}</td>
+              <td>{p.venue ? `${p.venue.name}${p.venue.prefecture ? `（${p.venue.prefecture}）` : ''}` : '未発表'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+
+  <h2>抽選受付</h2>
+  {entries.length === 0 ? <p class="empty">抽選受付の情報は登録されていません。</p> : (
+    entries.map((en) => (
+      <article class="card">
+        <div class="badges"><EntryStatus entry={en} /><span class="badge">{ENTRY_METHOD_LABELS[en.method]}</span>{en.verification.status === 'unverified' && <span class="badge badge-warn">未確認情報</span>}</div>
+        <h3><a href={entryUrl(en.id)}>{en.name}</a></h3>
+        <dl class="facts small">
+          <dt>受付期間</dt><dd>{formatJst(en.applicationStart)} 〜 {formatJst(en.applicationEnd)}</dd>
+          <dt>当落発表</dt><dd>{formatJst(en.resultAt)}</dd>
+          <dt>対象公演</dt><dd>{en.performanceScope === 'all' ? '全公演' : en.performanceScope === 'listed' ? en.performanceIds.map(perfName).join('、') : '未発表'}</dd>
+        </dl>
+        <p class="small"><a href={entryUrl(en.id)}>応募条件・対象商品・価格比較を見る →</a></p>
+      </article>
+    ))
+  )}
+
+  <h2>応募対象商品（逆引き）</h2>
+  {products.length === 0 ? <p class="empty">このイベントに応募できる商品は登録されていません。</p> : (
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">商品</th><th scope="col">種別</th><th scope="col">発売日</th><th scope="col">特典</th></tr></thead>
+        <tbody>
+          {products.map((p) => {
+            const bs = benefits.filter((b) => b.acquisitions.some((a) => a.items.some((i) => i.productId === p.id)));
+            return (
+              <tr>
+                <td><a href={productUrl(p.id)}>{p.title}</a><div><SerialBadge status={summarizeSerialStatus(p)} short /></div></td>
+                <td>{CATEGORY_LABELS[p.category]}</td>
+                <td>{formatJst(productReleaseDate(p))}</td>
+                <td class="small">{bs.map((b) => <div>{BENEFIT_TYPE_LABELS[b.type]}</div>)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  )}
+
+  <InfoMeta sourceIds={[...event.sourceIds, ...performances.flatMap((p) => p.sourceIds), ...entries.flatMap((e) => e.sourceIds)]} lastCheckedAt={event.lastCheckedAt} target={{ type: 'event', id: event.id, name: event.name }} />
+</Layout>

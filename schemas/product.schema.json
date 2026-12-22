@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lovelive-cdserial.local/schemas/product.schema.json",
+  "title": "Product（商品）と Edition（商品形態）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "category", "seriesIds", "artistIds", "releaseDate", "releaseDateNote", "label", "officialUrl", "editions", "serialCheck", "sourceIds", "lastCheckedAt", "notes", "verification"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "common.schema.json#/$defs/productId" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "titleKana": { "type": "string", "maxLength": 300 },
+    "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "category": { "enum": ["cd", "bd_dvd", "book", "goods", "game", "other"] },
+    "seriesIds": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/seriesId" }, "uniqueItems": true },
+    "artistIds": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/artistId" }, "uniqueItems": true },
+    "releaseDate": { "$ref": "common.schema.json#/$defs/nullableDate", "description": "発売日。未発表は null（releaseDateNote に「2027年春予定」等を記載可）" },
+    "releaseDateNote": { "$ref": "common.schema.json#/$defs/nullableText" },
+    "label": { "$ref": "common.schema.json#/$defs/nullableText", "description": "レーベル・発売元" },
+    "officialUrl": { "$ref": "common.schema.json#/$defs/nullableUrl" },
+    "editions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "catalogNumber", "jan", "priceTaxIncluded"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/editionId" },
+          "name": { "type": "string", "minLength": 1, "maxLength": 200, "description": "形態名（通常盤・初回限定盤など）" },
+          "catalogNumber": { "$ref": "common.schema.json#/$defs/nullableText", "description": "品番（例: LACM-24000）" },
+          "jan": { "oneOf": [{ "type": "string", "pattern": "^(\\d{8}|\\d{13})$" }, { "type": "null" }] },
+          "priceTaxIncluded": { "$ref": "common.schema.json#/$defs/price" },
+          "releaseDate": { "$ref": "common.schema.json#/$defs/nullableDate", "description": "形態ごとに発売日が異なる場合のみ" },
+          "limited": { "type": "boolean", "description": "数量限定・期間限定生産の形態" },
+          "serialCheck": { "$ref": "common.schema.json#/$defs/serialCheck", "description": "形態ごとに確認状態が異なる場合のみ。省略時は商品の serialCheck を継承" },
+          "notes": { "$ref": "common.schema.json#/$defs/nullableText" }
+        }
+      }
+    },
+    "serialCheck": { "$ref": "common.schema.json#/$defs/serialCheck" },
+    "sourceIds": { "type": "array", "minItems": 1, "items": { "$ref": "common.schema.json#/$defs/sourceId" }, "uniqueItems": true },
+    "lastCheckedAt": { "$ref": "common.schema.json#/$defs/dateTime" },
+    "notes": { "$ref": "common.schema.json#/$defs/nullableText" },
+    "verification": { "$ref": "common.schema.json#/$defs/verification" }
+  }
+}

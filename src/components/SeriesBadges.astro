@@ -1,0 +1,17 @@
+---
+import { getData, seriesUrl } from '../lib/site.ts';
+interface Props {
+  seriesIds: string[];
+  link?: boolean;
+}
+const { seriesIds, link = true } = Astro.props;
+const ds = getData();
+const list = seriesIds.map((id) => ds.seriesById.get(id)).filter((s) => !!s);
+---
+{list.map((s) =>
+  link ? (
+    <a class="badge badge-series" href={seriesUrl(s.id)} style={`--series-color:${s.color}`} title={s.name}>{s.shortName}</a>
+  ) : (
+    <span class="badge badge-series" style={`--series-color:${s.color}`} title={s.name}>{s.shortName}</span>
+  ),
+)}

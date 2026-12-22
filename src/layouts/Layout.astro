@@ -1,0 +1,86 @@
+---
+import '../styles/global.css';
+import { config, url, repoUrl, issueUrl, isSampleData } from '../lib/site.ts';
+
+interface Props {
+  title?: string;
+  description?: string;
+  nav?: 'home' | 'products' | 'events' | 'entries' | 'series' | 'archive' | 'about';
+  noindex?: boolean;
+}
+const { title, description = config.description, nav, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${config.shortName}` : config.siteName;
+const navItems = [
+  { key: 'home', href: url('/'), label: 'ホーム' },
+  { key: 'entries', href: url('/entries/'), label: '抽選受付' },
+  { key: 'products', href: url('/products/'), label: '商品検索' },
+  { key: 'events', href: url('/events/'), label: 'イベント' },
+  { key: 'series', href: url('/series/'), label: 'シリーズ' },
+  { key: 'archive', href: url('/archive/'), label: 'アーカイブ' },
+  { key: 'about', href: url('/about/'), label: 'このサイトについて' },
+];
+const repo = repoUrl();
+const submit = issueUrl('submission');
+const sample = isSampleData();
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {(noindex || sample) && <meta name="robots" content="noindex" />}
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1e24" />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <script is:inline>
+      // 保存されたテーマを描画前に適用（ちらつき防止）
+      try {
+        const t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">本文へスキップ</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="site-title" href={url('/')}>
+          {config.shortName}
+          <small>ラブライブ！シリーズ シリアル情報（非公式ファンサイト）</small>
+        </a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="表示テーマを切り替え">表示: 自動</button>
+      </div>
+      <nav class="site-nav" aria-label="メインメニュー">
+        <ul class="container">
+          {navItems.map((n) => (
+            <li><a href={n.href} aria-current={nav === n.key ? 'page' : undefined}>{n.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+    <main id="main" class="container">
+      {sample && (
+        <p class="notice notice-danger" role="note"><strong>動作確認用の架空データで表示しています。</strong>実在の商品・イベントではありません。</p>
+      )}
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p><strong>当サイトは非公式のファンサイトです。</strong>公式・権利者・レーベル・販売店とは一切関係ありません。</p>
+        <p>掲載情報は公式発表をもとに整理したものですが、正確性は保証できません。応募・購入の前に必ず公式情報をご確認ください。シリアルコードそのものは掲載していません。</p>
+        <p>
+          <a href={url('/about/')}>このサイトについて・情報の扱い</a>
+          {submit && <> ／ <a href={submit} rel="noopener">情報提供・訂正のお願い</a></>}
+          {repo && <> ／ <a href={repo} rel="noopener">GitHub</a></>}
+        </p>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/theme.ts';
+      import '../scripts/entry-status.ts';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "id": "ser-sample",
+  "name": "サンプル学園スクールアイドル部（架空）",
+  "shortName": "サンプル",
+  "kind": "main",
+  "color": "#e4007f",
+  "officialUrl": "https://example.com/sample/",
+  "parentSeriesId": null,
+  "order": 10,
+  "active": true,
+  "description": "動作確認用の架空シリーズです。",
+  "sourceIds": [],
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00"
+}

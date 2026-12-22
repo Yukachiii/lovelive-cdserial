@@ -1,0 +1,40 @@
+name: 情報提供
+description: 未掲載の商品・シリアル・抽選受付の情報を提供する
+title: "[情報提供] "
+labels: ["information"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        情報提供ありがとうございます。公式情報で確認できたものから掲載します。
+        **シリアルコードそのもの（実際のコード文字列）は絶対に書き込まないでください。**
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 情報の種類
+      options:
+        - 商品（CD・Blu-ray・書籍・グッズ等）
+        - シリアル・応募特典
+        - イベント・公演
+        - 抽選受付
+        - その他
+    validations:
+      required: true
+  - type: input
+    id: target
+    attributes:
+      label: 関連するページ・データID（あれば）
+  - type: textarea
+    id: content
+    attributes:
+      label: 内容
+      description: 商品名・品番・発売日・受付期間など、分かる範囲で
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 公式情報のURL
+      placeholder: https://
+    validations:
+      required: true

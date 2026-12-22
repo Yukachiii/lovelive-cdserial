@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lovelive-cdserial.local/schemas/series.schema.json",
+  "title": "Series（シリーズ・作品）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "shortName", "kind", "color", "officialUrl", "parentSeriesId", "order", "active", "sourceIds", "lastCheckedAt"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "$ref": "common.schema.json#/$defs/seriesId" },
+    "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "nameKana": { "type": "string", "maxLength": 200 },
+    "aliases": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true, "description": "検索用の別表記" },
+    "shortName": { "type": "string", "minLength": 1, "maxLength": 40, "description": "一覧・バッジ用の短縮名" },
+    "kind": { "enum": ["main", "spinoff", "joint", "other"], "description": "main=本編シリーズ / spinoff=派生作品 / joint=シリーズ横断・合同 / other" },
+    "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "サイト上の識別色" },
+    "officialUrl": { "$ref": "common.schema.json#/$defs/nullableUrl" },
+    "parentSeriesId": { "oneOf": [{ "$ref": "common.schema.json#/$defs/seriesId" }, { "type": "null" }], "description": "派生作品の場合の親シリーズ" },
+    "order": { "type": "integer", "minimum": 0, "description": "ナビゲーションでの表示順（小さいほど先）" },
+    "active": { "type": "boolean", "description": "現在も活動中のプロジェクトか" },
+    "description": { "$ref": "common.schema.json#/$defs/nullableText" },
+    "sourceIds": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/sourceId" }, "uniqueItems": true },
+    "lastCheckedAt": { "$ref": "common.schema.json#/$defs/dateTime" }
+  }
+}

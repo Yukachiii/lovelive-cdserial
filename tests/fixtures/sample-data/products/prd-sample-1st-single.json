@@ -1,0 +1,49 @@
+{
+  "id": "prd-sample-1st-single",
+  "title": "【架空】サンプルスターズ 1stシングル「はじまりのうた」",
+  "category": "cd",
+  "seriesIds": [
+    "ser-sample"
+  ],
+  "artistIds": [
+    "art-sample-group"
+  ],
+  "releaseDate": "2026-12-10",
+  "releaseDateNote": null,
+  "label": "架空レコード",
+  "officialUrl": "https://example.com/sample/disco/1",
+  "editions": [
+    {
+      "id": "prd-sample-1st-single--regular",
+      "name": "通常盤",
+      "catalogNumber": "SMPL-0001",
+      "jan": "4500000000001",
+      "priceTaxIncluded": 1430
+    },
+    {
+      "id": "prd-sample-1st-single--limited",
+      "name": "初回限定盤",
+      "catalogNumber": "SMPL-0002",
+      "jan": "4500000000002",
+      "priceTaxIncluded": 2750,
+      "limited": true
+    }
+  ],
+  "serialCheck": {
+    "status": "confirmed_present",
+    "checkedAt": "2026-12-22T12:00:00+09:00",
+    "sourceIds": [
+      "src-sample-news"
+    ],
+    "note": null
+  },
+  "sourceIds": [
+    "src-sample-news"
+  ],
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

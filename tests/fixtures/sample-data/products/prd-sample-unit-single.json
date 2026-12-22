@@ -1,0 +1,41 @@
+{
+  "id": "prd-sample-unit-single",
+  "title": "【架空】ミニユニット 1stシングル",
+  "category": "cd",
+  "seriesIds": [
+    "ser-sample"
+  ],
+  "artistIds": [
+    "art-sample-unit"
+  ],
+  "releaseDate": "2026-12-10",
+  "releaseDateNote": null,
+  "label": "架空レコード",
+  "officialUrl": null,
+  "editions": [
+    {
+      "id": "prd-sample-unit-single--regular",
+      "name": "通常盤",
+      "catalogNumber": "SMPL-0003",
+      "jan": null,
+      "priceTaxIncluded": 1320
+    }
+  ],
+  "serialCheck": {
+    "status": "confirmed_present",
+    "checkedAt": "2026-12-22T12:00:00+09:00",
+    "sourceIds": [
+      "src-sample-news"
+    ],
+    "note": null
+  },
+  "sourceIds": [
+    "src-sample-news"
+  ],
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

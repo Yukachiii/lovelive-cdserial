@@ -1,0 +1,55 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import EntryItem from '../../components/EntryItem.astro';
+import { getData } from '../../lib/site.ts';
+
+const ds = getData();
+const entries = [...ds.entries].sort((a, b) => (a.applicationEnd ?? '9999').localeCompare(b.applicationEnd ?? '9999'));
+const seriesList = [...ds.series].sort((a, b) => a.order - b.order);
+---
+<Layout title="抽選受付一覧" nav="entries" description="ラブライブ！シリーズのシリアル先行・応募券による抽選受付の一覧です。">
+  <h1>抽選受付一覧</h1>
+  <form class="search-form" data-filter-form role="search" aria-label="抽選受付の絞り込み">
+    <div class="row">
+      <div class="field">
+        <label for="q">キーワード</label>
+        <input id="q" type="search" name="q" autocomplete="off" placeholder="イベント名・商品名" />
+      </div>
+      <div class="field">
+        <label for="series">シリーズ</label>
+        <select id="series" name="series">
+          <option value="">すべて</option>
+          {seriesList.map((s) => <option value={s.id}>{s.name}</option>)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="status">受付状況</label>
+        <select id="status" name="status">
+          <option value="active">受付中・受付予定</option>
+          <option value="">すべて</option>
+          <option value="open">受付中</option>
+          <option value="uncertain">要確認（時刻未発表など）</option>
+          <option value="upcoming">受付開始前</option>
+          <option value="unannounced">受付期間未発表</option>
+          <option value="closed">受付終了</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="sort">並べ替え</label>
+        <select id="sort" name="sort">
+          <option value="deadline_asc">締切が近い順</option>
+          <option value="end_desc">締切が遅い順</option>
+        </select>
+      </div>
+    </div>
+  </form>
+  <div class="result-bar"><span data-filter-count aria-live="polite">{entries.length}件</span></div>
+  <ul class="item-list" data-filter-list>
+    {entries.map((e) => <EntryItem entry={e} />)}
+  </ul>
+  <p class="empty" data-filter-empty hidden>条件に一致する抽選受付はありません。</p>
+  <p class="small muted">受付状況は閲覧時の日本時間で自動判定しています。時刻が公式に発表されていない場合は「要確認」と表示します。</p>
+  <script>
+    import '../../scripts/list-filter.ts';
+  </script>
+</Layout>

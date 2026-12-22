@@ -1,0 +1,72 @@
+{
+  "id": "ben-sample-1st-single-live-serial",
+  "name": "1stライブ シリアル先行抽選申込券",
+  "type": "live_ticket_lottery",
+  "acquisitions": [
+    {
+      "items": [
+        {
+          "productId": "prd-sample-1st-single",
+          "editionId": null
+        }
+      ],
+      "mode": "any",
+      "inclusion": "first_press",
+      "stores": null,
+      "entriesPerUnit": 1,
+      "note": null
+    },
+    {
+      "items": [
+        {
+          "productId": "prd-sample-unit-single",
+          "editionId": null
+        }
+      ],
+      "mode": "any",
+      "inclusion": "first_press",
+      "stores": null,
+      "entriesPerUnit": 1,
+      "note": null
+    },
+    {
+      "items": [
+        {
+          "productId": "prd-sample-1st-single",
+          "editionId": "prd-sample-1st-single--limited"
+        },
+        {
+          "productId": "prd-sample-unit-single",
+          "editionId": "prd-sample-unit-single--regular"
+        }
+      ],
+      "mode": "all",
+      "inclusion": "store_bonus",
+      "stores": [
+        "架空ショップ"
+      ],
+      "entriesPerUnit": 3,
+      "note": "2作同時購入で追加3口（架空）"
+    }
+  ],
+  "entryIds": [
+    "ent-sample-1st-live-serial-1",
+    "ent-sample-1st-live-serial-2"
+  ],
+  "eventIds": [],
+  "usagePeriodStart": null,
+  "usagePeriodEnd": "2099-12-31T23:59:00+09:00",
+  "usageConditions": [
+    "シリアル1つにつき1回応募可能"
+  ],
+  "sourceIds": [
+    "src-sample-news"
+  ],
+  "recordedAt": "2026-12-22",
+  "lastCheckedAt": "2026-12-22T12:00:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}
