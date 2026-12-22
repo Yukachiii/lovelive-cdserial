@@ -9,6 +9,7 @@ const seriesList = [...ds.series].sort((a, b) => a.order - b.order);
 ---
 <Layout title="抽選受付一覧" nav="entries" description="ラブライブ！シリーズのシリアル先行・応募券による抽選受付の一覧です。">
   <h1>抽選受付一覧</h1>
+  <p class="page-head-note">締切の近い順に並んでいます。左端の日付が申込締切です。</p>
   <form class="search-form" data-filter-form role="search" aria-label="抽選受付の絞り込み">
     <div class="row">
       <div class="field">

@@ -36,6 +36,12 @@ const period =
       ? formatJst(event.startDate)
       : '開催日未発表';
 const color = series.length === 1 ? series[0]!.color : '';
+const dateParts = (v: string | null) => {
+  if (!v) return null;
+  const m = v.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? { main: `${m[2]}/${m[3]}`, sub: m[1] } : null;
+};
+const startParts = dateParts(event.startDate);
 const artistIdsWithParents = new Set<string>();
 for (const a of artists) {
   artistIdsWithParents.add(a.id);
@@ -55,6 +61,11 @@ for (const a of artists) {
   data-entries={JSON.stringify(timing)}
   data-title={event.name}
 >
+  <div class="item-date" aria-hidden="true">
+    <span class="d-label">開催</span>
+    {startParts ? <><span class="d-main">{startParts.main}</span><span class="d-sub">{startParts.sub}</span></> : <span class="d-main">—</span>}
+  </div>
+  <div class="item-body">
   <div class="badges">
     <SeriesBadges seriesIds={event.seriesIds} link={false} />
     {event.seriesIds.length > 1 && <span class="badge badge-info">合同</span>}
@@ -67,5 +78,6 @@ for (const a of artists) {
     <span>{period}</span>
     {venues.length > 0 && <span>{venues.join('、')}</span>}
     <span>公演 {performances.length}件 / 抽選受付 {entries.length}件 / 対象商品 {products.length}件</span>
+  </div>
   </div>
 </li>

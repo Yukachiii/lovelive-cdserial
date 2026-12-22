@@ -9,6 +9,7 @@ const kindLabel = { main: '', spinoff: '派生作品', joint: 'シリーズ横�
 ---
 <Layout title="シリーズ一覧" nav="series">
   <h1>シリーズ一覧</h1>
+  <p class="page-head-note">シリーズごとに、受付中の抽選・イベント・商品をまとめて引けます。</p>
   <ul class="item-list">
     {seriesList.map((s) => {
       const artists = ds.artists.filter((a) => a.seriesIds.includes(s.id)).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
@@ -16,11 +17,14 @@ const kindLabel = { main: '', spinoff: '派生作品', joint: 'シリーズ横�
       const eventCount = ds.events.filter((e) => e.seriesIds.includes(s.id)).length;
       return (
         <li class="item" style={`--series-color:${s.color}`}>
+          <div class="item-date" aria-hidden="true"><span class="d-label">索引</span><span class="d-main">{String(s.order).padStart(2, '0')}</span></div>
+          <div class="item-body">
           <div class="badges">{kindLabel[s.kind] && <span class="badge">{kindLabel[s.kind]}</span>}{!s.active && <span class="badge">活動終了</span>}</div>
           <p class="item-title"><a href={seriesUrl(s.id)}>{s.name}</a></p>
           <div class="item-meta">
             <span>商品 {productCount}件</span><span>イベント {eventCount}件</span>
             {artists.length > 0 && <span>{artists.slice(0, 6).map((a) => `${a.name}（${ARTIST_TYPE_LABELS[a.type]}）`).join('、')}{artists.length > 6 ? ' ほか' : ''}</span>}
+          </div>
           </div>
         </li>
       );

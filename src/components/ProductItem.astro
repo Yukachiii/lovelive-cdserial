@@ -39,6 +39,12 @@ const haystack = buildHaystack([
   ...benefits.map((b) => b.name),
 ]);
 const priceText = minPrice === null ? '価格未発表' : minPrice === maxPrice ? formatPrice(minPrice) : `${formatPrice(minPrice)}〜${formatPrice(maxPrice)}`;
+const dateParts = (v: string | null) => {
+  if (!v) return null;
+  const m = v.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  return m ? { main: `${m[2]}/${m[3]}`, sub: m[1] } : null;
+};
+const releaseParts = dateParts(release);
 const catalogNumbers = product.editions.map((e) => e.catalogNumber).filter(Boolean);
 ---
 <li
@@ -55,6 +61,11 @@ const catalogNumbers = product.editions.map((e) => e.catalogNumber).filter(Boole
   data-price={minPrice ?? ''}
   data-title={product.title}
 >
+  <div class="item-date" aria-hidden="true">
+    <span class="d-label">発売</span>
+    {releaseParts ? <><span class="d-main">{releaseParts.main}</span><span class="d-sub">{releaseParts.sub}</span></> : <span class="d-main">—</span>}
+  </div>
+  <div class="item-body">
   <div class="badges">
     <SeriesBadges seriesIds={product.seriesIds} link={false} />
     <span class="badge">{CATEGORY_LABELS[product.category]}</span>
@@ -64,11 +75,12 @@ const catalogNumbers = product.editions.map((e) => e.catalogNumber).filter(Boole
   <p class="item-title"><a href={productUrl(product.id)}>{product.title}</a></p>
   <div class="item-meta">
     <span>発売日: {release ? formatJst(release) : (product.releaseDateNote ?? '未発表')}</span>
-    <span>{priceText}（税込）</span>
+    <span class="price">{priceText}</span><span>税込</span>
     {catalogNumbers.length > 0 && <span>品番: {catalogNumbers.join(' / ')}</span>}
     {artists.length > 0 && <span>{artists.map((a) => a.name).join('、')}</span>}
   </div>
   {benefitTypes.length > 0 && (
     <div class="item-meta"><span>特典: {benefitTypes.map((t) => BENEFIT_TYPE_LABELS[t]).join('・')}</span></div>
   )}
+  </div>
 </li>

@@ -32,8 +32,8 @@ const sample = isSampleData();
     <meta name="description" content={description} />
     {(noindex || sample) && <meta name="robots" content="noindex" />}
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1b1e24" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#26221c" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#100f0c" />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <script is:inline>
       // 保存されたテーマを描画前に適用（ちらつき防止）
@@ -49,14 +49,14 @@ const sample = isSampleData();
       <div class="container header-inner">
         <a class="site-title" href={url('/')}>
           {config.shortName}
-          <small>ラブライブ！シリーズ シリアル情報（非公式ファンサイト）</small>
+          <span class="site-title-sub"><span class="unofficial">非公式</span>ラブライブ！シリーズ シリアル・抽選申込券の索引</span>
         </a>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="表示テーマを切り替え">表示: 自動</button>
       </div>
       <nav class="site-nav" aria-label="メインメニュー">
         <ul class="container">
-          {navItems.map((n) => (
-            <li><a href={n.href} aria-current={nav === n.key ? 'page' : undefined}>{n.label}</a></li>
+          {navItems.map((n, i) => (
+            <li><a href={n.href} aria-current={nav === n.key ? 'page' : undefined}><span class="nav-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{n.label}</a></li>
           ))}
         </ul>
       </nav>
@@ -70,8 +70,7 @@ const sample = isSampleData();
     <footer class="site-footer">
       <div class="container">
         <p><strong>当サイトは非公式のファンサイトです。</strong>公式・権利者・レーベル・販売店とは一切関係ありません。</p>
-        <p>掲載情報は公式発表をもとに整理したものですが、正確性は保証できません。応募・購入の前に必ず公式情報をご確認ください。シリアルコードそのものは掲載していません。</p>
-        <p>当サイトの情報（受付期間・締切・残り時間・対象商品・価格など）の誤りや更新の遅れ、表示の不具合などにより、応募し忘れ・応募できなかった・購入した商品が対象外だった等の損害が生じても、当サイトは一切の責任を負いません。</p>
+        <p>掲載情報は公式発表をもとに整理したものですが、正確性は保証できません。応募・購入の前に必ず公式情報をご確認ください。情報の誤り・更新漏れ等により応募し忘れた場合を含め、当サイトは一切の責任を負いません。シリアルコードそのものは掲載していません。</p>
         <p>
           <a href={url('/about/')}>このサイトについて・情報の扱い</a>
           {submit && <> ／ <a href={submit} rel="noopener">情報提供・訂正のお願い</a></>}

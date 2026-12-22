@@ -12,6 +12,7 @@ const artists = [...ds.artists].sort((a, b) => a.name.localeCompare(b.name, 'ja'
 ---
 <Layout title="イベント検索" nav="events" description="ラブライブ！シリーズのライブ・イベントと、応募に必要な商品を検索できます。">
   <h1>イベント検索</h1>
+  <p class="page-head-note">「このライブに応募するには何を買えばよいか」は、各イベントの詳細から逆引きできます。</p>
   <form class="search-form" data-filter-form role="search" aria-label="イベントの絞り込み">
     <div class="field">
       <label for="q">キーワード（イベント名・出演者・会場・対象商品）</label>

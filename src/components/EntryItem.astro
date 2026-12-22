@@ -16,6 +16,12 @@ const event = ds.eventsById.get(entry.eventId);
 const seriesIds = event?.seriesIds ?? [];
 const color = seriesIds.length === 1 ? ds.seriesById.get(seriesIds[0]!)?.color : undefined;
 const products = ds.productsByEntry.get(entry.id) ?? [];
+const dateParts = (v: string | null) => {
+  if (!v) return null;
+  const m = v.match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}:\d{2}))?/);
+  return m ? { main: `${m[2]}/${m[3]}`, sub: m[4] ? `${m[1]} ${m[4]}` : m[1] } : null;
+};
+const deadline = dateParts(entry.applicationEnd);
 const haystack = buildHaystack([entry.name, event?.name, ...products.map((p) => p.title)]);
 ---
 <li
@@ -30,6 +36,11 @@ const haystack = buildHaystack([entry.name, event?.name, ...products.map((p) => 
   data-override={entry.statusOverride ?? ''}
   data-event-start={event?.startDate ?? ''}
 >
+  <div class="item-date" aria-hidden="true">
+    <span class="d-label">締切</span>
+    {deadline ? <><span class="d-main">{deadline.main}</span><span class="d-sub">{deadline.sub}</span></> : <span class="d-main">—</span>}
+  </div>
+  <div class="item-body">
   <div class="badges">
     <SeriesBadges seriesIds={seriesIds} link={false} />
     <EntryStatus entry={entry} />
@@ -42,5 +53,6 @@ const haystack = buildHaystack([entry.name, event?.name, ...products.map((p) => 
     <span>{ENTRY_METHOD_LABELS[entry.method]}</span>
     {products.length > 0 && <span>対象商品 {products.length}件</span>}
     {event && <a href={eventUrl(event.id)}>イベント詳細</a>}
+  </div>
   </div>
 </li>
