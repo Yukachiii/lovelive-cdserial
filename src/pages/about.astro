@@ -34,6 +34,14 @@ const latest = [...ds.products, ...ds.events, ...ds.entries, ...ds.benefits].map
   </ul>
   {latest && <p class="small muted">データの最終確認: {formatJst(latest)}</p>}
 
+  <h2>免責事項</h2>
+  <ul>
+    <li>当サイトは個人が運営する非公式のファンサイトであり、掲載情報の正確性・完全性・最新性を保証しません。</li>
+    <li>受付期間・締切日時・残り時間・当落発表日・対象商品・応募口数・価格などは、公式発表の変更や当サイトの更新遅れ・誤記・表示の不具合により、実際と異なる場合があります。</li>
+    <li><strong>当サイトの情報を確認したうえでの応募し忘れ、締切に間に合わなかった、応募できなかった、購入した商品が応募対象外だった等、当サイトの利用によって生じたいかなる損害についても、当サイトは一切の責任を負いません。</strong></li>
+    <li>応募・購入の判断は、必ず公式サイト・公式の応募ページの情報をご自身で確認したうえで行ってください。</li>
+  </ul>
+
   <h2>シリアル確認状態の意味</h2>
   <dl class="facts card">
     {(Object.keys(SERIAL_STATUS_LABELS) as SerialStatus[]).map((k) => <><dt>{SERIAL_STATUS_LABELS[k]}</dt><dd>{SERIAL_STATUS_DESCRIPTIONS[k]}</dd></>)}

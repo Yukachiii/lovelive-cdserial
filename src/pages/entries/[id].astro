@@ -52,6 +52,7 @@ const title = `${event ? `${event.name} ` : ''}${entry.name}`;
       <dt>応募ページ</dt><dd>{entry.applicationUrl ? <a href={entry.applicationUrl} rel="noopener noreferrer" target="_blank">応募ページを開く</a> : '未発表'}</dd>
     </dl>
     <p class="small muted">日時はすべて日本時間です。時刻が公式に発表されていない場合は日付のみ表示しています。</p>
+    <p class="small"><strong>受付期間・締切は必ず公式の応募ページでご確認ください。</strong>当サイトの表示をもとに応募し忘れた・間に合わなかった場合も、当サイトは責任を負いません。</p>
   </div>
 
   {entry.conditions.length > 0 && (
