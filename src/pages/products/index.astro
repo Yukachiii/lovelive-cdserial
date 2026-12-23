@@ -51,7 +51,7 @@ const artists = [...ds.artists].sort((a, b) => a.name.localeCompare(b.name, 'ja'
     </div>
   </form>
   <p class="result"><span data-filter-count aria-live="polite">{products.length}件</span><span class="muted">検索条件はURLに保存され、そのまま共有できます。</span></p>
-  <ul class="pr-list" data-list>{products.map((p) => <ProductRow product={p} />)}</ul>
+  <ul class="pr-list" data-list>{products.map((p) => <ProductRow product={p} eventLink="official" />)}</ul>
   <p class="none" data-filter-empty hidden>条件に一致する商品はありません。</p>
   <p class="small muted">「シリアル: 記載なし」は確認した公式情報に記載がないことを示し、付属しないことを意味しません。</p>
 </Layout>
