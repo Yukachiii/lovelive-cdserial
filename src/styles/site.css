@@ -165,7 +165,7 @@ main { padding-top: 16px; padding-bottom: 56px; }
 .en-name a, .en-name a:visited { color: var(--ink); text-decoration: none; }
 .en-name a:hover { text-decoration: underline; }
 /* 状態は判子のように */
-.st { display: inline-block; font-size: 0.78rem; font-weight: 900; line-height: 1.5; padding: 0 7px; border: 2px solid currentColor; margin-right: 8px; white-space: nowrap; transform: rotate(-2deg); letter-spacing: 0.08em; }
+.st { display: inline-block; font-size: 0.78rem; font-weight: 900; line-height: 1.5; padding: 0 7px; border: 2px solid currentColor; margin-right: 8px; white-space: nowrap; letter-spacing: 0.08em; }
 .st-open { color: var(--on); background: var(--green); border-color: var(--green); }
 .st-upcoming { color: var(--blue); background: var(--paper); }
 .st-uncertain { color: var(--amber); background: var(--amber-bg); }
@@ -280,7 +280,7 @@ input[type='search'], select { width: 100%; font: inherit; font-size: 16px; padd
 .ev-list .en[data-state='closed'] .en-date { font-size: 0.85rem; }
 .ev-list .en[data-state='closed'] .en-body { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; padding: 5px 14px; }
 .ev-list .en[data-state='closed'] .en-name { margin: 0; font-size: 0.86rem; font-weight: 400; }
-.ev-list .en[data-state='closed'] .st { transform: none; border-width: 1px; font-size: 0.7rem; }
+.ev-list .en[data-state='closed'] .st { border-width: 1px; font-size: 0.7rem; }
 @media (max-width: 480px) {
   .ev-list .en[data-state='closed'] { grid-template-columns: 4.8em minmax(0, 1fr); }
   .ev-list .en[data-state='closed'] .en-body { padding: 5px 10px; }
