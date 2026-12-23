@@ -1,0 +1,131 @@
+/*
+ * 比較用: 「いかにもAIが作った」UI（グラデーション・角丸カード・影・ピル型バッジ・絵文字）。
+ * global.css の上から上書きする。
+ */
+:root {
+  --paper: #f7f8fc; --paper-sub: #eef1fb; --paper-deep: #e4e8fb;
+  --ink: #1e1b4b; --ink-muted: #64748b;
+  --rule: #e2e8f0; --rule-strong: #e2e8f0;
+  --accent: #7c3aed;
+  --link: #6d28d9; --link-visited: #6d28d9; --focus: #8b5cf6;
+  --green: #059669; --green-bg: #d1fae5;
+  --amber: #b45309; --amber-bg: #fef3c7;
+  --red: #e11d48; --red-bg: #ffe4e6;
+  --blue: #4f46e5; --gray: #64748b;
+  --grad: linear-gradient(135deg, #6366f1 0%, #8b5cf6 45%, #ec4899 100%);
+  --card: #ffffff;
+  --shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -6px rgb(99 102 241 / 0.18);
+  --font: 'Inter', 'Hiragino Sans', 'Noto Sans JP', system-ui, sans-serif;
+  --serif: var(--font);
+  --mono: var(--font);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #0b1020; --paper-sub: #131a33; --paper-deep: #1b2347;
+    --ink: #e0e7ff; --ink-muted: #94a3b8;
+    --rule: #1f2a4d; --rule-strong: #1f2a4d;
+    --link: #a78bfa; --link-visited: #a78bfa;
+    --green-bg: #064e3b; --amber-bg: #451a03; --red-bg: #4c0519;
+    --green: #6ee7b7; --amber: #fcd34d; --red: #fda4af; --blue: #a5b4fc;
+    --card: #111833;
+    --shadow: 0 8px 30px -8px rgb(139 92 246 / 0.35);
+  }
+}
+:root[data-theme='dark'] {
+  --paper: #0b1020; --paper-sub: #131a33; --paper-deep: #1b2347;
+  --ink: #e0e7ff; --ink-muted: #94a3b8;
+  --rule: #1f2a4d; --rule-strong: #1f2a4d;
+  --link: #a78bfa; --link-visited: #a78bfa;
+  --green-bg: #064e3b; --amber-bg: #451a03; --red-bg: #4c0519;
+  --green: #6ee7b7; --amber: #fcd34d; --red: #fda4af; --blue: #a5b4fc;
+  --card: #111833;
+  --shadow: 0 8px 30px -8px rgb(139 92 246 / 0.35);
+}
+
+body {
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgb(139 92 246 / 0.12), transparent 60%),
+    radial-gradient(900px 400px at 100% 0%, rgb(236 72 153 / 0.10), transparent 60%),
+    var(--paper);
+}
+
+/* ヘッダー: グラデーション＋すりガラスのナビ */
+.site-header { background: var(--grad); color: #fff; box-shadow: 0 10px 30px -10px rgb(99 102 241 / 0.6); }
+.site-title, .site-title:visited { font-weight: 800; letter-spacing: -0.01em; }
+.site-title::before { content: '✨ '; }
+.site-title .unofficial { border-radius: 999px; border-color: rgb(255 255 255 / 0.6); }
+.site-title .site-title-sub { color: rgb(255 255 255 / 0.85); }
+.theme-toggle { border-radius: 999px; color: #fff; border-color: rgb(255 255 255 / 0.6); background: rgb(255 255 255 / 0.12); backdrop-filter: blur(8px); }
+.site-nav { background: rgb(255 255 255 / 0.12); backdrop-filter: blur(12px); border-top: 1px solid rgb(255 255 255 / 0.2); }
+.site-nav a, .site-nav a:visited { color: rgb(255 255 255 / 0.85); border-bottom: none; padding: 8px 14px; margin: 6px 6px 6px 0; border-radius: 999px; }
+.site-nav a .nav-no { display: none; }
+.site-nav a[aria-current='page'] { color: #4c1d95; background: #fff; box-shadow: 0 4px 14px rgb(0 0 0 / 0.15); }
+
+/* 見出し: グラデーション文字＋絵文字 */
+h1, .home-title {
+  font-weight: 800; letter-spacing: -0.02em;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+h2 { border-bottom: none; font-weight: 800; }
+.section-head { border-bottom: none; margin-top: 2.4em; }
+.section-head .sec-no { display: none; }
+#h-closing::before { content: '🔥 '; }
+#h-open::before { content: '🎟️ '; }
+#h-upcoming::before { content: '⏳ '; }
+#h-recent::before { content: '💿 '; }
+#h-future::before { content: '🚀 '; }
+#h-series::before { content: '🌈 '; }
+#h-new::before { content: '🆕 '; }
+
+/* 一覧: 角丸カード＋影＋ホバーで浮く */
+.item-list { border-top: none; display: grid; gap: 14px; }
+.item {
+  background: var(--card); border: 1px solid var(--rule); border-left: none; border-radius: 18px;
+  box-shadow: var(--shadow); padding: 16px 18px; position: relative; overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.item::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--series-color, var(--accent)); }
+.item:hover { transform: translateY(-3px); box-shadow: 0 16px 40px -12px rgb(99 102 241 / 0.35); }
+.item-date { border-right: none; font-weight: 800; }
+.item-date .d-label { color: var(--accent); }
+.item-title a, .item-title a:visited { color: var(--ink); }
+.empty { border: 2px dashed var(--rule); border-radius: 18px; background: var(--card); text-align: center; justify-content: center; }
+
+/* バッジ: パステルのピル */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 10px; border-radius: 999px; background: var(--paper-deep); color: var(--ink); font-weight: 600;
+}
+.badge-series, .badge-series:visited { background: color-mix(in srgb, var(--series-color, #8b5cf6) 16%, transparent); }
+.badge-series::before { border-radius: 50%; }
+.badge-ok { background: var(--green-bg); }
+.badge-warn { background: var(--amber-bg); }
+.badge-danger { background: var(--red-bg); }
+.badge-info { background: color-mix(in srgb, #6366f1 14%, transparent); }
+.entry-status .badge-strong { transform: none; border: none; border-radius: 999px; padding: 2px 12px; background: var(--paper-deep); }
+.st-open.badge-strong { background: var(--green-bg); box-shadow: 0 0 0 3px rgb(16 185 129 / 0.15); }
+.st-open.badge-strong::before { content: '● '; }
+
+/* フォーム・ボタン */
+.search-form, .home-search, .card, .facts, .table-wrap, .price-group {
+  background: var(--card); border: 1px solid var(--rule); border-radius: 20px; box-shadow: var(--shadow);
+}
+.search-form { padding: 18px; }
+.home-search { padding: 16px; }
+.card { padding: 16px 18px; }
+.facts { overflow: hidden; }
+.price-group { padding: 4px 16px 14px; }
+input[type='search'], select { border-radius: 14px; border-color: var(--rule); background: var(--paper); }
+.button, .button:visited { border-radius: 999px; border: none; background: var(--paper-deep); }
+.button-primary, .button-primary:visited { background: var(--grad); color: #fff; box-shadow: 0 8px 20px -6px rgb(139 92 246 / 0.6); }
+.button-primary:hover { filter: brightness(1.08); background: var(--grad); }
+thead th { background: var(--grad); }
+.notice { border-left: none; border-radius: 16px; }
+
+/* 札・挿絵もそれっぽく */
+.fuda { border-radius: 20px; border: none; box-shadow: var(--shadow); background: var(--card); overflow: hidden; }
+.fuda-band { background: var(--grad); }
+.ticket-illust { filter: drop-shadow(0 10px 20px rgb(139 92 246 / 0.25)); }
+.series-nav a { border-radius: 14px; padding: 10px 12px; }
+.series-nav a:hover { background: var(--paper-sub); }
+.site-footer { border-top: none; background: var(--card); }
