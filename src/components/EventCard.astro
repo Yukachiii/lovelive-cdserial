@@ -1,0 +1,94 @@
+---
+// イベント1件（一覧用）。イベント → 抽選受付（締切）→ 応募に必要な商品 の順に見せる。
+// 受付状態は閲覧時に src/scripts/app.ts が data-* 属性から計算する。
+import type { Event } from '../lib/types.ts';
+import { getData, eventUrl, entryUrl, productUrl } from '../lib/site.ts';
+import { EVENT_TYPE_LABELS, ENTRY_METHOD_LABELS } from '../lib/labels.ts';
+import { EVENT_GLYPH } from '../lib/glyphs.ts';
+import { formatPrice } from '../lib/dataset.ts';
+import { eventHaystack, eventPeriod, eventVenues, needSummary, timingAttrs, whenParts } from '../lib/view.ts';
+import SeriesMarks from './SeriesMarks.astro';
+import Glyph from './Glyph.astro';
+
+interface Props {
+  event: Event;
+}
+const { event } = Astro.props;
+const ds = getData();
+const entries = ds.entriesByEvent.get(event.id) ?? [];
+const venues = eventVenues(ds, event);
+const color = event.seriesIds.length === 1 ? ds.seriesById.get(event.seriesIds[0]!)?.color : undefined;
+---
+<li
+  class="ev"
+  style={color ? `--c:${color}` : undefined}
+  data-event
+  data-item
+  data-text={eventHaystack(ds, event)}
+  data-series={event.seriesIds.join(' ')}
+  data-type={event.type}
+  data-date={event.startDate ?? ''}
+  data-date-end={event.endDate ?? event.startDate ?? ''}
+  data-title={event.name}
+>
+  <div class="ev-head">
+    <h3 class="ev-name"><a href={eventUrl(event.id)}>{event.name}</a></h3>
+    <p class="ev-meta">
+      <SeriesMarks ids={event.seriesIds} />
+      <span class="kind"><Glyph name={EVENT_GLYPH[event.type]} />{EVENT_TYPE_LABELS[event.type]}</span>
+      <span>開催 {eventPeriod(event)}</span>
+      {venues.length > 0 && <span>{venues.join('、')}</span>}
+      {event.verification.status === 'unverified' && <span class="warn">未確認情報</span>}
+    </p>
+  </div>
+  {entries.length === 0 ? (
+    <p class="ev-none">抽選受付の情報はまだ登録されていません。</p>
+  ) : (
+    <ol class="en-list">
+      {entries.map((en) => {
+        const end = whenParts(en.applicationEnd);
+        const need = needSummary(ds, en.id);
+        return (
+          <li class="en" data-entry {...timingAttrs(en)}>
+            <div class="en-when">
+              <span class="en-label">締切</span>
+              {end ? (
+                <><span class="en-date">{end.md}<small>({end.wd})</small></span><span class="en-time">{end.time ?? '時刻未発表'}</span></>
+              ) : (
+                <span class="en-date en-tbd">{en.applicationEndNote ? '下記' : '未発表'}</span>
+              )}
+            </div>
+            <div class="en-body">
+              <p class="en-status" data-status></p>
+              <p class="en-name"><a href={entryUrl(en.id)}>{en.name}</a></p>
+              <div class="need">
+                <p class="need-label">応募に必要な商品</p>
+                {need.lines.length === 0 ? (
+                  <p class="need-none">{en.method === 'membership' || en.method === 'open' ? `商品の購入は不要（${ENTRY_METHOD_LABELS[en.method]}）` : '対象商品は未登録です。公式情報をご確認ください。'}</p>
+                ) : (
+                  <ul class="need-list">
+                    {need.lines.map((l) => (
+                      <li>
+                        <span class="need-items">
+                          {l.option.lines.map((x, i) => (
+                            <>{i > 0 && ' ＋ '}<a href={productUrl(x.product.id)}>{x.product.title}</a>{x.edition && x.product.editions.length > 1 && <span class="muted">（{x.edition.name}）</span>}</>
+                          ))}
+                        </span>
+                        <span class="need-facts">
+                          <b>{formatPrice(l.option.totalPrice)}</b>
+                          <span>{l.entriesText}</span>
+                          <span>{l.condition}</span>
+                          {l.choices > 1 && <a href={entryUrl(en.id)}>ほか{l.choices - 1}通り（最安を表示）</a>}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  )}
+</li>

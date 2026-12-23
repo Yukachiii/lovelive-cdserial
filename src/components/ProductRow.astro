@@ -1,0 +1,76 @@
+---
+// 商品1行。どのイベントに応募できるかを併記する。
+import type { Product } from '../lib/types.ts';
+import { getData, productUrl, eventUrl } from '../lib/site.ts';
+import { summarizeSerialStatus, productReleaseDate, productMinPrice, productMaxPrice, formatPrice } from '../lib/dataset.ts';
+import { CATEGORY_LABELS, SERIAL_STATUS_SHORT } from '../lib/labels.ts';
+import { CATEGORY_GLYPH } from '../lib/glyphs.ts';
+import { buildHaystack } from '../lib/normalize.ts';
+import { whenParts } from '../lib/view.ts';
+import SeriesMarks from './SeriesMarks.astro';
+import Glyph from './Glyph.astro';
+
+interface Props {
+  product: Product;
+}
+const { product } = Astro.props;
+const ds = getData();
+const serial = summarizeSerialStatus(product);
+const release = productReleaseDate(product);
+const rel = whenParts(release);
+const min = productMinPrice(product);
+const max = productMaxPrice(product);
+const artists = product.artistIds.map((id) => ds.artistsById.get(id)).filter((a) => !!a);
+const series = product.seriesIds.map((id) => ds.seriesById.get(id)).filter((s) => !!s);
+const benefits = ds.benefitsByProduct.get(product.id) ?? [];
+const events = ds.eventsByProduct.get(product.id) ?? [];
+const artistIds = new Set<string>();
+for (const a of artists) {
+  artistIds.add(a.id);
+  for (const p of a.parentArtistIds) artistIds.add(p);
+}
+const catalog = product.editions.map((e) => e.catalogNumber).filter(Boolean);
+const price = min === null ? '価格未発表' : min === max ? formatPrice(min) : `${formatPrice(min)}〜${formatPrice(max)}`;
+const haystack = buildHaystack([
+  product.title,
+  product.titleKana,
+  ...(product.aliases ?? []),
+  product.label,
+  ...product.editions.flatMap((e) => [e.name, e.catalogNumber, e.jan]),
+  ...artists.flatMap((a) => [a.name, a.nameKana, ...(a.aliases ?? [])]),
+  ...series.flatMap((s) => [s.name, s.shortName, s.nameKana, ...(s.aliases ?? [])]),
+  ...benefits.map((b) => b.name),
+  ...events.map((e) => e.name),
+]);
+---
+<li
+  class="pr"
+  data-item
+  data-text={haystack}
+  data-series={product.seriesIds.join(' ')}
+  data-artists={[...artistIds].join(' ')}
+  data-category={product.category}
+  data-serial={serial}
+  data-release={release ?? ''}
+  data-price={min ?? ''}
+  data-title={product.title}
+>
+  <div class="pr-when">
+    <span class="en-label">発売</span>
+    {rel ? <><span class="pr-date">{rel.md}<small>({rel.wd})</small></span><span class="pr-year">{rel.y}</span></> : <span class="pr-date en-tbd">未定</span>}
+  </div>
+  <div class="pr-body">
+    <p class="pr-name"><a href={productUrl(product.id)}>{product.title}</a></p>
+    <p class="pr-meta">
+      <SeriesMarks ids={product.seriesIds} />
+      <span class="kind"><Glyph name={CATEGORY_GLYPH[product.category]} />{CATEGORY_LABELS[product.category]}</span>
+      <span><b>{price}</b>{min !== null && '（税込）'}</span>
+      {catalog.length > 0 && <span class="mono">{catalog.join(' / ')}</span>}
+      <span class={`serial-${serial}`}>シリアル: {SERIAL_STATUS_SHORT[serial]}</span>
+      {product.verification.status === 'unverified' && <span class="warn">未確認情報</span>}
+    </p>
+    {events.length > 0 && (
+      <p class="pr-events">応募できるイベント: {events.map((e, i) => <>{i > 0 && '、'}<a href={eventUrl(e.id)}>{e.name}</a></>)}</p>
+    )}
+  </div>
+</li>

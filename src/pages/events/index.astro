@@ -1,6 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import EventItem from '../../components/EventItem.astro';
+import EventCard from '../../components/EventCard.astro';
 import { getData } from '../../lib/site.ts';
 import { EVENT_TYPE_LABELS } from '../../lib/labels.ts';
 import type { EventType } from '../../lib/types.ts';
@@ -8,71 +8,48 @@ import type { EventType } from '../../lib/types.ts';
 const ds = getData();
 const events = [...ds.events].sort((a, b) => (a.startDate ?? '9999').localeCompare(b.startDate ?? '9999'));
 const seriesList = [...ds.series].sort((a, b) => a.order - b.order);
-const artists = [...ds.artists].sort((a, b) => a.name.localeCompare(b.name, 'ja'));
 ---
-<Layout title="イベント検索" nav="events" description="ラブライブ！シリーズのライブ・イベントと、応募に必要な商品を検索できます。">
-  <h1>イベント検索</h1>
-  <p class="page-head-note">「このライブに応募するには何を買えばよいか」は、各イベントの詳細から逆引きできます。</p>
-  <form class="search-form" data-filter-form role="search" aria-label="イベントの絞り込み">
+<Layout title="イベントから探す" nav="events" description="ラブライブ！シリーズのライブ・イベントと、応募に必要な商品を探せます。">
+  <h1>イベントから探す</h1>
+  <p class="lead">行きたいイベントを選ぶと、応募に必要な商品・締切・価格がわかります。商品名や品番でも検索できます。</p>
+  <form class="filter" data-filter role="search" aria-label="イベントの絞り込み">
+    <div class="field wide">
+      <label for="q">キーワード（イベント名・出演者・会場・商品名・品番）</label>
+      <input id="q" type="search" name="q" autocomplete="off" placeholder="例: 武道館、Liella!、LACM-" />
+    </div>
     <div class="field">
-      <label for="q">キーワード（イベント名・出演者・会場・対象商品）</label>
-      <input id="q" type="search" name="q" autocomplete="off" placeholder="例: 5th LIVE、ベルーナドーム" />
+      <label for="series">シリーズ</label>
+      <select id="series" name="series"><option value="">すべて</option>{seriesList.map((s) => <option value={s.id}>{s.name}</option>)}</select>
     </div>
-    <div class="row">
-      <div class="field">
-        <label for="series">シリーズ</label>
-        <select id="series" name="series">
-          <option value="">すべて</option>
-          {seriesList.map((s) => <option value={s.id}>{s.name}</option>)}
-        </select>
-      </div>
-      <div class="field">
-        <label for="artist">出演者</label>
-        <select id="artist" name="artist">
-          <option value="">すべて</option>
-          {artists.map((a) => <option value={a.id}>{a.name}</option>)}
-        </select>
-      </div>
-      <div class="field">
-        <label for="type">種類</label>
-        <select id="type" name="type">
-          <option value="">すべて</option>
-          {(Object.keys(EVENT_TYPE_LABELS) as EventType[]).map((k) => <option value={k}>{EVENT_TYPE_LABELS[k]}</option>)}
-        </select>
-      </div>
-      <div class="field">
-        <label for="status">抽選受付の状況</label>
-        <select id="status" name="status">
-          <option value="">すべて</option>
-          <option value="active">受付中・受付予定あり</option>
-          <option value="open">受付中</option>
-          <option value="upcoming">受付開始前</option>
-          <option value="unannounced">受付期間未発表</option>
-          <option value="closed">受付終了</option>
-          <option value="none">抽選受付の登録なし</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="sort">並べ替え</label>
-        <select id="sort" name="sort">
-          <option value="date_asc">開催日が早い順</option>
-          <option value="date_desc">開催日が遅い順</option>
-          <option value="deadline_asc">受付状況順</option>
-          <option value="title">名前順</option>
-        </select>
-      </div>
+    <div class="field">
+      <label for="type">種類</label>
+      <select id="type" name="type"><option value="">すべて</option>{(Object.keys(EVENT_TYPE_LABELS) as EventType[]).map((k) => <option value={k}>{EVENT_TYPE_LABELS[k]}</option>)}</select>
     </div>
-    <div class="badges">
-      <label class="check"><input type="checkbox" name="past" value="1" /> 終了したイベントも表示</label>
-      <button type="reset" class="button">条件をクリア</button>
+    <div class="field">
+      <label for="status">受付状況</label>
+      <select id="status" name="status">
+        <option value="">すべて</option>
+        <option value="active">受付中・これから受付</option>
+        <option value="open">受付中</option>
+        <option value="upcoming">これから受付</option>
+        <option value="ended">受付終了</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="sort">並べ替え</label>
+      <select id="sort" name="sort">
+        <option value="deadline">締切が近い順</option>
+        <option value="date_asc">開催日が早い順</option>
+        <option value="date_desc">開催日が遅い順</option>
+        <option value="title">名前順</option>
+      </select>
+    </div>
+    <div class="field checks">
+      <label class="check"><input type="checkbox" name="past" value="1" /> 開催が終わったイベントも表示</label>
+      <button type="reset" class="btn">条件をクリア</button>
     </div>
   </form>
-  <div class="result-bar"><span data-filter-count aria-live="polite">{events.length}件</span><span class="small muted">検索条件はURLに保存され、そのまま共有できます。</span></div>
-  <ul class="item-list" data-filter-list>
-    {events.map((e) => <EventItem event={e} />)}
-  </ul>
-  <p class="empty" data-filter-empty hidden>条件に一致するイベントはありません。</p>
-  <script>
-    import '../../scripts/list-filter.ts';
-  </script>
+  <p class="result"><span data-filter-count aria-live="polite">{events.length}件</span><span class="muted">検索条件はURLに保存され、そのまま共有できます。</span></p>
+  <ul class="ev-list" data-list>{events.map((ev) => <EventCard event={ev} />)}</ul>
+  <p class="none" data-filter-empty hidden>条件に一致するイベントはありません。</p>
 </Layout>

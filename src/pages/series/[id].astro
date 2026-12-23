@@ -1,13 +1,11 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import EntryItem from '../../components/EntryItem.astro';
-import ProductItem from '../../components/ProductItem.astro';
-import EventItem from '../../components/EventItem.astro';
+import EventCard from '../../components/EventCard.astro';
+import ProductRow from '../../components/ProductRow.astro';
 import { getData, url, seriesUrl } from '../../lib/site.ts';
 import type { Series } from '../../lib/types.ts';
 import { ARTIST_TYPE_LABELS } from '../../lib/labels.ts';
 import { productReleaseDate } from '../../lib/dataset.ts';
-import { formatJst } from '../../lib/datetime.ts';
 
 export function getStaticPaths() {
   return getData().series.map((s) => ({ params: { id: s.id }, props: { series: s } }));
@@ -17,44 +15,26 @@ const ds = getData();
 const parent = series.parentSeriesId ? ds.seriesById.get(series.parentSeriesId) : undefined;
 const children = ds.series.filter((s) => s.parentSeriesId === series.id);
 const artists = ds.artists.filter((a) => a.seriesIds.includes(series.id)).sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
-const events = ds.events.filter((e) => e.seriesIds.includes(series.id)).sort((a, b) => (b.startDate ?? '9999').localeCompare(a.startDate ?? '9999'));
-const eventIds = new Set(events.map((e) => e.id));
-const entries = ds.entries.filter((e) => eventIds.has(e.eventId)).sort((a, b) => (a.applicationEnd ?? '9999').localeCompare(b.applicationEnd ?? '9999'));
+const events = ds.events.filter((e) => e.seriesIds.includes(series.id)).sort((a, b) => (a.startDate ?? '9999').localeCompare(b.startDate ?? '9999'));
 const products = ds.products
   .filter((p) => p.seriesIds.includes(series.id))
   .sort((a, b) => (productReleaseDate(b) ?? '9999').localeCompare(productReleaseDate(a) ?? '9999'))
   .slice(0, 20);
 ---
 <Layout title={series.name} nav="series">
-  <p class="breadcrumbs"><a href={url('/')}>ホーム</a> › <a href={url('/series/')}>シリーズ</a></p>
-  <h1 class="series-stripe" style={`--series-color:${series.color};padding-left:10px`}>{series.name}</h1>
-  <dl class="facts card">
+  <p class="crumbs"><a href={url('/')}>受付中</a> › <a href={url('/series/')}>シリーズ</a></p>
+  <h1 class="series-title" style={`--c:${series.color}`}>{series.name}</h1>
+  <dl class="facts">
     {parent && <><dt>親シリーズ</dt><dd><a href={seriesUrl(parent.id)}>{parent.name}</a></dd></>}
-    {children.length > 0 && <><dt>関連作品</dt><dd>{children.map((c) => <a href={seriesUrl(c.id)} style="margin-right:8px">{c.name}</a>)}</dd></>}
+    {children.length > 0 && <><dt>関連作品</dt><dd>{children.map((c, i) => <>{i > 0 && '、'}<a href={seriesUrl(c.id)}>{c.name}</a></>)}</dd></>}
     <dt>公式サイト</dt><dd>{series.officialUrl ? <a href={series.officialUrl} rel="noopener noreferrer" target="_blank">{series.officialUrl}</a> : '—'}</dd>
-    <dt>グループ・ユニット</dt>
-    <dd>{artists.length === 0 ? '—' : artists.map((a) => <span class="badge" style="margin:2px">{a.name}<span class="muted">（{ARTIST_TYPE_LABELS[a.type]}）</span></span>)}</dd>
+    <dt>グループ・ユニット</dt><dd>{artists.length === 0 ? '—' : artists.map((a) => `${a.name}（${ARTIST_TYPE_LABELS[a.type]}）`).join('、')}</dd>
     {series.description && <><dt>説明</dt><dd>{series.description}</dd></>}
   </dl>
-  <p>
-    <a class="button" href={url(`/products/?series=${series.id}`)}>このシリーズの商品を検索</a>
-    <a class="button" href={url(`/events/?series=${series.id}&past=1`)}>このシリーズのイベントを検索</a>
-  </p>
 
-  <h2>抽選受付（受付中・受付予定）</h2>
-  <form data-filter-form hidden><input type="hidden" name="status" value="active" /></form>
-  <ul class="item-list" data-filter-list>{entries.map((e) => <EntryItem entry={e} />)}</ul>
-  <p class="empty" data-filter-empty hidden>受付中・受付予定の抽選はありません。</p>
-  <p class="small muted" data-filter-count></p>
+  <h2>イベントと応募に必要な商品<small><a href={url(`/events/?series=${series.id}&past=1`)}>絞り込んで探す</a></small></h2>
+  {events.length === 0 ? <p class="none">登録されたイベントはありません。</p> : <ul class="ev-list">{events.map((e) => <EventCard event={e} />)}</ul>}
 
-  <h2>イベント</h2>
-  {events.length === 0 ? <p class="empty">登録されたイベントはありません。</p> : <ul class="item-list">{events.slice(0, 20).map((e) => <EventItem event={e} />)}</ul>}
-
-  <h2>商品（新しい順・最大20件）</h2>
-  {products.length === 0 ? <p class="empty">登録された商品はありません。</p> : <ul class="item-list">{products.map((p) => <ProductItem product={p} />)}</ul>}
-
-  <p class="small muted">シリーズ情報の最終確認: {formatJst(series.lastCheckedAt)}</p>
-  <script>
-    import '../../scripts/list-filter.ts';
-  </script>
+  <h2>商品<small><a href={url(`/products/?series=${series.id}`)}>すべて見る</a></small></h2>
+  {products.length === 0 ? <p class="none">登録された商品はありません。</p> : <ul class="pr-list">{products.map((p) => <ProductRow product={p} />)}</ul>}
 </Layout>

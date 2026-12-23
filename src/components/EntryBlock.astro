@@ -1,0 +1,102 @@
+---
+// 抽選受付1件の全情報（日程・条件・応募に必要な商品と価格比較）。イベント詳細と受付の個別ページで共用。
+import type { Entry } from '../lib/types.ts';
+import { getData, productUrl, entryUrl } from '../lib/site.ts';
+import { ENTRY_METHOD_LABELS, BENEFIT_TYPE_LABELS } from '../lib/labels.ts';
+import { ENTRY_METHOD_GLYPH } from '../lib/glyphs.ts';
+import { formatJst, formatWhen, formatPeriod } from '../lib/datetime.ts';
+import { formatPrice } from '../lib/dataset.ts';
+import { needSummary, timingAttrs } from '../lib/view.ts';
+import Glyph from './Glyph.astro';
+
+interface Props {
+  entry: Entry;
+  /** 見出しを個別ページへのリンクにするか */
+  linkTitle?: boolean;
+}
+const { entry, linkTitle = false } = Astro.props;
+const ds = getData();
+const { groups } = needSummary(ds, entry.id);
+const benefits = ds.benefitsByEntry.get(entry.id) ?? [];
+const perf = entry.performanceIds.map((id) => ds.performancesById.get(id)).filter((p) => !!p);
+---
+<article class="eb" id={entry.id} data-entry {...timingAttrs(entry)}>
+  <h3 class="eb-name">{linkTitle ? <a href={entryUrl(entry.id)}>{entry.name}</a> : entry.name}</h3>
+  <p class="eb-line">
+    <span data-status></span>
+    <span class="kind"><Glyph name={ENTRY_METHOD_GLYPH[entry.method]} />{ENTRY_METHOD_LABELS[entry.method]}</span>
+    {entry.verification.status === 'unverified' && <span class="warn">未確認情報{entry.verification.note ? `: ${entry.verification.note}` : ''}</span>}
+  </p>
+  {entry.statusNote && <p class="small">{entry.statusNote}</p>}
+
+  <h4>応募に必要な商品</h4>
+  {groups.length === 0 ? (
+    <p class="none">{entry.method === 'membership' || entry.method === 'open' ? 'この受付は商品の購入を必要としません。' : '対象の商品・特典は登録されていません。公式情報をご確認ください。'}</p>
+  ) : (
+    <>
+      {groups.length > 1 && <p class="small muted">応募条件（買い方・封入条件・店舗・口数）が違うものは別の表に分けています。表をまたいだ価格の比較はできません。</p>}
+      {groups.map((g) => (
+        <div class="pg">
+          <p class="pg-cond">{g.conditions.join(' ／ ')}</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">買うもの</th><th scope="col">税込定価</th>{g.entriesPerUnit !== null && g.entriesPerUnit > 1 && <th scope="col">1口あたり</th>}</tr></thead>
+              <tbody>
+                {g.options.map((o) => (
+                  <tr class={o.isCheapest ? 'cheapest' : undefined}>
+                    <td>
+                      {o.lines.map((l) => (
+                        <div>
+                          <a href={productUrl(l.product.id)}>{l.product.title}</a>
+                          <span class="muted small">{l.edition ? `${l.edition.name}${l.edition.catalogNumber ? `・${l.edition.catalogNumber}` : ''}` : '形態指定なし'}{l.quantity > 1 ? `・${l.quantity}点` : ''}</span>
+                        </div>
+                      ))}
+                      {o.acquisition.note && <div class="muted small">{o.acquisition.note}</div>}
+                      {o.isCheapest && <span class="ok small">この条件で最安</span>}
+                    </td>
+                    <td class="num">{formatPrice(o.totalPrice)}</td>
+                    {g.entriesPerUnit !== null && g.entriesPerUnit > 1 && <td class="num">{o.pricePerEntry === null ? '—' : `約${formatPrice(o.pricePerEntry)}`}</td>}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+      {benefits.map((b) => (
+        <p class="small muted">
+          特典: {b.name}（{BENEFIT_TYPE_LABELS[b.type]}）{b.usagePeriodEnd && `・有効期限 ${formatJst(b.usagePeriodEnd)}`}
+          {b.usageConditions.length > 0 && `・${b.usageConditions.join('・')}`}
+        </p>
+      ))}
+    </>
+  )}
+
+  <h4>日程</h4>
+  <dl class="facts">
+    <dt>受付開始</dt><dd>{formatWhen(entry.applicationStart, entry.applicationStartNote)}</dd>
+    <dt>受付締切</dt><dd><strong>{formatWhen(entry.applicationEnd, entry.applicationEndNote)}</strong></dd>
+    <dt>当落発表</dt><dd>{formatWhen(entry.resultAt, entry.resultNote)}</dd>
+    <dt>入金期間</dt><dd>{formatPeriod(entry.paymentStart, entry.paymentEnd, entry.paymentNote)}</dd>
+    <dt>対象公演</dt>
+    <dd>
+      {entry.performanceScope === 'all' && '全公演'}
+      {entry.performanceScope === 'unknown' && '未発表'}
+      {entry.performanceScope === 'listed' && perf.map((p) => `${p.name}${p.date ? `（${formatJst(p.date)}）` : ''}`).join('、')}
+    </dd>
+    <dt>応募できる数</dt>
+    <dd>
+      {entry.maxPerformances === null ? '公演数: 公式記載なし' : `1口につき${entry.maxPerformances}公演まで`}／{entry.ticketLimit === null ? '枚数: 公式記載なし' : `1申込${entry.ticketLimit}枚まで`}
+      {entry.ticketLimitNote && <span class="muted small">（{entry.ticketLimitNote}）</span>}
+    </dd>
+    <dt>応募ページ</dt><dd>{entry.applicationUrl ? <a href={entry.applicationUrl} rel="noopener noreferrer" target="_blank">応募ページを開く</a> : '未発表'}</dd>
+  </dl>
+  {entry.conditions.length > 0 && (
+    <>
+      <h4>応募条件</h4>
+      <ul class="cond">{entry.conditions.map((c) => <li>{c}</li>)}</ul>
+    </>
+  )}
+  {entry.notes && <p class="small">{entry.notes}</p>}
+  <p class="small muted">日時は日本時間です。受付期間・締切は必ず公式の応募ページでご確認ください。当サイトの表示をもとに応募し忘れた場合も、当サイトは責任を負いません。</p>
+</article>

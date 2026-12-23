@@ -1,0 +1,18 @@
+---
+// シリーズ表示（色の四角＋短縮名）
+import { getData, seriesUrl } from '../lib/site.ts';
+interface Props {
+  ids: string[];
+  link?: boolean;
+}
+const { ids, link = false } = Astro.props;
+const ds = getData();
+const list = ids.map((id) => ds.seriesById.get(id)).filter((s) => !!s);
+---
+{list.map((s) =>
+  link ? (
+    <a class="sr" href={seriesUrl(s.id)} style={`--c:${s.color}`} title={s.name}>{s.shortName}</a>
+  ) : (
+    <span class="sr" style={`--c:${s.color}`} title={s.name}>{s.shortName}</span>
+  ),
+)}

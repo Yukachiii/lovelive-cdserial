@@ -1,0 +1,37 @@
+---
+// 詳細ページ下部: 情報ソース・最終確認日時・訂正窓口
+import { getData, issueUrl } from '../lib/site.ts';
+import { formatJst } from '../lib/datetime.ts';
+import { SOURCE_KIND_LABELS } from '../lib/labels.ts';
+
+interface Props {
+  sourceIds: string[];
+  lastCheckedAt: string;
+  target: { type: string; id: string; name: string };
+}
+const { sourceIds, lastCheckedAt, target } = Astro.props;
+const ds = getData();
+const sources = [...new Set(sourceIds)].map((id) => ds.sourcesById.get(id)).filter((s) => !!s);
+const correction = issueUrl('correction', target);
+---
+<section class="src">
+  <h2>情報ソース</h2>
+  {sources.length === 0 ? (
+    <p class="none">登録された情報ソースはありません。</p>
+  ) : (
+    <ul>
+      {sources.map((s) => (
+        <li>
+          <a href={s.url} rel="noopener noreferrer" target="_blank">{s.title}</a>
+          <span class="muted small">{s.publisher}・{SOURCE_KIND_LABELS[s.kind]}{!s.official ? '・非公式ソース' : ''}{s.status === 'gone' ? '・リンク切れ' : ''}・{formatJst(s.lastCheckedAt)}確認</span>
+          <div class="small">{s.summary}</div>
+        </li>
+      ))}
+    </ul>
+  )}
+  <p class="small muted">
+    最終確認: {formatJst(lastCheckedAt)}（日本時間）。掲載内容は公式発表の要約です。最新の情報は公式サイトでご確認ください。
+    {correction && <a href={correction} rel="noopener">この情報の誤りを報告する</a>}
+    <span>（ID: <code>{target.id}</code>）</span>
+  </p>
+</section>

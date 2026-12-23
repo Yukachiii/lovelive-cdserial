@@ -1,148 +1,108 @@
 ---
+// トップ: イベントを起点に「いま応募できるもの」と「そのために買う商品」を並べる。
 import Layout from '../layouts/Layout.astro';
-import EntryItem from '../components/EntryItem.astro';
-import ProductItem from '../components/ProductItem.astro';
-import SeriesBadges from '../components/SeriesBadges.astro';
-import Glyph from '../components/Glyph.astro';
-import TicketIllust from '../components/TicketIllust.astro';
-import { BENEFIT_GLYPH } from '../lib/glyphs.ts';
-import { getData, url, seriesUrl, productUrl, entryUrl, config } from '../lib/site.ts';
+import EventCard from '../components/EventCard.astro';
+import ProductRow from '../components/ProductRow.astro';
+import SeriesMarks from '../components/SeriesMarks.astro';
+import { getData, url, seriesUrl, eventUrl, productUrl, config } from '../lib/site.ts';
 import { computeEntryStatus } from '../lib/status.ts';
 import { productReleaseDate } from '../lib/dataset.ts';
 import { BENEFIT_TYPE_LABELS } from '../lib/labels.ts';
-import { formatJst, jstDateString } from '../lib/datetime.ts';
+import { jstDateString } from '../lib/datetime.ts';
+import { whenParts } from '../lib/view.ts';
 
 const ds = getData();
 const buildNow = Date.now();
 const DAY = 86400000;
+const cutoff = jstDateString(buildNow - 30 * DAY);
 
-// 候補: ビルド時点で終了していない受付（再ビルドされなくても閲覧時に正しく振り分けられる）
-const entryCandidates = ds.entries.filter((e) => computeEntryStatus(e, buildNow).status !== 'closed');
+// ビルド時点で完全に終わっているイベントだけ除く（残りは閲覧時の時刻で振り分ける）
+const events = ds.events.filter((ev) => {
+  const entries = ds.entriesByEvent.get(ev.id) ?? [];
+  const active = entries.some((e) => computeEntryStatus(e, buildNow).status !== 'closed');
+  const end = ev.endDate ?? ev.startDate;
+  return active || end === null || end >= cutoff;
+});
 
-// 商品候補: 最近〜今後発売（再ビルド間隔を見込んで広めに取る）
 const fromDate = jstDateString(buildNow - (config.recentReleaseDays + 30) * DAY);
-const productCandidates = ds.products.filter((p) => {
+const products = ds.products.filter((p) => {
   const r = productReleaseDate(p);
   return r === null || r >= fromDate;
 });
-
-const newBenefits = [...ds.benefits]
-  .sort((a, b) => b.recordedAt.localeCompare(a.recordedAt) || b.lastCheckedAt.localeCompare(a.lastCheckedAt))
-  .slice(0, 10);
-
+const news = [...ds.benefits].sort((a, b) => b.recordedAt.localeCompare(a.recordedAt) || b.lastCheckedAt.localeCompare(a.lastCheckedAt)).slice(0, 8);
 const seriesList = [...ds.series].sort((a, b) => a.order - b.order);
 ---
 <Layout nav="home">
-  <div class="home-intro">
-    <div>
-      <h1 class="home-title">ラブライブ！シリーズ<br />シリアル情報データベース</h1>
-      <TicketIllust />
-    </div>
-    <div>
-      <p class="lead">
-        CD・Blu-ray などに付属するシリアルコード・抽選申込券・購入特典と、それで応募できるイベントを、締切と発売日の順に並べた非公式ファンサイトです。応募前に必ず公式情報をご確認ください。
-      </p>
-      <form class="home-search" action={url('/products/')} method="get" role="search">
-        <div class="field">
-          <label for="home-q">商品名・品番・グループ名で検索</label>
-          <div class="search-row">
-            <input id="home-q" type="search" name="q" placeholder="例: LACM-、スーパースター、Liella!" />
-            <button class="button button-primary" type="submit">検索</button>
-          </div>
-        </div>
-        <p class="small" style="margin:8px 0 0"><a href={url('/events/')}>イベント名・会場から探す</a> ／ <a href={url('/entries/')}>抽選受付を締切順に見る</a></p>
-      </form>
-    </div>
+  <div data-board>
+    <header class="bd-head">
+      <h1>いま応募できるイベントと、必要な商品</h1>
+      <p class="bd-now" data-now></p>
+    </header>
+    <dl class="bd-stats">
+      <div><dt>受付中</dt><dd data-count="open">–</dd></div>
+      <div class="hot"><dt>{config.closingSoonDays}日以内に締切</dt><dd data-count="soon">–</dd></div>
+      <div><dt>これから受付</dt><dd data-count="upcoming">–</dd></div>
+    </dl>
+    <noscript><p class="notice">受付状況の判定には JavaScript を使用しています。各イベントの受付期間をご確認ください。</p></noscript>
+
+    <section aria-labelledby="h-open">
+      <h2 id="h-open">受付中<small>締切が近い順</small></h2>
+      <ul class="ev-list" data-group="open">{events.map((ev) => <EventCard event={ev} />)}</ul>
+      <p class="none" data-empty="open" hidden>現在受付中の抽選はありません。</p>
+    </section>
+
+    <section aria-labelledby="h-upcoming">
+      <h2 id="h-upcoming">これから受付<small>開始が近い順</small></h2>
+      <ul class="ev-list" data-group="upcoming"></ul>
+      <p class="none" data-empty="upcoming" hidden>受付予定の抽選は登録されていません。</p>
+    </section>
+
+    <section aria-labelledby="h-other" data-section="optional" hidden>
+      <h2 id="h-other">開催前のイベント<small>受付終了・受付情報なし</small></h2>
+      <ul class="ev-list ev-list-quiet" data-group="other"></ul>
+    </section>
+    <p class="more"><a href={url('/events/')}>すべてのイベントを探す</a> ／ <a href={url('/archive/')}>終了したイベント</a></p>
   </div>
 
-  <noscript><p class="notice notice-warn">受付状況の判定には JavaScript を使用しています。<a href={url('/entries/')}>抽選受付一覧</a>で受付期間をご確認ください。</p></noscript>
-
-  <div class="home-layout">
-    <div class="home-main">
-      <section data-home-section="closing" data-limit="10" aria-labelledby="h-closing">
-        <div class="section-head"><h2 id="h-closing"><span class="sec-no">01</span>締切間近（{config.closingSoonDays}日以内）<span data-count></span></h2></div>
-        <ul class="item-list">{entryCandidates.map((e) => <EntryItem entry={e} />)}</ul>
-        <p class="empty empty-illust" data-empty hidden><Glyph name="ticket" size="2.2em" /><span>締切間近の抽選はありません。</span></p>
-      </section>
-
-      <section data-home-section="open" data-limit="10" aria-labelledby="h-open">
-        <div class="section-head"><h2 id="h-open"><span class="sec-no">02</span>現在受付中<span data-count></span></h2><a href={url('/entries/?status=open')}>すべて見る</a></div>
-        <ul class="item-list">{entryCandidates.map((e) => <EntryItem entry={e} />)}</ul>
-        <p class="empty empty-illust" data-empty hidden><Glyph name="ticket" size="2.2em" /><span>現在受付中の抽選はありません。</span></p>
-        <p data-more hidden class="small"><a href={url('/entries/?status=open')}>受付中の抽選をすべて見る</a></p>
-      </section>
-
-      <section data-home-section="upcoming" data-limit="8" aria-labelledby="h-upcoming">
-        <div class="section-head"><h2 id="h-upcoming"><span class="sec-no">03</span>受付予定・期間未発表<span data-count></span></h2><a href={url('/entries/?status=upcoming')}>すべて見る</a></div>
-        <ul class="item-list">{entryCandidates.map((e) => <EntryItem entry={e} />)}</ul>
-        <p class="empty empty-illust" data-empty hidden><Glyph name="ticket" size="2.2em" /><span>受付予定の抽選は登録されていません。</span></p>
-      </section>
-
-      <section data-home-section="recent" data-limit="8" data-days={config.recentReleaseDays} aria-labelledby="h-recent">
-        <div class="section-head"><h2 id="h-recent"><span class="sec-no">04</span>最近発売された商品<span data-count></span></h2><a href={url('/products/?sort=release_desc')}>すべて見る</a></div>
-        <ul class="item-list">{productCandidates.map((p) => <ProductItem product={p} />)}</ul>
-        <p class="empty" data-empty hidden>直近{config.recentReleaseDays}日以内に発売された商品は登録されていません。</p>
-      </section>
-
-      <section data-home-section="future" data-limit="8" aria-labelledby="h-future">
-        <div class="section-head"><h2 id="h-future"><span class="sec-no">05</span>発売予定の商品<span data-count></span></h2><a href={url('/products/?upcoming=1&sort=release_asc')}>すべて見る</a></div>
-        <ul class="item-list">{productCandidates.map((p) => <ProductItem product={p} />)}</ul>
-        <p class="empty" data-empty hidden>発売予定の商品は登録されていません。</p>
-        <p data-more hidden class="small"><a href={url('/products/?upcoming=1&sort=release_asc')}>発売予定の商品をすべて見る</a></p>
-      </section>
-    </div>
-
-    <aside class="home-rail">
-      <section aria-labelledby="h-series">
-        <div class="section-head"><h2 id="h-series">シリーズ索引</h2></div>
-        <ul class="series-nav">
-          {seriesList.map((s) => {
-            const productCount = ds.products.filter((p) => p.seriesIds.includes(s.id)).length;
-            const eventCount = ds.events.filter((e) => e.seriesIds.includes(s.id)).length;
+  <div class="cols">
+    <section aria-labelledby="h-news">
+      <h2 id="h-news">新着のシリアル・応募券情報</h2>
+      {news.length === 0 ? <p class="none">登録された特典情報はまだありません。</p> : (
+        <ul class="news">
+          {news.map((b) => {
+            const ps = [...new Set(b.acquisitions.flatMap((a) => a.items.map((i) => i.productId)))].map((id) => ds.productsById.get(id)).filter((p) => !!p);
+            const evIds = new Set<string>(b.eventIds);
+            for (const id of b.entryIds) { const en = ds.entriesById.get(id); if (en) evIds.add(en.eventId); }
+            const evs = [...evIds].map((id) => ds.eventsById.get(id)).filter((e) => !!e);
+            const rec = whenParts(b.recordedAt);
             return (
-              <li><a href={seriesUrl(s.id)} style={`--series-color:${s.color}`}>{s.shortName}<span class="series-count">商品{productCount}・催事{eventCount}</span></a></li>
+              <li>
+                <p class="news-meta">{rec && <time datetime={b.recordedAt}>{rec.md}({rec.wd})登録</time>}<SeriesMarks ids={[...new Set(ps.flatMap((p) => p.seriesIds))]} /><span>{BENEFIT_TYPE_LABELS[b.type]}</span></p>
+                <p class="news-name">{evs[0] ? <a href={eventUrl(evs[0].id)}>{b.name}</a> : ps[0] ? <a href={productUrl(ps[0].id)}>{b.name}</a> : b.name}</p>
+                <p class="news-sub">対象: {ps.slice(0, 2).map((p) => p.title).join('、')}{ps.length > 2 && ` ほか${ps.length - 2}点`}</p>
+              </li>
             );
           })}
         </ul>
-      </section>
-
-      <section aria-labelledby="h-new">
-        <div class="section-head"><h2 id="h-new">新着シリアル情報</h2></div>
-        {newBenefits.length === 0 ? <p class="empty">登録された特典情報はまだありません。</p> : (
-          <ul class="item-list">
-            {newBenefits.map((b) => {
-              const products = [...new Set(b.acquisitions.flatMap((a) => a.items.map((i) => i.productId)))].map((id) => ds.productsById.get(id)).filter((p) => !!p);
-              const seriesIds = [...new Set(products.flatMap((p) => p.seriesIds))];
-              const color = seriesIds.length === 1 ? ds.seriesById.get(seriesIds[0]!)?.color : undefined;
-              const rec = b.recordedAt.match(/^(\d{4})-(\d{2})-(\d{2})/);
-              return (
-                <li class="item" style={color ? `--series-color:${color}` : undefined}>
-                  <div class="item-date" aria-hidden="true">
-                    <span class="d-label">登録</span>
-                    {rec ? <><span class="d-main">{rec[2]}/{rec[3]}</span><span class="d-sub">{rec[1]}</span></> : <span class="d-main">—</span>}
-                  </div>
-                  <div class="item-body">
-                    <div class="badges"><SeriesBadges seriesIds={seriesIds} link={false} /><span class="badge badge-info kind"><Glyph name={BENEFIT_GLYPH[b.type]} />{BENEFIT_TYPE_LABELS[b.type]}</span></div>
-                    <p class="item-title">{b.name}</p>
-                    <div class="item-meta">
-                      {products.slice(0, 3).map((p) => <a href={productUrl(p.id)}>{p.title}</a>)}
-                      {products.length > 3 && <span>ほか{products.length - 3}件</span>}
-                      {b.entryIds.slice(0, 2).map((id) => <a href={entryUrl(id)}>応募先: {ds.entriesById.get(id)?.name}</a>)}
-                    </div>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </section>
-    </aside>
+      )}
+    </section>
+    <section aria-labelledby="h-series">
+      <h2 id="h-series">シリーズから探す</h2>
+      <ul class="series-nav">
+        {seriesList.map((s) => <li><a href={seriesUrl(s.id)} style={`--c:${s.color}`}>{s.name}</a></li>)}
+      </ul>
+    </section>
   </div>
 
-  <style>
-    [data-home-section]:not([data-ready]) .item-list > :global(.item) { display: none; }
-  </style>
-  <script>
-    import '../scripts/home.ts';
-  </script>
+  <section data-release="future" data-limit="8" aria-labelledby="h-future">
+    <h2 id="h-future">発売予定の商品<small><a href={url('/products/?upcoming=1&sort=release_asc')}>すべて見る</a></small></h2>
+    <ul class="pr-list">{products.map((p) => <ProductRow product={p} />)}</ul>
+    <p class="none" data-empty hidden>発売予定の商品は登録されていません。</p>
+    <p class="more" data-more hidden><a href={url('/products/?upcoming=1&sort=release_asc')}>発売予定の商品をすべて見る</a></p>
+  </section>
+  <section data-release="recent" data-limit="8" data-days={config.recentReleaseDays} aria-labelledby="h-recent">
+    <h2 id="h-recent">最近発売された商品<small><a href={url('/products/')}>すべて見る</a></small></h2>
+    <ul class="pr-list">{products.map((p) => <ProductRow product={p} />)}</ul>
+    <p class="none" data-empty hidden>直近{config.recentReleaseDays}日以内に発売された商品は登録されていません。</p>
+  </section>
 </Layout>

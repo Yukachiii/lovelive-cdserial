@@ -1,129 +1,34 @@
 ---
+// 抽選受付の個別ページ（共有用の固定URL）。内容はイベント詳細の該当ブロックと同じ。
 import Layout from '../../layouts/Layout.astro';
-import SeriesBadges from '../../components/SeriesBadges.astro';
-import EntryStatus from '../../components/EntryStatus.astro';
-import Glyph from '../../components/Glyph.astro';
-import { ENTRY_METHOD_GLYPH } from '../../lib/glyphs.ts';
-import InfoMeta from '../../components/InfoMeta.astro';
-import { getData, url, productUrl, eventUrl } from '../../lib/site.ts';
+import SeriesMarks from '../../components/SeriesMarks.astro';
+import EntryBlock from '../../components/EntryBlock.astro';
+import Sources from '../../components/Sources.astro';
+import { getData, url, eventUrl } from '../../lib/site.ts';
 import type { Entry } from '../../lib/types.ts';
-import { ENTRY_METHOD_LABELS, BENEFIT_TYPE_LABELS } from '../../lib/labels.ts';
-import { formatJst, formatWhen, formatPeriod } from '../../lib/datetime.ts';
-import { formatPrice } from '../../lib/dataset.ts';
-import { buildComparisonGroups } from '../../lib/price.ts';
+import { eventPeriod } from '../../lib/view.ts';
 
 export function getStaticPaths() {
   return getData().entries.map((e) => ({ params: { id: e.id }, props: { entry: e } }));
 }
-
 const { entry } = Astro.props as { entry: Entry };
 const ds = getData();
 const event = ds.eventsById.get(entry.eventId);
+const others = (ds.entriesByEvent.get(entry.eventId) ?? []).filter((e) => e.id !== entry.id);
 const benefits = ds.benefitsByEntry.get(entry.id) ?? [];
-const groups = buildComparisonGroups(ds, entry.id);
-const perf = entry.performanceIds.map((id) => ds.performancesById.get(id)).filter((p) => !!p);
 const title = `${event ? `${event.name} ` : ''}${entry.name}`;
 ---
-<Layout title={title} nav="entries" description={`${title} の受付期間・応募条件・対象商品`}>
-  <p class="breadcrumbs"><a href={url('/')}>ホーム</a> › <a href={url('/entries/')}>抽選受付</a>{event && <> › <a href={eventUrl(event.id)}>{event.name}</a></>}</p>
-  <div class="badges">
-    {event && <SeriesBadges seriesIds={event.seriesIds} />}
-    <span class="badge kind"><Glyph name={ENTRY_METHOD_GLYPH[entry.method]} />{ENTRY_METHOD_LABELS[entry.method]}</span>
-  </div>
-  <h1>{event && <span class="muted" style="font-size:0.8em;display:block">{event.name}</span>}{entry.name}</h1>
-  {entry.verification.status === 'unverified' && (
-    <p class="notice notice-warn" role="note"><strong>未確認情報を含みます。</strong>{entry.verification.note ?? ''}</p>
-  )}
-
-  <div class="card">
-    <p style="margin-top:0"><EntryStatus entry={entry} /></p>
-    {entry.statusNote && <p class="small">{entry.statusNote}</p>}
-    <dl class="facts">
-      <dt>受付開始</dt><dd>{formatWhen(entry.applicationStart, entry.applicationStartNote)}</dd>
-      <dt>受付締切</dt><dd>{formatWhen(entry.applicationEnd, entry.applicationEndNote)}</dd>
-      <dt>当落発表</dt><dd>{formatWhen(entry.resultAt, entry.resultNote)}</dd>
-      <dt>入金期間</dt><dd>{formatPeriod(entry.paymentStart, entry.paymentEnd, entry.paymentNote)}</dd>
-      <dt>対象公演</dt>
-      <dd>
-        {entry.performanceScope === 'all' && '全公演'}
-        {entry.performanceScope === 'unknown' && '未発表'}
-        {entry.performanceScope === 'listed' && perf.map((p) => <div>{p.name}{p.date && `（${formatJst(p.date)}）`}</div>)}
-      </dd>
-      <dt>応募可能公演数</dt><dd>{entry.maxPerformances === null ? '公式記載なし' : `1口につき${entry.maxPerformances}公演まで`}</dd>
-      <dt>申込枚数</dt><dd>{entry.ticketLimit === null ? '公式記載なし' : `1申込につき${entry.ticketLimit}枚まで`}{entry.ticketLimitNote && <div class="small muted">{entry.ticketLimitNote}</div>}</dd>
-      <dt>応募ページ</dt><dd>{entry.applicationUrl ? <a href={entry.applicationUrl} rel="noopener noreferrer" target="_blank">応募ページを開く</a> : '未発表'}</dd>
-    </dl>
-    <p class="small muted">日時はすべて日本時間です。時刻が公式に発表されていない場合は日付のみ表示しています。</p>
-    <p class="small"><strong>受付期間・締切は必ず公式の応募ページでご確認ください。</strong>当サイトの表示をもとに応募し忘れた・間に合わなかった場合も、当サイトは責任を負いません。</p>
-  </div>
-
-  {entry.conditions.length > 0 && (
+<Layout title={title} nav="events" description={`${title} の締切・応募条件・応募に必要な商品`}>
+  <p class="crumbs"><a href={url('/')}>受付中</a> › <a href={url('/events/')}>イベントから探す</a>{event && <> › <a href={eventUrl(event.id)}>{event.name}</a></>}</p>
+  {event && (
     <>
-      <h2>応募条件</h2>
-      <ul>{entry.conditions.map((c) => <li>{c}</li>)}</ul>
+      <h1>{event.name}</h1>
+      <p class="ev-meta"><SeriesMarks ids={event.seriesIds} link /><span>開催 {eventPeriod(event)}</span><a href={eventUrl(event.id)}>イベントの詳細・公演</a></p>
     </>
   )}
-  {entry.notes && <p class="small">{entry.notes}</p>}
-
-  <h2>応募に必要な商品と価格比較</h2>
-  {groups.length === 0 ? (
-    <p class="empty">{entry.method === 'membership' || entry.method === 'open' ? 'この受付は商品購入を必要としません。' : '応募対象の商品・特典は登録されていません。'}</p>
-  ) : (
-    <>
-      <p class="small muted">応募条件（購入方法・封入条件・対象店舗・応募口数）が同じ商品同士でのみ価格を比較しています。条件の異なるグループ同士は比較できません。価格は税込の定価です。</p>
-      {groups.map((g, gi) => {
-        const multiBenefit = new Set(g.options.map((o) => o.benefit.id)).size > 1;
-        return (
-        <section class="price-group" aria-labelledby={`g-${gi}`}>
-          <h3 id={`g-${gi}`}>条件グループ{gi + 1}: {g.label}</h3>
-          <ul class="conditions">{g.conditions.map((c) => <li>{c}</li>)}</ul>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th scope="col">購入する商品</th><th scope="col">税込合計</th>{g.entriesPerUnit && g.entriesPerUnit > 1 && <th scope="col">1口あたり</th>}{multiBenefit && <th scope="col">特典</th>}</tr></thead>
-              <tbody>
-                {g.options.map((o) => (
-                  <tr class={o.isCheapest ? 'cheapest' : undefined}>
-                    <td>
-                      {o.lines.map((l) => (
-                        <div>
-                          <a href={productUrl(l.product.id)}>{l.product.title}</a>
-                          <span class="small muted">（{l.edition ? l.edition.name : '形態指定なし'}{l.edition?.catalogNumber ? `・${l.edition.catalogNumber}` : ''}{l.quantity > 1 ? `・${l.quantity}点` : ''}）</span>
-                        </div>
-                      ))}
-                      {o.acquisition.note && <div class="small muted">{o.acquisition.note}</div>}
-                      {o.isCheapest && <span class="cheapest-mark">◎ このグループで最安</span>}
-                    </td>
-                    <td class="num">{formatPrice(o.totalPrice)}</td>
-                    {g.entriesPerUnit && g.entriesPerUnit > 1 && <td class="num">{o.pricePerEntry === null ? '—' : `約${formatPrice(o.pricePerEntry)}`}</td>}
-                    {multiBenefit && <td class="small">{o.benefit.name}</td>}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {!multiBenefit && g.options[0] && <p class="small muted" style="margin:4px 0 0">特典: {g.options[0].benefit.name}</p>}
-        </section>
-        );
-      })}
-    </>
+  <EntryBlock entry={entry} />
+  {event && others.length > 0 && (
+    <p class="more">このイベントには他に{others.length}件の抽選受付があります。<a href={eventUrl(event.id)}>すべての受付を見る</a></p>
   )}
-
-  {benefits.length > 0 && (
-    <>
-      <h2>この受付に使える特典</h2>
-      <ul>
-        {benefits.map((b) => (
-          <li>
-            {b.name}<span class="badge badge-info">{BENEFIT_TYPE_LABELS[b.type]}</span>
-            {b.usagePeriodEnd && <span class="small muted">（シリアル有効期限: {formatJst(b.usagePeriodEnd)}）</span>}
-            {b.usageConditions.length > 0 && <ul class="small">{b.usageConditions.map((c) => <li>{c}</li>)}</ul>}
-          </li>
-        ))}
-      </ul>
-    </>
-  )}
-
-  {event && <p><a class="button" href={eventUrl(event.id)}>← イベント詳細（公演・他の受付）へ</a></p>}
-
-  <InfoMeta sourceIds={[...entry.sourceIds, ...benefits.flatMap((b) => b.sourceIds)]} lastCheckedAt={entry.lastCheckedAt} target={{ type: 'entry', id: entry.id, name: title }} />
+  <Sources sourceIds={[...entry.sourceIds, ...benefits.flatMap((b) => b.sourceIds)]} lastCheckedAt={entry.lastCheckedAt} target={{ type: 'entry', id: entry.id, name: title }} />
 </Layout>
