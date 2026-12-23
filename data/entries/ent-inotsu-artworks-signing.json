@@ -10,10 +10,11 @@
   "resultAt": null,
   "paymentStart": null,
   "paymentEnd": null,
-  "applicationUrl": null,
+  "applicationUrl": "https://www.gamers.co.jp/corner/cc/event_entry/cd/507/",
   "conditions": [
     "ゲーマーズ会員登録（無料）が必要",
-    "応募券1枚につき1口（1席分）、当選は1人1口まで"
+    "応募券1枚につき1口（1席分）、当選は1人1口まで",
+    "当日は登録情報と一致する顔写真付き身分証明書による本人確認あり"
   ],
   "maxPerformances": 1,
   "ticketLimit": 1,
@@ -21,7 +22,7 @@
   "sourceIds": [
     "src-gamers-inotsu-signing"
   ],
-  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "lastCheckedAt": "2026-12-23T18:00:00+09:00",
   "notes": "応募開始日時は公式ページで確認できず。当選発表は2027年2月上旬予定。",
   "verification": {
     "status": "official",
