@@ -102,7 +102,7 @@ const seriesList = [...ds.series].sort((a, b) => a.order - b.order);
   </section>
   <section data-release="recent" data-limit="8" data-days={config.recentReleaseDays} aria-labelledby="h-recent">
     <h2 id="h-recent">最近発売された商品<small><a href={url('/products/')}>すべて見る</a></small></h2>
-    <ul class="pr-list">{products.map((p) => <ProductRow product={p} />)}</ul>
+    <ul class="pr-list">{products.map((p) => <ProductRow product={p} eventLink="official" />)}</ul>
     <p class="none" data-empty hidden>直近{config.recentReleaseDays}日以内に発売された商品は登録されていません。</p>
   </section>
 </Layout>
