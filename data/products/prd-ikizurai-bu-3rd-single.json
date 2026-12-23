@@ -1,0 +1,48 @@
+{
+  "id": "prd-ikizurai-bu-3rd-single",
+  "title": "いきづらい部！ 3rd Single「THRILLING GAME」",
+  "category": "cd",
+  "seriesIds": [
+    "ser-ikizulive"
+  ],
+  "artistIds": [
+    "art-ikizurai-bu"
+  ],
+  "releaseDate": "2027-03-17",
+  "releaseDateNote": null,
+  "label": null,
+  "officialUrl": "https://www.lovelive-anime.jp/lovehigh/music/detail.php?p=01_6969",
+  "editions": [
+    {
+      "id": "prd-ikizurai-bu-3rd-single--limited",
+      "name": "初回生産限定盤［CD+グッズ］",
+      "catalogNumber": "LACM-34848",
+      "jan": null,
+      "priceTaxIncluded": 3960
+    },
+    {
+      "id": "prd-ikizurai-bu-3rd-single--regular",
+      "name": "通常盤［CDのみ］",
+      "catalogNumber": "LACM-24848",
+      "jan": null,
+      "priceTaxIncluded": 1980
+    }
+  ],
+  "serialCheck": {
+    "status": "not_listed",
+    "checkedAt": "2026-12-23T21:07:00+09:00",
+    "sourceIds": [
+      "src-lovelive-news-20261223-ikizurai-3rd-single"
+    ],
+    "note": "2026-12-23の公式店舗特典告知・商品ページにシリアル・抽選申込券の封入記載なし"
+  },
+  "sourceIds": [
+    "src-lovelive-news-20261223-ikizurai-3rd-single"
+  ],
+  "lastCheckedAt": "2026-12-23T21:07:00+09:00",
+  "notes": "店舗特典が2026-12-23に発表された。楽曲「THRILLING GAME」は2027-01-30 0時より先行配信予定と公式商品ページに記載。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

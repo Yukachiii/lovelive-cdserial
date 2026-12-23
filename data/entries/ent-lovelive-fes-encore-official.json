@@ -1,0 +1,30 @@
+{
+  "id": "ent-lovelive-fes-encore-official",
+  "eventId": "evt-lovelive-fes-encore",
+  "name": "オフィシャル先行抽選",
+  "method": "open",
+  "performanceScope": "all",
+  "performanceIds": [],
+  "applicationStart": "2026-12-21T12:00:00+09:00",
+  "applicationEnd": "2027-01-03T23:59:00+09:00",
+  "resultAt": "2027-01-09T13:00:00+09:00",
+  "paymentStart": "2027-01-09T13:00:00+09:00",
+  "paymentEnd": "2027-01-12T21:00:00+09:00",
+  "applicationUrl": "https://eplus.jp/ll15th/",
+  "conditions": [
+    "どなた様でも申込可能（シリアル不要）"
+  ],
+  "maxPerformances": 2,
+  "ticketLimit": 4,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-lovelive-fes-encore"
+  ],
+  "lastCheckedAt": "2026-12-23T21:07:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  },
+  "ticketLimitNote": "U-20割引チケットは1公演につき2枚まで"
+}
