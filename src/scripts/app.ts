@@ -56,6 +56,9 @@ function renderStatuses(now: number) {
   // イベント単位の代表状態と、並べ替え用の値
   for (const ev of $$('[data-event]')) {
     const entries = $$('[data-entry]', ev);
+    // 一覧のカードでは、受付中・これからの受付を先に、終了したものを後ろに並べる
+    const list = ev.querySelector('.en-list');
+    if (list) for (const e of [...entries].sort((x, y) => Number(x.dataset.state === 'closed') - Number(y.dataset.state === 'closed'))) list.append(e);
     const agg = aggregateStatus(entries.map((e) => e.dataset.state as EntryStatus));
     ev.dataset.state = agg ?? 'none';
     const open = entries.filter((e) => e.dataset.state === 'open' || e.dataset.state === 'uncertain');

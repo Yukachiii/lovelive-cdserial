@@ -1,6 +1,6 @@
 ---
 import '../styles/site.css';
-import { config, url, repoUrl, issueUrl, isSampleData } from '../lib/site.ts';
+import { config, url, repoUrl, issueUrl, isSampleData, getData } from '../lib/site.ts';
 
 interface Props {
   title?: string;
@@ -21,6 +21,8 @@ const navItems = [
 const repo = repoUrl();
 const submit = issueUrl('submission');
 const sample = isSampleData();
+// ヘッダーの帯: 各シリーズの識別色を並べる（ペンライトの列のイメージ）
+const ribbon = [...getData().series].sort((x, y) => x.order - y.order).map((x) => x.color);
 ---
 <!doctype html>
 <html lang="ja">
@@ -42,6 +44,7 @@ const sample = isSampleData();
   <body>
     <a class="skip" href="#main">本文へスキップ</a>
     <header class="hd">
+      <div class="ribbon" aria-hidden="true">{ribbon.map((c) => <span style={`background:${c}`}></span>)}</div>
       <div class="wrap hd-in">
         <a class="hd-title" href={url('/')}>{config.shortName}<small>ラブライブ！シリーズ シリアル・抽選申込券の非公式まとめ</small></a>
         <button type="button" class="hd-theme" id="theme-toggle" aria-label="表示テーマを切り替え">表示: 自動</button>
@@ -57,6 +60,7 @@ const sample = isSampleData();
       <slot />
     </main>
     <footer class="ft">
+      <div class="ribbon" aria-hidden="true">{ribbon.map((c) => <span style={`background:${c}`}></span>)}</div>
       <div class="wrap">
         <p><strong>当サイトは非公式のファンサイトです。</strong>公式・権利者・レーベル・販売店とは一切関係ありません。</p>
         <p>掲載情報は公式発表をもとに整理したものですが、正確性は保証できません。応募・購入の前に必ず公式情報をご確認ください。シリアルコードそのものは掲載していません。</p>
