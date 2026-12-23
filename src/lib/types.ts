@@ -195,6 +195,11 @@ export interface Entry {
   resultAt: string | null;
   paymentStart: string | null;
   paymentEnd: string | null;
+  /** 日時が未発表でも時期・条件だけ発表されている場合の補足（公式の表現どおり。日時に変換しない） */
+  applicationStartNote?: string | null;
+  applicationEndNote?: string | null;
+  resultNote?: string | null;
+  paymentNote?: string | null;
   applicationUrl: string | null;
   conditions: string[];
   maxPerformances: number | null;

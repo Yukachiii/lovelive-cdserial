@@ -154,3 +154,13 @@ test('JSON以外のファイルを拒否', () => {
   const issues = withMutation((d) => writeFileSync(join(d, 'products/memo.txt'), 'x'));
   expectCode(issues, 'unexpected-file');
 });
+
+test('当落発表の時期が notes にだけ書かれていると警告（resultNote へ移す）', () => {
+  const issues = withMutation((d) =>
+    edit(d, 'entries/ent-sample-1st-live-old.json', (o) => {
+      o.resultAt = null;
+      o.notes = '当選発表は2026年10月下旬予定。';
+    }),
+  );
+  assert.ok(issues.some((i) => i.level === 'warning' && i.code === 'move-to-note' && i.path === 'resultNote'));
+});

@@ -11,7 +11,7 @@ import { getData, url, eventUrl, entryUrl } from '../../lib/site.ts';
 import type { Product } from '../../lib/types.ts';
 import { CATEGORY_LABELS, BENEFIT_TYPE_LABELS, INCLUSION_LABELS, SERIAL_STATUS_LABELS, SERIAL_STATUS_DESCRIPTIONS } from '../../lib/labels.ts';
 import { effectiveSerialCheck, formatPrice, productReleaseDate, summarizeSerialStatus } from '../../lib/dataset.ts';
-import { formatJst } from '../../lib/datetime.ts';
+import { formatJst, formatWhen } from '../../lib/datetime.ts';
 
 export function getStaticPaths() {
   return getData().products.map((p) => ({ params: { id: p.id }, props: { product: p } }));
@@ -123,7 +123,7 @@ const typeChecks = Object.entries(product.serialCheck.byBenefitType ?? {});
                     <li style="margin:6px 0">
                       <EntryStatus entry={en} />{' '}
                       <a href={entryUrl(en.id)}>{ev ? `${ev.name}　` : ''}{en.name}</a>
-                      <div class="small muted">受付: {formatJst(en.applicationStart)} 〜 {formatJst(en.applicationEnd)}</div>
+                      <div class="small muted">受付: {formatWhen(en.applicationStart, en.applicationStartNote)} 〜 {formatWhen(en.applicationEnd, en.applicationEndNote)}</div>
                     </li>
                   ) : null;
                 })}

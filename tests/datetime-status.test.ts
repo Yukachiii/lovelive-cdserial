@@ -101,3 +101,30 @@ test('aggregateStatus: 受付中を最優先', () => {
   assert.equal(aggregateStatus(['closed', 'unannounced']), 'unannounced');
   assert.equal(aggregateStatus([]), null);
 });
+
+test('formatWhen: 日時がなければ補足文をそのまま表示し、日時に変換しない', async () => {
+  const { formatWhen, formatPeriod } = await import('../src/lib/datetime.ts');
+  assert.equal(formatWhen(null, '2027年2月上旬予定'), '2027年2月上旬予定');
+  assert.equal(formatWhen(null, null), '未発表');
+  assert.equal(formatWhen(null, '  '), '未発表');
+  assert.equal(formatWhen('2027-02-06T13:00:00+09:00', null), '2027/2/6(土) 13:00');
+  assert.equal(formatWhen('2027-02-06', '予定'), '2027/2/6(土)（予定）');
+  assert.equal(formatPeriod(null, null, '当選者へメールで案内'), '当選者へメールで案内');
+  assert.equal(formatPeriod(null, null, null), '未発表');
+  assert.equal(formatPeriod('2027-02-06', '2027-02-09', null), '2027/2/6(土) 〜 2027/2/9(火)');
+});
+
+test('受付状態: 補足文があれば「未発表」と表示しない（状態の判定は変えない）', () => {
+  const now = at('2026-12-20T00:00:00+09:00');
+  const a = computeEntryStatus({ applicationStart: null, applicationEnd: '2027-01-22T23:59:00+09:00', applicationStartNote: '応募券に記載のコードから応募' }, now);
+  assert.equal(a.status, 'uncertain');
+  assert.match(a.detail ?? '', /開始: 応募券に記載のコードから応募/);
+  assert.doesNotMatch(a.detail ?? '', /未発表/);
+  const b = computeEntryStatus({ applicationStart: null, applicationEnd: null, applicationStartNote: '2027年1月中旬予定' }, now);
+  assert.equal(b.status, 'unannounced');
+  assert.equal(b.label, '受付日時未確定');
+  assert.match(b.detail ?? '', /2027年1月中旬予定/);
+  const c = computeEntryStatus({ applicationStart: '2026-12-01T12:00:00+09:00', applicationEnd: null, applicationEndNote: '定員に達し次第終了' }, now);
+  assert.equal(c.status, 'open');
+  assert.equal(c.detail, '締切: 定員に達し次第終了');
+});

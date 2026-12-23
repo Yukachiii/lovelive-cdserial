@@ -9,7 +9,7 @@ import InfoMeta from '../../components/InfoMeta.astro';
 import { getData, url, productUrl, entryUrl } from '../../lib/site.ts';
 import type { Event } from '../../lib/types.ts';
 import { EVENT_TYPE_LABELS, ENTRY_METHOD_LABELS, BENEFIT_TYPE_LABELS, CATEGORY_LABELS } from '../../lib/labels.ts';
-import { formatJst } from '../../lib/datetime.ts';
+import { formatJst, formatWhen } from '../../lib/datetime.ts';
 import { summarizeSerialStatus, productReleaseDate } from '../../lib/dataset.ts';
 
 export function getStaticPaths() {
@@ -74,8 +74,8 @@ const timeOnly = (v: string | null) => (v ? formatJst(v).split(' ')[1] ?? '' : '
         <div class="badges"><EntryStatus entry={en} /><span class="badge kind"><Glyph name={ENTRY_METHOD_GLYPH[en.method]} />{ENTRY_METHOD_LABELS[en.method]}</span>{en.verification.status === 'unverified' && <span class="badge badge-warn">未確認情報</span>}</div>
         <h3><a href={entryUrl(en.id)}>{en.name}</a></h3>
         <dl class="facts small">
-          <dt>受付期間</dt><dd>{formatJst(en.applicationStart)} 〜 {formatJst(en.applicationEnd)}</dd>
-          <dt>当落発表</dt><dd>{formatJst(en.resultAt)}</dd>
+          <dt>受付期間</dt><dd>{formatWhen(en.applicationStart, en.applicationStartNote)} 〜 {formatWhen(en.applicationEnd, en.applicationEndNote)}</dd>
+          <dt>当落発表</dt><dd>{formatWhen(en.resultAt, en.resultNote)}</dd>
           <dt>対象公演</dt><dd>{en.performanceScope === 'all' ? '全公演' : en.performanceScope === 'listed' ? en.performanceIds.map(perfName).join('、') : '未発表'}</dd>
         </dl>
         <p class="small"><a href={entryUrl(en.id)}>応募条件・対象商品・価格比較を見る →</a></p>

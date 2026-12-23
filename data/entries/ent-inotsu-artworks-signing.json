@@ -6,8 +6,10 @@
   "performanceScope": "all",
   "performanceIds": [],
   "applicationStart": null,
+  "applicationStartNote": "応募券の二次元コードから応募（店舗での応募券配布は2026年11月19日から）",
   "applicationEnd": "2027-01-22T23:59:00+09:00",
   "resultAt": null,
+  "resultNote": "2027年2月上旬予定（ゲーマーズマイページ内「フェア・イベント申込履歴」で発表）",
   "paymentStart": null,
   "paymentEnd": null,
   "applicationUrl": "https://www.gamers.co.jp/corner/cc/event_entry/cd/507/",
@@ -23,7 +25,7 @@
     "src-gamers-inotsu-signing"
   ],
   "lastCheckedAt": "2026-12-23T18:00:00+09:00",
-  "notes": "応募開始日時は公式ページで確認できず。当選発表は2027年2月上旬予定。",
+  "notes": null,
   "verification": {
     "status": "official",
     "note": null

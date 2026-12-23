@@ -118,6 +118,31 @@ export function formatJst(value: string | null | undefined, opts: { withYear?: b
   return `${date} ${pad(p.hh)}:${pad(p.mi)}`;
 }
 
+/**
+ * 日時＋補足文の表示。
+ *  - 日時あり → 日時（補足があれば「日時（補足）」）
+ *  - 日時なし・補足あり → 補足文をそのまま（日時に変換しない）
+ *  - どちらもなし → 「未発表」
+ */
+export function formatWhen(value: string | null | undefined, note?: string | null, opts: { withYear?: boolean } = {}): string {
+  const n = note?.trim() || null;
+  if (value) return n ? `${formatJst(value, opts)}（${n}）` : formatJst(value, opts);
+  return n ?? '未発表';
+}
+
+/** 期間（開始〜終了）の表示。両方とも日時・補足がなければ「未発表」 */
+export function formatPeriod(
+  start: string | null | undefined,
+  end: string | null | undefined,
+  note?: string | null,
+  opts: { withYear?: boolean } = {},
+): string {
+  const n = note?.trim() || null;
+  if (!start && !end) return n ?? '未発表';
+  const range = `${formatJst(start, opts)} 〜 ${formatJst(end, opts)}`;
+  return n ? `${range}（${n}）` : range;
+}
+
 /** 2つの値の前後関係を判定。a が確実に b より後なら 1、確実に前なら -1、判定不能/重なりは 0 */
 export function compareRanges(a: TimeRange, b: TimeRange): -1 | 0 | 1 {
   if (a.lower > b.upper) return 1;

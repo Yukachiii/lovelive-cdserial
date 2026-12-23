@@ -69,6 +69,7 @@ npm run muse:publish -- -m "data: <変更内容の要約>"
    - 第1弾・第2弾、公演別の受付は別ファイル。
    - `performanceScope`: 全公演なら `all`、一部なら `listed` と `performanceIds`、未発表なら `unknown`。
    - 受付期間・当落発表・入金期間は公式記載どおり。時刻がなければ日付のみ。
+   - 「2月上旬予定」など時期だけの発表は、日時欄は `null` にして `resultNote` などの補足欄に公式の表現どおり書く（日付に変換しない。`notes` ではなく補足欄に書く）。
    - `method` が `product_serial` / `application_ticket` の場合、対応する特典（benefit）の `entryIds` にこの受付IDを追加する。
 5. 検証 → publish。
 

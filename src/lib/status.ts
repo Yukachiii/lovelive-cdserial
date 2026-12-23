@@ -9,6 +9,9 @@ export interface EntryTiming {
   applicationStart: string | null;
   applicationEnd: string | null;
   statusOverride?: 'closed' | 'suspended' | null;
+  /** 日時が未発表の場合に表示する補足（公式の表現どおり。状態の判定には使わない） */
+  applicationStartNote?: string | null;
+  applicationEndNote?: string | null;
 }
 
 export interface EntryStatusResult {
@@ -47,11 +50,18 @@ export function computeEntryStatus(entry: EntryTiming, now: number): EntryStatus
 
   const s = parseTimeRange(entry.applicationStart);
   const e = parseTimeRange(entry.applicationEnd);
+  const startNote = entry.applicationStartNote?.trim() || null;
+  const endNote = entry.applicationEndNote?.trim() || null;
 
   // 締切を確実に過ぎている
   if (e && now > e.upper) return make('closed');
 
-  if (!s && !e) return make('unannounced');
+  if (!s && !e) {
+    // 時期の補足だけ発表されている場合は「未発表」と表示しない（状態は判定しない）
+    const notes = [startNote && `開始: ${startNote}`, endNote && `締切: ${endNote}`].filter(Boolean).join('・');
+    if (notes) return { ...make('unannounced', notes), label: '受付日時未確定' };
+    return make('unannounced');
+  }
 
   // 開始前が確実
   if (s && now < s.lower) {
@@ -66,11 +76,11 @@ export function computeEntryStatus(entry: EntryTiming, now: number): EntryStatus
   // ここまでで s が null または開始済みが確実
   if (!s) {
     // 開始日時が不明で締切のみ判明 → 受付中かは断定しない
-    return make('uncertain', `開始日時未発表・${formatJst(entry.applicationEnd, { withYear: false })}締切`);
+    return make('uncertain', `${startNote ? `開始: ${startNote}` : '開始日時未発表'}・${formatJst(entry.applicationEnd, { withYear: false })}締切`);
   }
 
   // 開始済み
-  if (!e) return make('open', '締切日時未発表');
+  if (!e) return make('open', endNote ? `締切: ${endNote}` : '締切日時未発表');
 
   if (e.dateOnly) {
     if (now < e.lower) {

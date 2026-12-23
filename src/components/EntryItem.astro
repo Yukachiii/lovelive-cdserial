@@ -2,7 +2,7 @@
 import type { Entry } from '../lib/types.ts';
 import { getData, entryUrl, eventUrl } from '../lib/site.ts';
 import { ENTRY_METHOD_LABELS } from '../lib/labels.ts';
-import { formatJst } from '../lib/datetime.ts';
+import { formatWhen } from '../lib/datetime.ts';
 import { buildHaystack } from '../lib/normalize.ts';
 import SeriesBadges from './SeriesBadges.astro';
 import EntryStatus from './EntryStatus.astro';
@@ -53,7 +53,7 @@ const haystack = buildHaystack([entry.name, event?.name, ...products.map((p) => 
     <a href={entryUrl(entry.id)}>{event ? `${event.name}　` : ''}{entry.name}</a>
   </p>
   <div class="item-meta">
-    <span>受付: {formatJst(entry.applicationStart)} 〜 {formatJst(entry.applicationEnd)}</span>
+    <span>受付: {formatWhen(entry.applicationStart, entry.applicationStartNote)} 〜 {formatWhen(entry.applicationEnd, entry.applicationEndNote)}</span>
     <span class="kind"><Glyph name={glyph} />{ENTRY_METHOD_LABELS[entry.method]}</span>
     {products.length > 0 && <span>対象商品 {products.length}件</span>}
     {event && <a href={eventUrl(event.id)}>イベント詳細</a>}

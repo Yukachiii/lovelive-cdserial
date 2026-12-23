@@ -467,6 +467,13 @@ function checkDates(ds: RawDataset, fileOf: Map<object, string>, add: AddFn, now
     notFuture(en, 'lastCheckedAt', en.lastCheckedAt);
     if (s && e && !s.dateOnly && !e.dateOnly && s.lower === e.lower)
       add('warning', 'zero-length', fileOf.get(en)!, 'applicationEnd', '受付開始と締切が同時刻です');
+    // 時期の情報がメモ欄にだけ書かれていないか（画面では「未発表」と表示されてしまう）
+    const file = fileOf.get(en)!;
+    const notes = en.notes ?? '';
+    if (!en.resultAt && !en.resultNote && /(当選|当落|抽選結果)[^。]*(発表|通知|予定|上旬|中旬|下旬|頃)/.test(notes))
+      add('warning', 'move-to-note', file, 'resultNote', 'notes に当落発表の時期が書かれています。resultNote に移してください（日時に変換しないこと）');
+    if (!en.paymentStart && !en.paymentEnd && !en.paymentNote && /入金[^。]*(期間|予定|上旬|中旬|下旬|頃|案内)/.test(notes) && !/確認できず|記載なし/.test(notes))
+      add('warning', 'move-to-note', file, 'paymentNote', 'notes に入金期間の情報が書かれています。paymentNote に移してください');
     // 日付のみの値に 23:59 等を補完していないか（ヒューリスティック・警告）
     if (en.applicationEnd && !isDateOnly(en.applicationEnd) && /T23:59:59/.test(en.applicationEnd))
       add('warning', 'suspicious-time', fileOf.get(en)!, 'applicationEnd', '23:59:59 は公式表記どおりですか？時刻が不明な場合は日付のみ（YYYY-MM-DD）で記録してください');

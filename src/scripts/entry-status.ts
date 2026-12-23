@@ -10,10 +10,13 @@ export interface TimingAttr {
   s: string | null;
   e: string | null;
   o: 'closed' | 'suspended' | null;
+  /** 受付開始・締切の補足（表示用） */
+  sn?: string | null;
+  en?: string | null;
 }
 
 export function statusOf(t: TimingAttr, now = Date.now()) {
-  return computeEntryStatus({ applicationStart: t.s, applicationEnd: t.e, statusOverride: t.o }, now);
+  return computeEntryStatus({ applicationStart: t.s, applicationEnd: t.e, statusOverride: t.o, applicationStartNote: t.sn, applicationEndNote: t.en }, now);
 }
 
 export function parseEntriesAttr(el: HTMLElement): TimingAttr[] {
@@ -48,7 +51,7 @@ function render(el: HTMLElement, status: EntryStatus, label: string, detail: str
 export function refreshStatuses(now = Date.now()) {
   for (const el of document.querySelectorAll<HTMLElement>('[data-entry-status]')) {
     const r = statusOf(
-      { s: el.dataset.start || null, e: el.dataset.end || null, o: (el.dataset.override || null) as TimingAttr['o'] },
+      { s: el.dataset.start || null, e: el.dataset.end || null, o: (el.dataset.override || null) as TimingAttr['o'], sn: el.dataset.startNote || null, en: el.dataset.endNote || null },
       now,
     );
     render(el, r.status, r.label, r.detail, r.closingSoon);
