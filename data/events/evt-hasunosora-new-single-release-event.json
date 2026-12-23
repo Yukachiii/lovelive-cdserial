@@ -1,0 +1,28 @@
+{
+  "id": "evt-hasunosora-new-single-release-event",
+  "name": "蓮ノ空女学院スクールアイドルクラブ ニューシングル リリースイベント",
+  "type": "release_event",
+  "seriesIds": [
+    "ser-hasunosora"
+  ],
+  "artistIds": [
+    "art-hasunosora",
+    "art-cerise-bouquet",
+    "art-dollchestra",
+    "art-mirakura-park",
+    "art-tasokare-no-rinkou"
+  ],
+  "performersNote": "東京: 蓮ノ空女学院スクールアイドルクラブ／愛知: スリーズブーケ、誰ソ彼ノ燐光／大阪: DOLLCHESTRA、みらくらぱーく！",
+  "startDate": "2027-01-30",
+  "endDate": "2027-03-14",
+  "officialUrl": "https://www.lovelive-anime.jp/hasunosora/news/detail.php?p=01_6961",
+  "sourceIds": [
+    "src-hasunosora-new-single-release-event"
+  ],
+  "lastCheckedAt": "2026-12-23T09:00:00+09:00",
+  "notes": "ミニライブは観覧フリー、お見送り会は抽選。参加方法・対象商品含む詳細は後日発表（2026-12-19告知時点）。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

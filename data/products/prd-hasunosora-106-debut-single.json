@@ -1,6 +1,6 @@
 {
   "id": "prd-hasunosora-106-debut-single",
-  "title": "蓮ノ空女学院スクールアイドルクラブ 106期デビューシングル「タイトル未定」",
+  "title": "蓮ノ空女学院スクールアイドルクラブ 106期デビューシングル「BRIGHTEN UP!」",
   "category": "cd",
   "seriesIds": [
     "ser-hasunosora"
@@ -26,7 +26,7 @@
   ],
   "serialCheck": {
     "status": "confirmed_present",
-    "checkedAt": "2026-12-23T00:10:00+09:00",
+    "checkedAt": "2026-12-23T09:00:00+09:00",
     "sourceIds": [
       "src-hasunosora-106-debut-single"
     ],
@@ -36,8 +36,8 @@
     "src-hasunosora-106-debut-single",
     "src-hasunosora-106-opening-live"
   ],
-  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
-  "notes": "正式タイトルは確認時点で公式商品ページに「タイトル未定」と記載。",
+  "lastCheckedAt": "2026-12-23T09:00:00+09:00",
+  "notes": null,
   "verification": {
     "status": "official",
     "note": null

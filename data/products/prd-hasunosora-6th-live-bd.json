@@ -1,0 +1,41 @@
+{
+  "id": "prd-hasunosora-6th-live-bd",
+  "title": "ラブライブ！蓮ノ空女学院スクールアイドルクラブ 6th Live Dream ～Bloom Garden Party～ Blu-ray Memorial BOX",
+  "category": "bd_dvd",
+  "seriesIds": [
+    "ser-hasunosora"
+  ],
+  "artistIds": [
+    "art-hasunosora"
+  ],
+  "releaseDate": "2027-03-24",
+  "releaseDateNote": null,
+  "label": null,
+  "officialUrl": "https://www.lovelive-anime.jp/hasunosora/music/bd/?p=01_6479",
+  "editions": [
+    {
+      "id": "prd-hasunosora-6th-live-bd--regular",
+      "name": "Blu-ray Memorial BOX",
+      "catalogNumber": "LABX-8994~8",
+      "jan": null,
+      "priceTaxIncluded": 38500
+    }
+  ],
+  "serialCheck": {
+    "status": "not_listed",
+    "checkedAt": "2026-12-23T09:00:00+09:00",
+    "sourceIds": [
+      "src-hasunosora-6th-live-bd"
+    ],
+    "note": "確認した公式情報にシリアル封入の記載なし"
+  },
+  "sourceIds": [
+    "src-hasunosora-6th-live-bd"
+  ],
+  "lastCheckedAt": "2026-12-23T09:00:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

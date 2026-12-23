@@ -1,0 +1,22 @@
+{
+  "id": "prf-hasunosora-new-single-release-event-osaka",
+  "eventId": "evt-hasunosora-new-single-release-event",
+  "name": "③大阪",
+  "order": 3,
+  "date": "2027-03-14",
+  "openAt": null,
+  "startAt": null,
+  "venue": {
+    "name": "大阪某所",
+    "prefecture": "大阪府"
+  },
+  "artistIds": [
+    "art-dollchestra",
+    "art-mirakura-park"
+  ],
+  "sourceIds": [
+    "src-hasunosora-new-single-release-event"
+  ],
+  "lastCheckedAt": "2026-12-23T09:00:00+09:00",
+  "notes": "ミニライブ＋お見送り会。時刻・参加方法は後日発表。"
+}

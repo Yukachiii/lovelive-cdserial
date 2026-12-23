@@ -1,0 +1,21 @@
+{
+  "id": "prf-hasunosora-new-single-release-event-tokyo",
+  "eventId": "evt-hasunosora-new-single-release-event",
+  "name": "①東京",
+  "order": 1,
+  "date": "2027-01-30",
+  "openAt": null,
+  "startAt": null,
+  "venue": {
+    "name": "池袋・サンシャインシティ 噴水広場",
+    "prefecture": "東京都"
+  },
+  "artistIds": [
+    "art-hasunosora"
+  ],
+  "sourceIds": [
+    "src-hasunosora-new-single-release-event"
+  ],
+  "lastCheckedAt": "2026-12-23T09:00:00+09:00",
+  "notes": "ミニライブ＋お見送り会。時刻・参加方法は後日発表。"
+}

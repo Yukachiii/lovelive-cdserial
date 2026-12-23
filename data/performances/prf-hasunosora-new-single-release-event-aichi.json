@@ -1,0 +1,22 @@
+{
+  "id": "prf-hasunosora-new-single-release-event-aichi",
+  "eventId": "evt-hasunosora-new-single-release-event",
+  "name": "②愛知",
+  "order": 2,
+  "date": "2027-02-28",
+  "openAt": null,
+  "startAt": null,
+  "venue": {
+    "name": "愛知某所",
+    "prefecture": "愛知県"
+  },
+  "artistIds": [
+    "art-cerise-bouquet",
+    "art-tasokare-no-rinkou"
+  ],
+  "sourceIds": [
+    "src-hasunosora-new-single-release-event"
+  ],
+  "lastCheckedAt": "2026-12-23T09:00:00+09:00",
+  "notes": "ミニライブ＋お見送り会。時刻・参加方法は後日発表。"
+}

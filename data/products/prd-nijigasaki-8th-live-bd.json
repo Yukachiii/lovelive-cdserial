@@ -16,14 +16,14 @@
     {
       "id": "prd-nijigasaki-8th-live-bd--regular",
       "name": "Blu-ray Memorial BOX",
-      "catalogNumber": "LABX-9010",
+      "catalogNumber": "LABX-9010~9014",
       "jan": null,
       "priceTaxIncluded": 27500
     }
   ],
   "serialCheck": {
     "status": "not_listed",
-    "checkedAt": "2026-12-23T00:10:00+09:00",
+    "checkedAt": "2026-12-23T09:00:00+09:00",
     "sourceIds": [
       "src-nijigasaki-8th-live-bd"
     ],
@@ -32,7 +32,7 @@
   "sourceIds": [
     "src-nijigasaki-8th-live-bd"
   ],
-  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "lastCheckedAt": "2026-12-23T09:00:00+09:00",
   "notes": null,
   "verification": {
     "status": "official",

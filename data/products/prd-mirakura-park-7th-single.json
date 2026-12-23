@@ -23,7 +23,7 @@
   ],
   "serialCheck": {
     "status": "not_listed",
-    "checkedAt": "2026-12-23T00:10:00+09:00",
+    "checkedAt": "2026-12-23T09:00:00+09:00",
     "sourceIds": [
       "src-hasunosora-music-list"
     ],
@@ -32,7 +32,7 @@
   "sourceIds": [
     "src-hasunosora-music-list"
   ],
-  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "lastCheckedAt": "2026-12-23T09:00:00+09:00",
   "notes": null,
   "verification": {
     "status": "official",
