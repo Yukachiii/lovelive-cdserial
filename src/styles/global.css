@@ -308,3 +308,4 @@ ul.plain { list-style: none; padding: 0; margin: 0; }
 }
 .kind .glyph { width: 1.35em; height: 1.35em; }
 .fuda-cat { letter-spacing: 0.04em; padding: 0 4px; }
+.empty-illust[hidden] { display: none; }
