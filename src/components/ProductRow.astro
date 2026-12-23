@@ -12,8 +12,10 @@ import Glyph from './Glyph.astro';
 
 interface Props {
   product: Product;
+  /** 「応募できるイベント」のリンク先。official なら公式サイトのイベントページ（登録がなければサイト内のページ） */
+  eventLink?: 'site' | 'official';
 }
-const { product } = Astro.props;
+const { product, eventLink = 'site' } = Astro.props;
 const ds = getData();
 const serial = summarizeSerialStatus(product);
 const release = productReleaseDate(product);
@@ -70,7 +72,9 @@ const haystack = buildHaystack([
       {product.verification.status === 'unverified' && <span class="warn">未確認情報</span>}
     </p>
     {events.length > 0 && (
-      <p class="pr-events">応募できるイベント: {events.map((e, i) => <>{i > 0 && '、'}<a href={eventUrl(e.id)}>{e.name}</a></>)}</p>
+      <p class="pr-events">応募できるイベント: {events.map((e, i) => <>{i > 0 && '、'}{eventLink === 'official' && e.officialUrl
+        ? <a href={e.officialUrl} rel="noopener noreferrer" target="_blank">{e.name}</a>
+        : <a href={eventUrl(e.id)}>{e.name}</a>}</>)}</p>
     )}
   </div>
 </li>

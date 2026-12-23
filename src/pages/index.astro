@@ -96,7 +96,7 @@ const seriesList = [...ds.series].sort((a, b) => a.order - b.order);
 
   <section data-release="future" data-limit="8" aria-labelledby="h-future">
     <h2 id="h-future">発売予定の商品<small><a href={url('/products/?upcoming=1&sort=release_asc')}>すべて見る</a></small></h2>
-    <ul class="pr-list">{products.map((p) => <ProductRow product={p} />)}</ul>
+    <ul class="pr-list">{products.map((p) => <ProductRow product={p} eventLink="official" />)}</ul>
     <p class="none" data-empty hidden>発売予定の商品は登録されていません。</p>
     <p class="more" data-more hidden><a href={url('/products/?upcoming=1&sort=release_asc')}>発売予定の商品をすべて見る</a></p>
   </section>
