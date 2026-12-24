@@ -1,18 +1,23 @@
 {
   "id": "ent-liella-8th-live-tour-upgrade",
   "eventId": "evt-liella-8th-live-tour",
-  "name": "アップグレードチケット抽選（期間後日案内）",
+  "name": "アップグレードチケット抽選（東京公演）",
   "method": "other",
-  "performanceScope": "unknown",
-  "performanceIds": [],
-  "applicationStart": null,
-  "applicationEnd": null,
-  "resultAt": null,
+  "performanceScope": "listed",
+  "performanceIds": [
+    "prf-liella-8th-live-tour-tokyo-day1",
+    "prf-liella-8th-live-tour-tokyo-day2"
+  ],
+  "applicationStart": "2026-12-26T12:00:00+09:00",
+  "applicationEnd": "2027-01-11T23:59:00+09:00",
+  "resultAt": "2027-01-16T13:00:00+09:00",
   "paymentStart": null,
   "paymentEnd": null,
   "applicationUrl": null,
   "conditions": [
-    "最速先行抽選でチケットを当選・購入した方が対象"
+    "最速先行抽選でチケットを購入した方のみ",
+    "受付URLは対象者へイープラスからメール案内",
+    "支払いはクレジットカードのみ"
   ],
   "maxPerformances": null,
   "ticketLimit": null,
@@ -20,8 +25,8 @@
   "sourceIds": [
     "src-liella-8th-live-tour"
   ],
-  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
-  "notes": "抽選受付期間などは公式に「後日ご案内」と記載。",
+  "lastCheckedAt": "2026-12-24T09:04:00+09:00",
+  "notes": "入金期間は公式ページで確認できず。チケット料金欄には「抽選受付期間などは後日ご案内」との文言も残るが、チケット情報欄に具体的な期間が掲載されている。",
   "verification": {
     "status": "official",
     "note": null

@@ -1,0 +1,34 @@
+{
+  "id": "ent-liella-8th-live-tour-upgrade-fukuoka",
+  "eventId": "evt-liella-8th-live-tour",
+  "name": "アップグレードチケット抽選（福岡公演）",
+  "method": "other",
+  "performanceScope": "listed",
+  "performanceIds": [
+    "prf-liella-8th-live-tour-fukuoka-day1",
+    "prf-liella-8th-live-tour-fukuoka-day2"
+  ],
+  "applicationStart": "2027-01-09T12:00:00+09:00",
+  "applicationEnd": "2027-01-24T23:59:00+09:00",
+  "resultAt": "2027-01-30T13:00:00+09:00",
+  "paymentStart": null,
+  "paymentEnd": null,
+  "applicationUrl": null,
+  "conditions": [
+    "最速先行抽選でチケットを購入した方のみ",
+    "受付URLは対象者へイープラスからメール案内",
+    "支払いはクレジットカードのみ"
+  ],
+  "maxPerformances": null,
+  "ticketLimit": null,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-liella-8th-live-tour"
+  ],
+  "lastCheckedAt": "2026-12-24T09:04:00+09:00",
+  "notes": "入金期間は公式ページで確認できず。チケット料金欄には「抽選受付期間などは後日ご案内」との文言も残るが、チケット情報欄に具体的な期間が掲載されている。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

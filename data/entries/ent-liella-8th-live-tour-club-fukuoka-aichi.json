@@ -1,0 +1,35 @@
+{
+  "id": "ent-liella-8th-live-tour-club-fukuoka-aichi",
+  "eventId": "evt-liella-8th-live-tour",
+  "name": "Liella! CLUB先行（抽選）（福岡・愛知公演）",
+  "method": "membership",
+  "performanceScope": "listed",
+  "performanceIds": [
+    "prf-liella-8th-live-tour-fukuoka-day1",
+    "prf-liella-8th-live-tour-fukuoka-day2",
+    "prf-liella-8th-live-tour-aichi-day1",
+    "prf-liella-8th-live-tour-aichi-day2"
+  ],
+  "applicationStart": "2026-12-26T12:00:00+09:00",
+  "applicationEnd": "2027-01-25T18:00:00+09:00",
+  "resultAt": "2027-01-30T13:00:00+09:00",
+  "paymentStart": "2027-01-30T13:00:00+09:00",
+  "paymentEnd": "2027-02-02T21:00:00+09:00",
+  "applicationUrl": "https://lovelive-liellaclub.jp/",
+  "conditions": [
+    "Liella! CLUB 2026にて受付",
+    "1公演につき4枚まで申込可能（複数公演申込可能）"
+  ],
+  "maxPerformances": 4,
+  "ticketLimit": 4,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-liella-8th-live-tour"
+  ],
+  "lastCheckedAt": "2026-12-24T09:04:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}
