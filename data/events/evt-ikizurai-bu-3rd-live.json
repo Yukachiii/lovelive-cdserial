@@ -1,0 +1,24 @@
+{
+  "id": "evt-ikizurai-bu-3rd-live",
+  "name": "いきづらい部！ 3rd LIVE ～いつかみんなで叶いそう～",
+  "type": "live",
+  "seriesIds": [
+    "ser-ikizulive"
+  ],
+  "artistIds": [
+    "art-ikizurai-bu"
+  ],
+  "startDate": "2027-03-27",
+  "endDate": "2027-04-11",
+  "officialUrl": "https://www.lovelive-anime.jp/lovehigh/live/live_detail.php?_id=3rdLIVE",
+  "sourceIds": [
+    "src-ikizulive-3rd-live",
+    "src-ikizulive-youtube-thrilling-game"
+  ],
+  "lastCheckedAt": "2026-12-24T17:07:00+09:00",
+  "notes": "全席指定13,000円（税込）、着席指定13,000円（兵庫公演のみ）、U-20割引6,000円（税込）。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

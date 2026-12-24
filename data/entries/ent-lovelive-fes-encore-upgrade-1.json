@@ -13,7 +13,9 @@
   "applicationUrl": null,
   "conditions": [
     "最速先行抽選で全席指定15,000円に当選・入金済みの申込者本人のみ",
-    "U-20割引チケットは対象外"
+    "U-20割引チケットは対象外",
+    "受付URLは対象者へイープラスからメール案内",
+    "支払いはクレジットカード・コンビニ／ATM・ネットバンキング（ペイジー）"
   ],
   "maxPerformances": null,
   "ticketLimit": null,
@@ -21,7 +23,7 @@
   "sourceIds": [
     "src-lovelive-fes-encore"
   ],
-  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "lastCheckedAt": "2026-12-24T17:07:00+09:00",
   "notes": null,
   "verification": {
     "status": "official",

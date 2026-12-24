@@ -2,7 +2,7 @@
   "id": "ent-lovelive-fes-encore-mitsui",
   "eventId": "evt-lovelive-fes-encore",
   "name": "三井ショッピングパークチケット先行抽選",
-  "method": "other",
+  "method": "membership",
   "performanceScope": "all",
   "performanceIds": [],
   "applicationStart": "2026-12-05T12:00:00+09:00",
@@ -10,15 +10,21 @@
   "resultAt": "2026-12-26T13:00:00+09:00",
   "paymentStart": "2026-12-26T13:00:00+09:00",
   "paymentEnd": "2026-12-29T21:00:00+09:00",
-  "applicationUrl": null,
-  "conditions": [],
+  "applicationUrl": "https://ticket.mitsui-shopping-park.com/events/lovelivefest",
+  "conditions": [
+    "MSP（三井ショッピングパーク）会員先行抽選",
+    "申込み時にイープラスの会員登録（無料）が必要",
+    "顔写真登録が必要",
+    "3歳以上有料"
+  ],
   "maxPerformances": 2,
   "ticketLimit": 4,
   "statusOverride": null,
   "sourceIds": [
-    "src-lovelive-fes-encore"
+    "src-lovelive-fes-encore",
+    "src-mitsui-lovelive-fes-encore"
   ],
-  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "lastCheckedAt": "2026-12-24T17:07:00+09:00",
   "notes": null,
   "verification": {
     "status": "official",

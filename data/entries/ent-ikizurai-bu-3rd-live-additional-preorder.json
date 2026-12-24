@@ -1,0 +1,28 @@
+{
+  "id": "ent-ikizurai-bu-3rd-live-additional-preorder",
+  "eventId": "evt-ikizurai-bu-3rd-live",
+  "name": "チケット追加先行抽選",
+  "method": "open",
+  "performanceScope": "all",
+  "performanceIds": [],
+  "applicationStart": "2027-01-09T12:00:00+09:00",
+  "applicationEnd": "2027-01-31T23:59:00+09:00",
+  "resultAt": null,
+  "paymentStart": null,
+  "paymentEnd": null,
+  "applicationUrl": "https://eplus.jp/ikizulive_3rd/",
+  "conditions": [],
+  "maxPerformances": null,
+  "ticketLimit": null,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-ikizulive-youtube-thrilling-game",
+    "src-ikizulive-3rd-live"
+  ],
+  "lastCheckedAt": "2026-12-24T17:07:00+09:00",
+  "notes": "当落・入金期間、申込条件は確認時点で公式案内に記載なし。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

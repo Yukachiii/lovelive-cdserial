@@ -1,0 +1,18 @@
+{
+  "id": "prf-ikizurai-bu-3rd-live-tokyo-day2",
+  "eventId": "evt-ikizurai-bu-3rd-live",
+  "name": "東京公演 Day.2",
+  "order": 2,
+  "date": "2027-03-28",
+  "openAt": "2027-03-28T15:00:00+09:00",
+  "startAt": "2027-03-28T16:00:00+09:00",
+  "venue": {
+    "name": "有明アリーナ",
+    "prefecture": "東京都"
+  },
+  "sourceIds": [
+    "src-ikizulive-3rd-live"
+  ],
+  "lastCheckedAt": "2026-12-24T17:07:00+09:00",
+  "notes": null
+}

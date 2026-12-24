@@ -1,0 +1,18 @@
+{
+  "id": "prf-ikizurai-bu-3rd-live-hyogo-day1",
+  "eventId": "evt-ikizurai-bu-3rd-live",
+  "name": "兵庫公演 Day.1",
+  "order": 3,
+  "date": "2027-04-10",
+  "openAt": "2027-04-10T16:00:00+09:00",
+  "startAt": "2027-04-10T17:00:00+09:00",
+  "venue": {
+    "name": "GLION ARENA KOBE",
+    "prefecture": "兵庫県"
+  },
+  "sourceIds": [
+    "src-ikizulive-3rd-live"
+  ],
+  "lastCheckedAt": "2026-12-24T17:07:00+09:00",
+  "notes": null
+}

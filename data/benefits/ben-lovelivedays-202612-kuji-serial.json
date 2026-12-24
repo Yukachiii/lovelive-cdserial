@@ -14,7 +14,7 @@
       "inclusion": "campaign",
       "stores": null,
       "entriesPerUnit": null,
-      "note": "誌面掲載シリアルコード入力で限定10連セットを購入でき、全員集合A6ミニ色紙がもらえる"
+      "note": "誌面掲載シリアルコード入力で限定10連セットを購入でき、特典対象期間（A6ミニ色紙／ダイカットステッカー）ごとに各1回、合計最大2回まで購入可能"
     }
   ],
   "entryIds": [],
@@ -30,7 +30,7 @@
     "src-kadokawa-aqours-online-kuji"
   ],
   "recordedAt": "2026-12-23",
-  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "lastCheckedAt": "2026-12-24T17:07:00+09:00",
   "notes": null,
   "verification": {
     "status": "official",

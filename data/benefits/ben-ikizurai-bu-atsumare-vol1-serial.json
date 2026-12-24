@@ -11,10 +11,10 @@
         }
       ],
       "mode": "any",
-      "inclusion": "unknown",
+      "inclusion": "first_press",
       "stores": null,
       "entriesPerUnit": 1,
-      "note": "初回生産限定盤・通常盤が対象。初回生産分限定かどうかは公式ページで確認できず"
+      "note": "初回生産特典（初回生産限定盤・通常盤共通）"
     }
   ],
   "entryIds": [
@@ -25,10 +25,11 @@
   "usagePeriodEnd": "2027-01-18T23:59:00+09:00",
   "usageConditions": [],
   "sourceIds": [
-    "src-ikizulive-extra-live"
+    "src-ikizulive-extra-live",
+    "src-ikizulive-youtube-thrilling-game"
   ],
   "recordedAt": "2026-12-23",
-  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "lastCheckedAt": "2026-12-24T17:07:00+09:00",
   "notes": null,
   "verification": {
     "status": "official",

@@ -17,8 +17,8 @@
       "id": "prd-lovelivedays-202612--regular",
       "name": "通常版",
       "catalogNumber": null,
-      "jan": null,
-      "priceTaxIncluded": null
+      "jan": "4912164591262",
+      "priceTaxIncluded": 1500
     }
   ],
   "serialCheck": {
@@ -30,9 +30,10 @@
     "note": "誌面掲載シリアルコードでオンラインくじ限定10連セットを購入可能"
   },
   "sourceIds": [
-    "src-kadokawa-aqours-online-kuji"
+    "src-kadokawa-aqours-online-kuji",
+    "src-kadokawa-store-lovelivedays-202612"
   ],
-  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "lastCheckedAt": "2026-12-24T17:07:00+09:00",
   "notes": null,
   "verification": {
     "status": "official",

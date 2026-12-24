@@ -18,7 +18,7 @@
       "name": "通常",
       "catalogNumber": null,
       "jan": null,
-      "priceTaxIncluded": null
+      "priceTaxIncluded": 1800
     }
   ],
   "serialCheck": {
@@ -30,9 +30,10 @@
     "note": "Encore公演最速先行抽選の対象商品"
   },
   "sourceIds": [
-    "src-lovelive-fes-encore"
+    "src-lovelive-fes-encore",
+    "src-bnfw-nijigasaki-movie-mubichike-card2"
   ],
-  "lastCheckedAt": "2026-12-23T00:10:00+09:00",
+  "lastCheckedAt": "2026-12-24T17:07:00+09:00",
   "notes": null,
   "verification": {
     "status": "official",

@@ -11,17 +11,26 @@
     "ser-hasunosora",
     "ser-ikizulive"
   ],
-  "artistIds": [],
+  "artistIds": [
+    "art-muse",
+    "art-aqours",
+    "art-nijigasaki",
+    "art-liella",
+    "art-hasunosora",
+    "art-ikizurai-bu"
+  ],
   "startDate": "2027-02-13",
   "endDate": "2027-02-14",
   "officialUrl": "https://www.lovelive-anime.jp/special/live/live_detail.php?p=15th_lovelivefest_encore",
   "sourceIds": [
-    "src-lovelive-fes-encore"
+    "src-lovelive-fes-encore",
+    "src-mitsui-lovelive-fes-encore"
   ],
-  "lastCheckedAt": "2026-12-23T21:07:00+09:00",
-  "notes": "全席指定15,000円（税込）、U-20割引7,500円（税込）。出演者の詳細は確認時点で公式ページ本文から確認できず。",
+  "lastCheckedAt": "2026-12-24T17:07:00+09:00",
+  "notes": "全席指定15,000円（税込）、U-20割引7,500円（税込）。",
   "verification": {
     "status": "official",
     "note": null
-  }
+  },
+  "performersNote": "ゲスト出演：スクールアイドルミュージカル。矢野妃菜喜（高咲侑役）・岬なこ・青山なぎさ・花宮初奈・佐々木琴子・月音こなはDay.2のみ出演。"
 }
