@@ -1,0 +1,24 @@
+{
+  "id": "evt-hasunosora-lldream103",
+  "name": "ラブライブ！蓮ノ空女学院スクールアイドルクラブ Link Live Dream ～103期卒業公演～",
+  "type": "live",
+  "seriesIds": [
+    "ser-hasunosora"
+  ],
+  "artistIds": [
+    "art-hasunosora"
+  ],
+  "startDate": "2027-01-23",
+  "endDate": "2027-01-24",
+  "officialUrl": "https://www.lovelive-anime.jp/hasunosora/live-event/live_detail.php?p=LLDream103",
+  "sourceIds": [
+    "src-hasunosora-lldream103"
+  ],
+  "lastCheckedAt": "2026-12-24T17:47:00+09:00",
+  "notes": "全席指定13,000円、U-20割引6,500円、ステージサイド席9,000円、ステージバック席7,000円（いずれも税込）。最速先行抽選（Day.1: Extraシングル封入申込券、Day.2: 映画Bloom Garden Party Blu-ray特装限定版封入申込券）と一般発売（1次抽選）、アップグレード1次・2次抽選は終了済み。",
+  "verification": {
+    "status": "official",
+    "note": null
+  },
+  "performersNote": "楡井希実（日野下花帆役）、野中ここな（村野さやか役）、花宮初奈（乙宗梢役）※Day.2のみ出演、佐々木琴子（夕霧綴理役）、菅叶和（大沢瑠璃乃役）、月音こな（藤島慈役）、櫻井陽菜（百生吟子役）、葉山風花（徒町小鈴役）"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "ent-nijigasaki-movie-final-stage-greeting-pia-preorder",
+  "eventId": "evt-nijigasaki-movie-final-stage-greeting",
+  "name": "チケットぴあ先行抽選（プレリザーブ）",
+  "method": "open",
+  "performanceScope": "all",
+  "performanceIds": [],
+  "applicationStart": "2026-12-16T11:00:00+09:00",
+  "applicationEnd": "2027-01-07T23:59:00+09:00",
+  "resultAt": "2027-01-08T18:00:00+09:00",
+  "paymentStart": "2027-01-08T18:00:00+09:00",
+  "paymentEnd": "2027-01-14T23:59:00+09:00",
+  "resultNote": "当落確認は2027-01-08 18:00以降予定",
+  "applicationUrl": "https://w.pia.jp/t/lovelive-movie3/",
+  "conditions": [
+    "シリアル不要",
+    "1人2枚まで",
+    "前売券・ムビチケカードからの振替不可",
+    "各種割引・招待券使用不可",
+    "入場時に当選者氏名と身分証明書を確認する場合あり"
+  ],
+  "maxPerformances": null,
+  "ticketLimit": 2,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-nijigasaki-movie-final-greeting"
+  ],
+  "lastCheckedAt": "2026-12-24T17:43:00+09:00",
+  "notes": "決済はクレジットカード・セブン-イレブン・ファミリーマート・後払い（atone）。引取はセブン-イレブン・ファミリーマート店頭。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

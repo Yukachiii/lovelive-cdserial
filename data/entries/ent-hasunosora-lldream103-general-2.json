@@ -1,0 +1,32 @@
+{
+  "id": "ent-hasunosora-lldream103-general-2",
+  "eventId": "evt-hasunosora-lldream103",
+  "name": "一般発売（2次抽選）",
+  "method": "open",
+  "performanceScope": "all",
+  "performanceIds": [],
+  "applicationStart": "2026-12-19T12:00:00+09:00",
+  "applicationEnd": "2027-01-03T23:59:00+09:00",
+  "resultAt": "2027-01-08T13:00:00+09:00",
+  "paymentStart": null,
+  "paymentEnd": null,
+  "applicationUrl": "https://eplus.jp/hasunosora-lld/",
+  "conditions": [
+    "イープラス会員登録（無料）が必要",
+    "顔写真登録が必要",
+    "3歳以上有料",
+    "複数公演申込可能"
+  ],
+  "maxPerformances": null,
+  "ticketLimit": 2,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-hasunosora-lldream103"
+  ],
+  "lastCheckedAt": "2026-12-24T17:47:00+09:00",
+  "notes": "全席指定・U-20割引・ステージサイド席・ステージバック席を受付。クレジットカード決済のみ。入金期間は公式特設ページに記載なし。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

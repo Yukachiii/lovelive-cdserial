@@ -1,0 +1,18 @@
+{
+  "id": "prf-hasunosora-lldream106",
+  "eventId": "evt-hasunosora-lldream106",
+  "name": "106期新入生入部記念公演",
+  "order": 1,
+  "date": "2027-01-22",
+  "openAt": "2027-01-22T16:00:00+09:00",
+  "startAt": "2027-01-22T17:00:00+09:00",
+  "venue": {
+    "name": "日本武道館",
+    "prefecture": "東京都"
+  },
+  "sourceIds": [
+    "src-hasunosora-lldream106"
+  ],
+  "lastCheckedAt": "2026-12-24T17:47:00+09:00",
+  "notes": null
+}

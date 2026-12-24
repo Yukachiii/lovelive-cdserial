@@ -1,0 +1,18 @@
+{
+  "id": "prf-hasunosora-lldream103-day2",
+  "eventId": "evt-hasunosora-lldream103",
+  "name": "Day.2",
+  "order": 2,
+  "date": "2027-01-24",
+  "openAt": "2027-01-24T14:30:00+09:00",
+  "startAt": "2027-01-24T15:30:00+09:00",
+  "venue": {
+    "name": "日本武道館",
+    "prefecture": "東京都"
+  },
+  "sourceIds": [
+    "src-hasunosora-lldream103"
+  ],
+  "lastCheckedAt": "2026-12-24T17:47:00+09:00",
+  "notes": null
+}

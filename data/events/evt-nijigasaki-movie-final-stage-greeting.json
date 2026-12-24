@@ -1,0 +1,24 @@
+{
+  "id": "evt-nijigasaki-movie-final-stage-greeting",
+  "name": "映画『ラブライブ！虹ヶ咲学園スクールアイドル同好会 完結編 最終章』公開記念舞台挨拶",
+  "type": "screening",
+  "seriesIds": [
+    "ser-nijigasaki"
+  ],
+  "artistIds": [
+    "art-nijigasaki"
+  ],
+  "performersNote": "矢野妃菜喜（高咲侑役）、大西亜玖璃（上原歩夢役）、相良茉優（中須かすみ役）、前田佳織里（桜坂しずく役）、久保田未夢（朝香果林役）、村上奈津実（宮下愛役）、鬼頭明里（近江彼方役）、林鼓子（優木せつ菜役）、指出毬亜（エマ・ヴェルデ役）、田中ちえ美（天王寺璃奈役）、小泉萌香（三船栞子役）、内田秀（ミア・テイラー役）、法元明菜（鐘嵐珠役）",
+  "startDate": "2027-02-07",
+  "endDate": "2027-02-07",
+  "officialUrl": "https://www.lovelive-anime.jp/nijigasaki/movie/Chapter3/greeting.php",
+  "sourceIds": [
+    "src-nijigasaki-movie-final-greeting"
+  ],
+  "lastCheckedAt": "2026-12-24T17:43:00+09:00",
+  "notes": "全席指定4,200円（税込、別途手数料）。上映79分＋舞台挨拶50分予定。ライブビューイングは2027-02-02 0:00より各劇場システムで順次発売（先着、2,500円）、実施劇場は2027年1月21日頃解禁予定。一般販売（先着）は2027-01-16 10:00〜02-06 16:00。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

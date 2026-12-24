@@ -1,0 +1,18 @@
+{
+  "id": "prf-nijigasaki-movie-final-stage-greeting-1100",
+  "eventId": "evt-nijigasaki-movie-final-stage-greeting",
+  "name": "11:00の回（上映後舞台挨拶）",
+  "order": 1,
+  "date": "2027-02-07",
+  "openAt": null,
+  "startAt": "2027-02-07T11:00:00+09:00",
+  "venue": {
+    "name": "丸の内ピカデリー",
+    "prefecture": "東京都"
+  },
+  "sourceIds": [
+    "src-nijigasaki-movie-final-greeting"
+  ],
+  "lastCheckedAt": "2026-12-24T17:43:00+09:00",
+  "notes": "上映79分＋舞台挨拶50分予定。開場時刻は公式ページに記載なし。"
+}
