@@ -276,6 +276,19 @@
       "checkFrequency": "weekly",
       "enabled": true,
       "notes": "販売期間2027-01-14 17:00〜2027-02-09 16:59"
+    },
+    {
+      "id": "hasunosora-note",
+      "url": "https://note.com/lovelive_hasu",
+      "name": "蓮ノート（蓮ノ空公式note）",
+      "seriesIds": [
+        "ser-hasunosora"
+      ],
+      "kind": "news",
+      "priority": "normal",
+      "checkFrequency": "daily",
+      "enabled": true,
+      "notes": "武道館ライブ チケット抽選キャンペーン詳細の発表を確認"
     }
   ]
 }

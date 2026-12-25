@@ -1,0 +1,32 @@
+{
+  "id": "ent-hasunosora-lldream106-hasunote-campaign",
+  "eventId": "evt-hasunosora-lldream106",
+  "name": "蓮ノート 武道館ライブ チケット抽選キャンペーン",
+  "method": "other",
+  "performanceScope": "all",
+  "performanceIds": [],
+  "applicationStart": "2026-12-29",
+  "applicationEnd": "2027-01-11T23:59:00+09:00",
+  "resultAt": null,
+  "paymentStart": null,
+  "paymentEnd": null,
+  "resultNote": "2027年1月15日頃予定",
+  "applicationUrl": null,
+  "conditions": [
+    "蓮ノート参加者、またはコミックマーケット109の会場・通販で商品を購入した人が対象",
+    "2027-01-22公演に10名招待",
+    "応募条件・応募方法の確定詳細は2026-12-25発表予定と告知（確認時点で未掲載）"
+  ],
+  "maxPerformances": null,
+  "ticketLimit": null,
+  "statusOverride": null,
+  "sourceIds": [
+    "src-hasunosora-note-c109-campaign"
+  ],
+  "lastCheckedAt": "2026-12-25T17:14:00+09:00",
+  "notes": "応募期間は公式告知で「予定」とされている。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

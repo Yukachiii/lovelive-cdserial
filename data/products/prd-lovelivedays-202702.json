@@ -11,14 +11,14 @@
   "releaseDate": "2026-12-25",
   "releaseDateNote": null,
   "label": "KADOKAWA",
-  "officialUrl": null,
+  "officialUrl": "https://www.kadokawa.co.jp/product/322512000624/",
   "editions": [
     {
       "id": "prd-lovelivedays-202702--regular",
       "name": "通常版",
       "catalogNumber": null,
-      "jan": null,
-      "priceTaxIncluded": null
+      "jan": "4912164590272",
+      "priceTaxIncluded": 1500
     }
   ],
   "serialCheck": {
@@ -31,9 +31,10 @@
   },
   "sourceIds": [
     "src-kadokawa-liella-online-kuji",
-    "src-kujibikido-liella-online-kuji"
+    "src-kujibikido-liella-online-kuji",
+    "src-kadokawa-store-lovelivedays-202702"
   ],
-  "lastCheckedAt": "2026-12-25T12:15:00+09:00",
+  "lastCheckedAt": "2026-12-25T17:14:00+09:00",
   "notes": null,
   "verification": {
     "status": "official",
