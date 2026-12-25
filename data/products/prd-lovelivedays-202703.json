@@ -1,0 +1,42 @@
+{
+  "id": "prd-lovelivedays-202703",
+  "title": "LoveLive!Days 2027年3月号",
+  "category": "book",
+  "seriesIds": [
+    "ser-superstar"
+  ],
+  "artistIds": [
+    "art-liella"
+  ],
+  "releaseDate": "2027-01-29",
+  "releaseDateNote": null,
+  "label": "KADOKAWA",
+  "officialUrl": null,
+  "editions": [
+    {
+      "id": "prd-lovelivedays-202703--regular",
+      "name": "通常版",
+      "catalogNumber": null,
+      "jan": null,
+      "priceTaxIncluded": null
+    }
+  ],
+  "serialCheck": {
+    "status": "confirmed_present",
+    "checkedAt": "2026-12-25T12:15:00+09:00",
+    "sourceIds": [
+      "src-kadokawa-liella-online-kuji"
+    ],
+    "note": "誌面掲載シリアルコードでオンラインくじ限定10連セットを購入可能（2027年2月号・3月号で共通）"
+  },
+  "sourceIds": [
+    "src-kadokawa-liella-online-kuji",
+    "src-kujibikido-liella-online-kuji"
+  ],
+  "lastCheckedAt": "2026-12-25T12:15:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

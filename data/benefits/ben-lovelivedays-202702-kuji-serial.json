@@ -1,0 +1,44 @@
+{
+  "id": "ben-lovelivedays-202702-kuji-serial",
+  "name": "LoveLive!Days限定10連セット購入用シリアルコード（2027年2月号・3月号）",
+  "type": "campaign",
+  "acquisitions": [
+    {
+      "items": [
+        {
+          "productId": "prd-lovelivedays-202702",
+          "editionId": null
+        },
+        {
+          "productId": "prd-lovelivedays-202703",
+          "editionId": null
+        }
+      ],
+      "mode": "any",
+      "inclusion": "campaign",
+      "stores": null,
+      "entriesPerUnit": null,
+      "note": "誌面掲載シリアルコード入力で限定10連セットを購入でき、全員集合A6ミニ色紙がもらえる。シリアルは2027年2月号・3月号で共通で、10連セット特典対象期間（A6ミニ色紙／ダイカットステッカー）ごとに各1回、合計最大2回まで購入可能"
+    }
+  ],
+  "entryIds": [],
+  "eventIds": [
+    "evt-liella-online-kuji-marine-style"
+  ],
+  "usagePeriodStart": "2027-01-14T17:00:00+09:00",
+  "usagePeriodEnd": "2027-02-09T16:59:00+09:00",
+  "usageConditions": [
+    "各特典対象期間につき各1回までの購入限定"
+  ],
+  "sourceIds": [
+    "src-kadokawa-liella-online-kuji",
+    "src-kujibikido-liella-online-kuji"
+  ],
+  "recordedAt": "2026-12-25",
+  "lastCheckedAt": "2026-12-25T12:15:00+09:00",
+  "notes": null,
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

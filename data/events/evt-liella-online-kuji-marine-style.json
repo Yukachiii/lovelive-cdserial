@@ -1,0 +1,24 @@
+{
+  "id": "evt-liella-online-kuji-marine-style",
+  "name": "『ラブライブ！スーパースター!!』オンラインくじ Ver.LoveLive!Days ～Marine Style～",
+  "type": "online",
+  "seriesIds": [
+    "ser-superstar"
+  ],
+  "artistIds": [
+    "art-liella"
+  ],
+  "startDate": "2027-01-14",
+  "endDate": "2027-02-09",
+  "officialUrl": "https://kujibikido.com/lp/lovelive_liella_marine/",
+  "sourceIds": [
+    "src-kadokawa-liella-online-kuji",
+    "src-kujibikido-liella-online-kuji"
+  ],
+  "lastCheckedAt": "2026-12-25T12:15:00+09:00",
+  "notes": "販売期間2027-01-14 17:00〜2027-02-09 16:59、1回770円（税込、別途発送手数料）。",
+  "verification": {
+    "status": "official",
+    "note": null
+  }
+}

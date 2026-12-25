@@ -263,6 +263,19 @@
       "checkFrequency": "weekly",
       "enabled": true,
       "notes": null
+    },
+    {
+      "id": "kujibikido-liella-marine",
+      "url": "https://kujibikido.com/lp/lovelive_liella_marine/",
+      "name": "くじ引き堂 スーパースター!!オンラインくじ Marine Style",
+      "seriesIds": [
+        "ser-superstar"
+      ],
+      "kind": "event",
+      "priority": "normal",
+      "checkFrequency": "weekly",
+      "enabled": true,
+      "notes": "販売期間2027-01-14 17:00〜2027-02-09 16:59"
     }
   ]
 }
