@@ -342,8 +342,30 @@ function initGlass() {
   window.addEventListener('scroll', () => { if (!sFrame) sFrame = requestAnimationFrame(turn); }, { passive: true });
 }
 
+// ---------------------------------------------------------------- タブバー
+/** 押した瞬間に選択中の見た目を移す（ページの読み込みを待たない） */
+function initTabs() {
+  const bar = document.querySelector<HTMLElement>('.tabbar ul');
+  if (!bar) return;
+  const go = (e: Event) => {
+    const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('.tabbar a');
+    if (!a || a.getAttribute('aria-current') === 'page') return;
+    for (const x of bar.querySelectorAll('.is-going')) x.classList.remove('is-going');
+    a.classList.add('is-going');
+    bar.classList.add('is-going');
+  };
+  bar.addEventListener('pointerdown', go, { passive: true });
+  bar.addEventListener('click', go);
+  // 戻る操作でこのページが復元されたときは元の状態に戻す
+  window.addEventListener('pageshow', () => {
+    bar.classList.remove('is-going');
+    for (const x of bar.querySelectorAll('.is-going')) x.classList.remove('is-going');
+  });
+}
+
 // ---------------------------------------------------------------- 起動
 initTheme();
+initTabs();
 initGlass();
 const refilter = initFilter();
 function tick() {

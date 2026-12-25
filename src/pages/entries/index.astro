@@ -8,7 +8,5 @@ const to = url('/events/?status=active');
   <h1>抽選受付</h1>
   <p>抽選受付は、イベントごとにまとめて表示するようになりました。</p>
   <p><a class="btn" href={to}>受付中・これから受付のイベントを見る</a></p>
-  <!-- すぐ別ページへ移るので、このページではページ切り替えの演出を使わない -->
-  <style is:inline>@view-transition { navigation: none; }</style>
   <script is:inline define:vars={{ to }}>location.replace(to);</script>
 </Layout>

@@ -19,4 +19,6 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   devToolbar: { enabled: false },
+  // data-astro-prefetch を付けたリンクの移動先を先読みする（タブの切り替えを速くする）
+  prefetch: { prefetchAll: false, defaultStrategy: 'tap' },
 });

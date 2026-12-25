@@ -81,7 +81,7 @@ const lensMap =
       <ul>
         {navItems.map((n) => (
           <li class={`tab-${n.key}`}>
-            <a href={n.href} aria-current={nav === n.key ? 'page' : undefined} aria-label={n.label}>
+            <a href={n.href} aria-current={nav === n.key ? 'page' : undefined} aria-label={n.label} data-astro-prefetch={nav === n.key ? undefined : 'load'}>
               <Glyph name={n.glyph} />
               <span class="tab-long">{n.label}</span><span class="tab-short" aria-hidden="true">{n.short}</span>
             </a>
