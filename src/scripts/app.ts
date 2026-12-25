@@ -289,8 +289,62 @@ function initTheme() {
   });
 }
 
+// ---------------------------------------------------------------- ガラスの光
+const GLASS = '.ev, .eb, .pr, .filter, .bd-stats div, .tabbar ul, .btn';
+
+function initGlass() {
+  const root = document.documentElement;
+  // 縁の屈折（SVGフィルターを backdrop-filter から参照）は Chromium 系だけが描ける。
+  // 非対応のブラウザで指定するとぼかしごと消えるので、対応が確かな場合だけ有効にする。
+  const ua = navigator.userAgent;
+  const chromium = /Chrome\/|Chromium\//.test(ua) && !/iPhone|iPad|iPod|CriOS|FxiOS|EdgiOS/.test(ua);
+  if (chromium && CSS.supports('backdrop-filter', 'blur(1px)')) root.classList.add('refract');
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // 面の光: 指・ポインタの位置に映り込みを動かす
+  let lit: HTMLElement | null = null;
+  let frame = 0;
+  let last: PointerEvent | null = null;
+  const paint = () => {
+    frame = 0;
+    if (!last) return;
+    const el = (last.target as Element | null)?.closest?.<HTMLElement>(GLASS) ?? null;
+    if (lit && lit !== el) lit.removeAttribute('data-lit');
+    lit = el;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', `${Math.round(last.clientX - r.left)}px`);
+    el.style.setProperty('--my', `${Math.round(last.clientY - r.top)}px`);
+    el.setAttribute('data-lit', '');
+  };
+  const onPointer = (e: PointerEvent) => {
+    last = e;
+    if (!frame) frame = requestAnimationFrame(paint);
+  };
+  document.addEventListener('pointermove', onPointer, { passive: true });
+  document.addEventListener('pointerdown', onPointer, { passive: true });
+  const clear = () => {
+    lit?.removeAttribute('data-lit');
+    lit = null;
+  };
+  document.addEventListener('pointerleave', clear);
+  document.addEventListener('pointerup', (e) => {
+    if (e.pointerType !== 'mouse') window.setTimeout(clear, 500);
+  });
+
+  // 縁の光: スクロールに合わせて光源の向きをゆっくり回す
+  let sFrame = 0;
+  const turn = () => {
+    sFrame = 0;
+    root.style.setProperty('--ang', `${135 + (window.scrollY / 14) % 360}deg`);
+  };
+  window.addEventListener('scroll', () => { if (!sFrame) sFrame = requestAnimationFrame(turn); }, { passive: true });
+}
+
 // ---------------------------------------------------------------- 起動
 initTheme();
+initGlass();
 const refilter = initFilter();
 function tick() {
   const now = Date.now();

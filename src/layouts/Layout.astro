@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import { config, url, repoUrl, xContact, isSampleData, getData } from '../lib/site.ts';
+import Glyph from '../components/Glyph.astro';
 
 interface Props {
   title?: string;
@@ -10,29 +11,46 @@ interface Props {
 }
 const { title, description = config.description, nav, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${config.shortName}` : config.siteName;
+// スマホでは画面下のガラスのタブバー、PCでは上部のガラスのカプセルになる
 const navItems = [
-  { key: 'home', href: url('/'), label: '受付中' },
-  { key: 'events', href: url('/events/'), label: 'イベントから探す' },
-  { key: 'products', href: url('/products/'), label: '商品から探す' },
-  { key: 'series', href: url('/series/'), label: 'シリーズ' },
-  { key: 'archive', href: url('/archive/'), label: '終了分' },
-  { key: 'about', href: url('/about/'), label: 'このサイトについて' },
+  { key: 'home', href: url('/'), label: '受付中', short: '受付中', glyph: 'ticket' },
+  { key: 'events', href: url('/events/'), label: 'イベントから探す', short: 'イベント', glyph: 'penlight' },
+  { key: 'products', href: url('/products/'), label: '商品から探す', short: '商品', glyph: 'cd' },
+  { key: 'series', href: url('/series/'), label: 'シリーズ', short: 'シリーズ', glyph: 'stack' },
+  { key: 'archive', href: url('/archive/'), label: '終了分', short: '終了分', glyph: 'frame' },
+  { key: 'about', href: url('/about/'), label: 'このサイトについて', short: '案内', glyph: 'speech' },
 ];
 const repo = repoUrl();
 const x = xContact();
 const sample = isSampleData();
-// ヘッダーの帯: 各シリーズの識別色を並べる（ペンライトの列のイメージ）
-const ribbon = [...getData().series].sort((x, y) => x.order - y.order).map((x) => x.color);
+// 背景の光: 各シリーズの識別色をぼかして置く。ガラスが曲げる・透かす対象になる
+const lights = [...getData().series].sort((a, b) => a.order - b.order).map((s) => s.color);
+
+// ガラスの縁の屈折に使う変位マップ（R=横方向, G=縦方向。中央は 50% で変位なし、縁に近いほど外側を引き込む）
+const lensMap =
+  'data:image/svg+xml,' +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">` +
+      `<defs>` +
+      `<linearGradient id="x" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="rgb(0,0,0)"/><stop offset=".16" stop-color="rgb(128,0,0)"/><stop offset=".84" stop-color="rgb(128,0,0)"/><stop offset="1" stop-color="rgb(255,0,0)"/></linearGradient>` +
+      `<linearGradient id="y" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="rgb(0,0,0)"/><stop offset=".3" stop-color="rgb(0,128,0)"/><stop offset=".7" stop-color="rgb(0,128,0)"/><stop offset="1" stop-color="rgb(0,255,0)"/></linearGradient>` +
+      `</defs>` +
+      `<rect width="100" height="100" fill="url(#x)"/>` +
+      `<rect width="100" height="100" fill="url(#y)" style="mix-blend-mode:screen"/>` +
+      `</svg>`,
+  );
 ---
 <!doctype html>
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {(noindex || sample) && <meta name="robots" content="noindex" />}
     <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
     <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
     <script is:inline>
       try {
@@ -42,25 +60,40 @@ const ribbon = [...getData().series].sort((x, y) => x.order - y.order).map((x) =
     </script>
   </head>
   <body>
+    <!-- 背景の光（装飾） -->
+    <div class="aurora" aria-hidden="true">{lights.map((c, i) => <span style={`--c:${c};--i:${i}`}></span>)}</div>
+    <!-- ガラスの縁の屈折（SVGフィルター。対応ブラウザでのみ backdrop-filter から参照する） -->
+    <svg class="lg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="lg-lens" x="0" y="0" width="1" height="1" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+        <feImage href={lensMap} x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map" />
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="0.12" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+
     <a class="skip" href="#main">本文へスキップ</a>
     <header class="hd">
-      <div class="ribbon" aria-hidden="true">{ribbon.map((c) => <span style={`background:${c}`}></span>)}</div>
       <div class="wrap hd-in">
         <a class="hd-title" href={url('/')}>{config.shortName}<small>ラブライブ！シリーズ シリアル・抽選申込券の非公式まとめ</small></a>
         <button type="button" class="hd-theme" id="theme-toggle" aria-label="表示テーマを切り替え">表示: 自動</button>
       </div>
-      <nav class="hd-nav" aria-label="メインメニュー">
-        <ul class="wrap">
-          {navItems.map((n) => <li><a href={n.href} aria-current={nav === n.key ? 'page' : undefined}>{n.label}</a></li>)}
-        </ul>
-      </nav>
     </header>
+    <nav class="tabbar" aria-label="メインメニュー">
+      <ul>
+        {navItems.map((n) => (
+          <li class={`tab-${n.key}`}>
+            <a href={n.href} aria-current={nav === n.key ? 'page' : undefined} aria-label={n.label}>
+              <Glyph name={n.glyph} />
+              <span class="tab-long">{n.label}</span><span class="tab-short" aria-hidden="true">{n.short}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
     <main id="main" class="wrap">
       {sample && <p class="notice"><strong>動作確認用の架空データで表示しています。</strong>実在の商品・イベントではありません。</p>}
       <slot />
     </main>
     <footer class="ft">
-      <div class="ribbon" aria-hidden="true">{ribbon.map((c) => <span style={`background:${c}`}></span>)}</div>
       <div class="wrap">
         <p><strong>当サイトは非公式のファンサイトです。</strong>公式・権利者・レーベル・販売店とは一切関係ありません。</p>
         <p>掲載情報は公式発表をもとに整理したものですが、正確性は保証できません。応募・購入の前に必ず公式情報をご確認ください。シリアルコードそのものは掲載していません。</p>
