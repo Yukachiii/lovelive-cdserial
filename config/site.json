@@ -4,7 +4,8 @@
   "description": "ラブライブ！シリーズの商品に付属するシリアルコード・抽選申込券・購入特典の情報をまとめた非公式ファンサイトです。",
   "repository": "Yukachiii/lovelive-cdserial",
   "contact": {
-    "note": "情報の誤り・情報提供は GitHub Issues からお知らせください。"
+    "x": "Cocona_Kona",
+    "note": "情報の誤り・情報提供は、X（旧Twitter）の @Cocona_Kona へDMかリプライでお知らせください。"
   },
   "closingSoonDays": 7,
   "recentReleaseDays": 60,

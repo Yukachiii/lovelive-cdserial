@@ -1,6 +1,6 @@
 ---
 import '../styles/site.css';
-import { config, url, repoUrl, issueUrl, isSampleData, getData } from '../lib/site.ts';
+import { config, url, repoUrl, xContact, isSampleData, getData } from '../lib/site.ts';
 
 interface Props {
   title?: string;
@@ -19,7 +19,7 @@ const navItems = [
   { key: 'about', href: url('/about/'), label: 'このサイトについて' },
 ];
 const repo = repoUrl();
-const submit = issueUrl('submission');
+const x = xContact();
 const sample = isSampleData();
 // ヘッダーの帯: 各シリーズの識別色を並べる（ペンライトの列のイメージ）
 const ribbon = [...getData().series].sort((x, y) => x.order - y.order).map((x) => x.color);
@@ -67,7 +67,7 @@ const ribbon = [...getData().series].sort((x, y) => x.order - y.order).map((x) =
         <p>当サイトの情報（受付期間・締切・残り時間・対象商品・価格など）の誤りや更新の遅れ、表示の不具合などにより、応募し忘れ・応募できなかった・購入した商品が対象外だった等の損害が生じても、当サイトは一切の責任を負いません。</p>
         <p>
           <a href={url('/about/')}>このサイトについて・免責事項</a>
-          {submit && <> ／ <a href={submit} rel="noopener">情報提供・訂正</a></>}
+          {x && <> ／ <a href={x.url} rel="noopener noreferrer" target="_blank">情報提供・訂正は X の {x.handle} へ</a></>}
           {repo && <> ／ <a href={repo} rel="noopener">GitHub</a></>}
         </p>
       </div>

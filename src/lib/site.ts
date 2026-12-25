@@ -54,3 +54,9 @@ export function repoUrl(): string | null {
   const repo = repository();
   return repo ? `https://github.com/${repo}` : null;
 }
+
+/** 連絡先の X（旧Twitter）アカウント。config/site.json の contact.x（@ なしのID） */
+export function xContact(): { handle: string; url: string } | null {
+  const id = (siteConfig.contact as { x?: string | null }).x;
+  return id ? { handle: `@${id}`, url: `https://x.com/${id}` } : null;
+}

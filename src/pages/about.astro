@@ -1,6 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { config, issueUrl, repoUrl, getData, url } from '../lib/site.ts';
+import { config, issueUrl, repoUrl, xContact, getData, url } from '../lib/site.ts';
 import { SERIAL_STATUS_LABELS, SERIAL_STATUS_DESCRIPTIONS } from '../lib/labels.ts';
 import { STATUS_LABELS } from '../lib/status.ts';
 import type { SerialStatus } from '../lib/types.ts';
@@ -9,6 +9,7 @@ import { formatJst } from '../lib/datetime.ts';
 const correction = issueUrl('correction');
 const submission = issueUrl('submission');
 const repo = repoUrl();
+const x = xContact();
 const ds = getData();
 const latest = [...ds.products, ...ds.events, ...ds.entries, ...ds.benefits].map((x) => x.lastCheckedAt).sort().pop();
 ---
@@ -63,8 +64,8 @@ const latest = [...ds.products, ...ds.events, ...ds.entries, ...ds.benefits].map
   <h2>情報提供・訂正</h2>
   <p>{config.contact.note}</p>
   <ul class="cond">
-    {correction && <li><a href={correction} rel="noopener">情報の訂正を依頼する</a></li>}
-    {submission && <li><a href={submission} rel="noopener">新しい情報を提供する</a></li>}
+    {x && <li>X（旧Twitter）: <a href={x.url} rel="noopener noreferrer" target="_blank">{x.handle}</a>（DMかリプライ。対象ページのURLか、ページ下部のIDを添えてもらえると助かります）</li>}
+    {correction && <li>GitHubのアカウントをお持ちの方は、<a href={correction} rel="noopener">訂正の依頼</a>・<a href={submission} rel="noopener">情報の提供</a>を Issue でも受け付けています</li>}
     {repo && <li><a href={repo} rel="noopener">GitHub リポジトリ</a></li>}
   </ul>
   <p class="small muted">権利者の方で掲載内容に問題がある場合も、上記の窓口からご連絡ください。速やかに対応します。</p>
