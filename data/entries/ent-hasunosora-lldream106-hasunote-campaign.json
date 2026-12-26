@@ -6,25 +6,28 @@
   "performanceScope": "all",
   "performanceIds": [],
   "applicationStart": "2026-12-29",
-  "applicationEnd": "2027-01-11T23:59:00+09:00",
+  "applicationEnd": "2027-01-12T12:00:00+09:00",
   "resultAt": null,
   "paymentStart": null,
   "paymentEnd": null,
-  "resultNote": "2027年1月15日頃予定",
+  "resultNote": "2027年1月12日頃予定（当選者へのメール連絡をもって発表）",
   "applicationUrl": null,
   "conditions": [
-    "蓮ノート参加者、またはコミックマーケット109の会場・通販で商品を購入した人が対象",
     "2027-01-22公演に10名招待",
-    "応募条件・応募方法の確定詳細は2026-12-25発表予定と告知（確認時点で未掲載）"
+    "2027-01-12 12:00時点で蓮ノートのメンバーシップに参加している人、または通販（2027-01-12 12:00まで）・コミックマーケット109会場（2026-12-29〜31）で商品を購入した人が対象（全商品対象、購入金額の条件なし）",
+    "応募にはnoteアカウントが必要。応募フォームは応募開始（2026-12-29）とあわせて公開する単独記事で案内",
+    "お1人様につき各公演1回まで応募可能。メンバーシップ参加と商品購入の両条件を満たす場合は2件分として抽選",
+    "当選は全公演を通じてお1人様1回まで。当選者1名につき1公演のチケット1枚"
   ],
   "maxPerformances": null,
-  "ticketLimit": null,
+  "ticketLimit": 1,
   "statusOverride": null,
   "sourceIds": [
-    "src-hasunosora-note-c109-campaign"
+    "src-hasunosora-note-c109-campaign",
+    "src-hasunosora-note-c109-campaign-detail"
   ],
-  "lastCheckedAt": "2026-12-25T17:14:00+09:00",
-  "notes": "応募期間は公式告知で「予定」とされている。",
+  "lastCheckedAt": "2026-12-26T12:19:00+09:00",
+  "notes": "2026-12-25発表の確定詳細で申込期限が延長された（旧: 2027-01-11 23:59予定、当落2027-01-15頃予定）。",
   "verification": {
     "status": "official",
     "note": null
