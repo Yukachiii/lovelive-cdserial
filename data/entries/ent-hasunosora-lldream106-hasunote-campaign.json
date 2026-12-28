@@ -24,10 +24,11 @@
   "statusOverride": null,
   "sourceIds": [
     "src-hasunosora-note-c109-campaign",
-    "src-hasunosora-note-c109-campaign-detail"
+    "src-hasunosora-note-c109-campaign-detail",
+    "src-hasunosora-note-mailorder-postponed-20261227"
   ],
-  "lastCheckedAt": "2026-12-26T12:19:00+09:00",
-  "notes": "2026-12-25発表の確定詳細で申込期限が延長された（旧: 2027-01-11 23:59予定、当落2027-01-15頃予定）。",
+  "lastCheckedAt": "2026-12-28T12:19:00+09:00",
+  "notes": "2026-12-25発表の確定詳細で申込期限が延長された（旧: 2027-01-11 23:59予定、当落2027-01-15頃予定）。 2026-12-27、対象商品の通信販売の受付開始延期が発表された（詳細は数日中に案内予定）。キャンペーン応募期間・条件の変更は同記事では案内されていない。",
   "verification": {
     "status": "official",
     "note": null
