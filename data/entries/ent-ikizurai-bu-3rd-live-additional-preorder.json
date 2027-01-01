@@ -7,20 +7,24 @@
   "performanceIds": [],
   "applicationStart": "2027-01-09T12:00:00+09:00",
   "applicationEnd": "2027-01-31T23:59:00+09:00",
-  "resultAt": null,
+  "resultAt": "2027-02-05T13:00:00+09:00",
   "paymentStart": null,
   "paymentEnd": null,
   "applicationUrl": "https://eplus.jp/ikizulive_3rd/",
-  "conditions": [],
+  "conditions": [
+    "クレジットカード決済のみ",
+    "全席指定・着席指定席（兵庫公演のみ）を販売。U-20割引チケットの販売なし",
+    "複数公演申込可能"
+  ],
   "maxPerformances": null,
-  "ticketLimit": null,
+  "ticketLimit": 4,
   "statusOverride": null,
   "sourceIds": [
     "src-ikizulive-youtube-thrilling-game",
     "src-ikizulive-3rd-live"
   ],
-  "lastCheckedAt": "2026-12-24T17:07:00+09:00",
-  "notes": "当落・入金期間、申込条件は確認時点で公式案内に記載なし。",
+  "lastCheckedAt": "2027-01-01T12:22:00+09:00",
+  "notes": "入金期間は確認時点で公式案内に記載なし。",
   "verification": {
     "status": "official",
     "note": null
